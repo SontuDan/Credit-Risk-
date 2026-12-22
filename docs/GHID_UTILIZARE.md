@@ -79,9 +79,26 @@ Numele utilizatorului conectat și rolul lui apar în stânga jos, deasupra leg�
 
 ## 4. Evaluarea unei cereri
 
-![Formularul de evaluare](ghid/02_evaluare_formular.png)
+![Formularul de evaluare, cu un client activ verificat după codul fiscal](ghid/02_evaluare_formular.png)
 
-Pagina **Evaluare cerere** este dosarul de credit. Formularul are patru secțiuni: solicitantul, creditul solicitat, istoricul și biroul de credit, apoi garanțiile, istoricul intern și verificările antifraudă (casete de bifat). Câmpurile lăsate goale primesc valori implicite rezonabile. Butonul **Golește** readuce formularul la valorile implicite.
+Pagina **Evaluare cerere** este dosarul de credit. Formularul începe cu secțiunea **Clientul**, urmată de solicitant, creditul solicitat, istoricul și biroul de credit, apoi garanțiile, istoricul intern și verificările antifraudă (casete de bifat). Câmpurile lăsate goale primesc valori implicite rezonabile. Butonul **Golește** readuce formularul la valorile implicite.
+
+### Clientul: codul fiscal, statutul și istoria
+
+Câmpul **Cod fiscal** identifică clientul. În datele sintetice ale platformei, codul fiscal este codul clientului din setul de date, de forma `C0316348` (litera C urmată de șapte cifre). Scrieți codul și apăsați **Verifică clientul** (sau Enter). Platforma caută clientul la data de referință 31.12.2026 și afișează unul dintre cele patru statute:
+
+| Statut | Ce înseamnă |
+|---|---|
+| **Client nou** | Codul nu are nicio cerere și niciun credit la noi. Istoricul intern se completează ca pentru un client nou. |
+| **Client cunoscut** | Clientul a depus cereri, dar nu a primit niciodată un credit (de exemplu, toate au fost refuzate). |
+| **Fost client** | Clientul a avut credite la noi, dar toate sunt închise. |
+| **Client activ** | Clientul are cel puțin un credit în curs la noi. Ratele acestor credite se adaugă la plățile lunare existente, deci intră în calculul gradului de îndatorare. |
+
+Lângă statut apare un rezumat: numărul de cereri și de refuzuri, creditele și cele active, ratele lunare active, întârzierea maximă și data ultimei cereri. Dacă clientul are credite cu neplată sau întârzieri de peste 30 de zile, eticheta statutului devine roșie.
+
+Pentru un client găsit, platforma **completează automat** vârsta, situația familială, persoanele întreținute, regiunea și mediul, rezidența, ocupația, lista neagră și istoricul intern (cereri anterioare, refuzuri în 12 luni, întârzierea maximă la noi, restructurări, istoric Stage 2/3, plăți lunare existente). Câmpurile despre cererea nouă (produs, sumă, termen, venit) nu se modifică. Verificați întotdeauna câmpurile completate automat înainte de evaluare și corectați-le dacă situația reală a clientului s-a schimbat.
+
+Butonul **Istoria clientului** devine activ după ce clientul a fost găsit și deschide fișa clientului (client 360) într-un panou lateral: cererile, creditele și comportamentul de plată. Panoul se închide cu Esc. Codul fiscal se salvează ca referință a deciziei în jurnalul de audit. La alegerea unui scenariu sau la **Golește**, statutul clientului se șterge; la **Cerere reală aleatoare**, statutul clientului cererii se afișează fără a rescrie datele cererii istorice.
 
 În colțul din dreapta sus se află lista **Scenariu** și butonul **Cerere reală aleatoare** (secțiunea 5). La deschiderea paginii este încărcat primul scenariu, „Salariat cu venit stabil”; banda de sub titlu arată povestea lui și decizia așteptată.
 
@@ -257,4 +274,5 @@ Atenție: `docker compose down -v` (cu `-v`) șterge și volumul `crs-state`, de
 | Lotul afișează „Eroare date” la unele rânduri | Coloana `error` din rezultat spune ce valoare este greșită; corectați rândul și reîncărcați fișierul. |
 | În coada manuală nu apar butoanele Aprobă și Refuză | Fie cererea a fost trimisă de dumneavoastră (principiul celor patru ochi), fie sunteți autentificat ca `analist`. Autentificați-vă cu alt cont de ofițer sau administrator. |
 | Asistentul spune că modelul local nu rulează | Porniți Ollama din meniul Start; verificați cu `ollama list` că există `qwen3:4b-instruct`. |
+| Butonul „Istoria clientului” este inactiv | Clientul nu a fost încă verificat sau codul fiscal nu există în date (client nou). Apăsați **Verifică clientul** după ce scrieți codul. |
 | Explicația pentru client apare ca „șablon” | Este comportamentul de rezervă când Ollama nu răspunde; decizia și factorii rămân corecți. |

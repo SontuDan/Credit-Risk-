@@ -51,7 +51,7 @@ Datele pe care s-a antrenat modelul sunt generate de `src\synth\` (generatorul s
 
 Fiecare cerere trece prin aceiasi pasi, implementati in `src\crs\engine.py`:
 
-1. **Cerere**: datele vin din formularul "Evaluare cerere", dintr-un rand al unui lot CSV sau din API (`POST /api/v1/score`).
+1. **Cerere**: datele vin din formularul "Evaluare cerere", dintr-un rand al unui lot CSV sau din API (`POST /api/v1/score`). In formular, campul "Cod fiscal" (codul clientului din datele sintetice) stabileste statutul clientului (nou, cunoscut, fost, activ) si completeaza automat datele personale si istoricul intern; utilizatorul le verifica inainte de evaluare.
 2. **Validare**: fiecare camp este verificat (tip, interval, valori permise); campurile lipsa primesc valori implicite; se calculeaza variabilele derivate (rata lunara, DSTI).
 3. **Reguli de eliminare (KO1-KO8)**: lista neagra, varsta minima, varsta la scadenta, suspiciune de frauda, intarziere de 30+ zile in 12 luni, restructurare sau istoric Stage 2/3, venit confirmat sub prag, DSTI peste plafon. O regula incalcata duce la refuz.
 4. **Cinci modele**: scorecard, LightGBM, XGBoost, CatBoost si reteaua neuronala calculeaza fiecare o probabilitate de neplata.
@@ -110,7 +110,7 @@ Acuratetea (proportia de clasificari corecte la pragul 0,5) este 95,48% pe test.
 | `engine.py` | Motorul decizional: validare, reguli de eliminare, cele cinci modele, stacking, PD, scor, clasa, decizie, explicatie SHAP, alternative, scorarea loturilor. | Folosit de paginile "Evaluare cerere" si "Evaluare in lot" si de API. |
 | `settings.py` | Setarile platformei: cai catre date, modele si baza aplicatiei, adresa si modelul Ollama, politica de creditare (varsta, DSTI maxim, venit minim). | Se modifica doar pentru alta politica de creditare; caile si Ollama se pot schimba prin variabilele de mediu `CRS_DATA_DIR`, `CRS_MODELS_DIR`, `CRS_APP_DB`, `CRS_OLLAMA_URL`, `CRS_OLLAMA_MODEL`. |
 | `store.py` | Baza aplicatiei (SQLite): utilizatori si parole (hash), sesiuni, jurnalul deciziilor, loturile, coada manuala, cheile API. | Folosit de API; baza se afla in `artifacts\app.db` local sau in volumul Docker `crs-state`. |
-| `data.py` | Interogarile analitice DuckDB peste fisierele Parquet (dashboard, cautare, client 360, antifrauda, reject inference). | Folosit de paginile "Dashboard", "Cautare si client 360", "Antifrauda", "Reject inference". |
+| `data.py` | Interogarile analitice DuckDB peste fisierele Parquet (dashboard, cautare, client 360, antifrauda, reject inference) si profilul clientului dupa codul fiscal (`client_profile`: statut si date pentru completarea automata, la data de referinta 31.12.2026). | Folosit de paginile "Dashboard", "Cautare si client 360", "Antifrauda", "Reject inference" si de campul "Cod fiscal" din "Evaluare cerere" (`GET /api/v1/clients/{cod}/profile`). |
 | `monitor.py` | Stabilitatea populatiei (PSI) si testul de stres al portofoliului. | Folosit de pagina "Monitorizare si stres". |
 | `analysts.py` | Indicatorii de performanta ai analistilor (jurnal sintetic istoric si activitatea reala din platforma). | Folosit de pagina "Performanta analistilor". |
 | `assistant.py` | Asistentul AI: traduce intrebarile in SQL doar de citire cu modelul local Ollama, filtreaza interogarile nesigure si redacteaza explicatia pentru client. | Folosit de pagina "Asistent AI" si de rezultatul evaluarii. |
@@ -152,7 +152,7 @@ Interfata este HTML si JavaScript fara compilare; se deschide la http://127.0.0.
 | `web\css\app.css` | Stilurile interfetei (culori, tabele, formulare, grafice). | Se modifica pentru aspect; apoi `docker compose up -d --build`. |
 | `web\js\app.js` | Autentificarea, meniul lateral, rutele paginilor, numarul de cereri din coada manuala. | Folosit automat. |
 | `web\js\core.js` | Functii comune: apelurile API, formatarea numerelor, tabele, grafice, mesaje de eroare. | Folosit de toate paginile. |
-| `web\js\pages\evaluate.js` | Pagina "Evaluare cerere": formularul, scenariile, cererea reala aleatoare, rezultatul, simulatorul. | Meniul "Evaluare cerere". |
+| `web\js\pages\evaluate.js` | Pagina "Evaluare cerere": campul "Cod fiscal" cu butoanele "Verifica clientul" si "Istoria clientului", formularul, scenariile, cererea reala aleatoare, rezultatul, simulatorul. | Meniul "Evaluare cerere". |
 | `web\js\pages\ops.js` | Paginile "Evaluare in lot", "Coada manuala", "Asistent AI", "Jurnal de audit", "Administrare". | Meniurile cu aceleasi nume. |
 | `web\js\pages\portfolio.js` | Pagina "Dashboard" (portofoliul). | Meniul "Dashboard". |
 | `web\js\pages\explore.js` | Pagina "Cautare si client 360". | Meniul "Cautare si client 360". |
@@ -166,7 +166,7 @@ Interfata este HTML si JavaScript fara compilare; se deschide la http://127.0.0.
 
 | Fisier | Ce contine si ce reprezinta | Cum se foloseste |
 |---|---|---|
-| `tests\test_api.py` | Teste end-to-end ale API-ului pe modelul si datele reale: autentificare, roluri, scorare, lot, coada manuala, patru ochi, audit, chei API. | `.venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider` (78 de teste, toate trebuie sa treaca). |
+| `tests\test_api.py` | Teste end-to-end ale API-ului pe modelul si datele reale: autentificare, roluri, scorare, lot, coada manuala, patru ochi, audit, chei API, profilul clientului dupa codul fiscal. | `.venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider` (79 de teste, toate trebuie sa treaca). |
 | `tests\test_assistant.py` | Teste ale asistentului fara model de limbaj real: extragerea SQL, filtrul de siguranta, modul de rezerva. | Rulat de aceeasi comanda pytest. |
 | `tests\test_features_v2.py` | Teste pentru scenarii, loturile de exemplu, jurnalul analistilor si hiperparametri. | Rulat de aceeasi comanda pytest. |
 | `tests\ui_smoke.py` | Verificarea interfetei in browser (Chromium fara fereastra): fiecare pagina se incarca fara erori; capturile merg in `reports\ui\` (neincluse in depozit). | Cu platforma pornita: `$env:CRS_BASE="http://127.0.0.1:8000"; .venv\Scripts\python.exe tests\ui_smoke.py` (trebuie sa afiseze UI OK). |

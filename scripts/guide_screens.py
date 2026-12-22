@@ -37,6 +37,11 @@ def main() -> None:
         page.click("button[type=submit]")
         page.wait_for_selector(".shell")
         settle(page)
+        # campul "Cod fiscal": un client activ din setul sintetic, cu statutul si completarea automata
+        page.fill("#f-client_id", "C0316348")
+        page.click("#cl-check")
+        page.wait_for_selector("#cl-status .pill", timeout=30000)
+        page.wait_for_timeout(600)
         shot("02_evaluare_formular")
 
         page.select_option("#scen", "solid")
