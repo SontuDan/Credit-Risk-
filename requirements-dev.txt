@@ -1,0 +1,6 @@
+# Dependente pentru testare (pe langa requirements.txt).
+# Dupa instalare, navigatorul pentru testul de interfata: python -m playwright install chromium
+-r requirements.txt
+pytest==9.2.0
+httpx==0.29.0
+playwright==1.66.1

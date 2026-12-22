@@ -1,0 +1,26 @@
+﻿# Credit Risk Studio - dependentele de executie (testate cu Python 3.14 pe Windows 11).
+# Instalare: python -m pip install -r requirements.txt
+# PyTorch se instaleaza in varianta CPU: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# Date si calcul numeric
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==27.0.0
+scipy==1.18.1
+joblib==1.6.0
+duckdb==2.0.1
+
+# Modele de invatare automata
+scikit-learn==1.10.0
+lightgbm==4.7.0
+xgboost==3.5.0
+catboost==1.2.10
+optbinning==1.1.0
+shap==0.54.1
+torch==2.16.0
+
+# Serviciul web
+fastapi==0.168.4
+uvicorn==0.58.0
+pydantic==2.14.4
+python-multipart==0.0.37

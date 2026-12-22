@@ -1,0 +1,44 @@
+# Mediul Python si cache-uri
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+catboost_info/
+
+# Date: se regenereaza determinist cu scripts/rebuild.ps1 (setul v1 are ~190 MB)
+data/
+
+# Baza aplicatiei: utilizatori, hash-uri de parole, sesiuni, jurnalul deciziilor
+artifacts/app.db
+*.db
+# Scorurile precalculate (36 MB) se refac cu src/crs/ml/score_all.py
+artifacts/models/scores_*.parquet
+artifacts/models/crs-smoke/
+
+# Proiecte vechi folosite doar ca sursa de inspiratie (nu fac parte din livrare)
+universal/
+
+# Rapoarte locale generate de teste si rularile de proba
+reports/ui/
+reports/tuning/*.log
+reports/_bench_app.db
+docs/DICTIONAR_DATE__test.md
+reports/validare__test.md
+
+# Setari locale ale editorului si ale agentului
+.claude/
+.vscode/
+.unlazy/
+.unlazy-hook-state.json
+.env
+*.local.json
+
+# Jurnale de rulare si fisiere temporare de test
+*.log
+*.tmp
+.coverage
+htmlcov/
+scratch/
+test-results/
+playwright-report/
+data/synthetic/_*/

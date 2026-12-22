@@ -1,0 +1,1909 @@
+{
+  "forma": {
+    "randuri": 1000000,
+    "coloane": 62,
+    "tipuri": {
+      "large_string": 21,
+      "bool": 16,
+      "double": 13,
+      "int64": 11,
+      "timestamp[ms]": 1
+    },
+    "memorie_mb_coloane_citite": 213.6,
+    "coloane_citite": 55,
+    "acordate": 588941,
+    "neacordate": 411059,
+    "rata_default_acordate": 0.05315642823304881,
+    "rata_default_pe_an": {
+      "2021": 0.05274431625381744,
+      "2022": 0.059994943700044726,
+      "2023": 0.05220665996027754,
+      "2024": 0.050980422288471584,
+      "2025": 0.05129351864593367
+    },
+    "acordate_pe_an": {
+      "2021": 94304,
+      "2022": 102842,
+      "2023": 116307,
+      "2024": 130148,
+      "2025": 145340
+    },
+    "pe_split": {
+      "train 2021-2023": {
+        "acordate": 313453,
+        "default": 17216,
+        "rata": 0.05492370467023764
+      },
+      "valid 2024 S1": {
+        "acordate": 62934,
+        "default": 3286,
+        "rata": 0.05221342994247942
+      },
+      "valid 2024 S2": {
+        "acordate": 67214,
+        "default": 3349,
+        "rata": 0.04982592912190913
+      },
+      "test 2025": {
+        "acordate": 145340,
+        "default": 7455,
+        "rata": 0.05129351864593367
+      }
+    },
+    "tinta_lipsa_la_acordate": 0,
+    "tinta_prezenta_la_neacordate": 0
+  },
+  "calitate": {
+    "lipsuri": {
+      "loan_int_rate": 95449,
+      "person_emp_length": 27114,
+      "prev_max_dpd_internal": 819669
+    },
+    "constante_sau_aproape": [
+      {
+        "coloana": "restructured_24m",
+        "niveluri": 2,
+        "cota_valoare_dominanta": 0.995554,
+        "valoare": "False"
+      },
+      {
+        "coloana": "ever_stage23",
+        "niveluri": 2,
+        "cota_valoare_dominanta": 0.993928,
+        "valoare": "False"
+      }
+    ],
+    "duplicate_application_id": 0,
+    "application_id_lipsa": 0,
+    "duplicate_randuri_complete": 0,
+    "duplicate_fara_identificatori": 0,
+    "acordate_fara_loan_id": 0,
+    "neacordate_cu_loan_id": 0,
+    "duplicate_loan_id": 0
+  },
+  "numerice": {
+    "loan_amnt": {
+      "min": 500.0,
+      "p1": 1125.0,
+      "p25": 4900.0,
+      "mediana": 8125.0,
+      "p75": 12750.0,
+      "p99": 29800.0,
+      "max": 35000.0,
+      "medie": 9627.51405,
+      "std": 6414.890798334184,
+      "asimetrie": 1.2057868291526006,
+      "cota_outlieri_iqr": 0.035162
+    },
+    "term_months": {
+      "min": 3.0,
+      "p1": 3.0,
+      "p25": 18.0,
+      "mediana": 24.0,
+      "p75": 48.0,
+      "p99": 84.0,
+      "max": 84.0,
+      "medie": 32.16726,
+      "std": 17.78557365092282,
+      "asimetrie": 0.5889917503133989,
+      "cota_outlieri_iqr": 0.0
+    },
+    "loan_int_rate": {
+      "min": 5.42,
+      "p1": 5.42,
+      "p25": 8.02,
+      "mediana": 11.03,
+      "p75": 13.4,
+      "p99": 18.55,
+      "max": 23.22,
+      "medie": 11.01656558889438,
+      "std": 3.2463060708756935,
+      "asimetrie": 0.21141977846877055,
+      "cota_outlieri_iqr": 0.00047537397006912823
+    },
+    "person_age": {
+      "min": 20.0,
+      "p1": 20.0,
+      "p25": 24.0,
+      "mediana": 26.0,
+      "p75": 31.0,
+      "p99": 50.0,
+      "max": 83.0,
+      "medie": 27.962643,
+      "std": 6.4003396358748805,
+      "asimetrie": 1.7740584828226977,
+      "cota_outlieri_iqr": 0.041676
+    },
+    "person_income": {
+      "min": 4000.0,
+      "p1": 13700.0,
+      "p25": 38400.0,
+      "mediana": 56000.0,
+      "p75": 81000.0,
+      "p99": 238400.0,
+      "max": 2884600.0,
+      "medie": 67219.1133,
+      "std": 54867.24394401238,
+      "asimetrie": 9.78109539087523,
+      "cota_outlieri_iqr": 0.048689
+    },
+    "income_confirmed": {
+      "min": 0.0,
+      "p1": 5700.0,
+      "p25": 27900.0,
+      "mediana": 43200.0,
+      "p75": 64800.0,
+      "p99": 196600.0,
+      "max": 2862200.0,
+      "medie": 52480.1135,
+      "std": 46266.72337303688,
+      "asimetrie": 9.798400051737392,
+      "cota_outlieri_iqr": 0.047396
+    },
+    "income_confirmed_ratio": {
+      "min": 0.0008,
+      "p1": 0.1568,
+      "p25": 0.7024,
+      "mediana": 0.834,
+      "p75": 0.9154,
+      "p99": 0.9919,
+      "max": 1.0,
+      "medie": 0.7780753906000001,
+      "std": 0.18928641474035435,
+      "asimetrie": -1.4423018780694121,
+      "cota_outlieri_iqr": 0.057285
+    },
+    "person_emp_length": {
+      "min": 0.0,
+      "p1": 0.0,
+      "p25": 2.0,
+      "mediana": 4.0,
+      "p75": 7.0,
+      "p99": 18.0,
+      "max": 44.0,
+      "medie": 4.888766001360899,
+      "std": 3.9765273698068127,
+      "asimetrie": 1.2847375656356481,
+      "cota_outlieri_iqr": 0.027512987133127623
+    },
+    "cb_person_cred_hist_length": {
+      "min": 2.0,
+      "p1": 2.0,
+      "p25": 3.0,
+      "mediana": 5.0,
+      "p75": 8.0,
+      "p99": 18.010000000009313,
+      "max": 35.0,
+      "medie": 6.057626,
+      "std": 4.136316385882976,
+      "asimetrie": 1.610012158997854,
+      "cota_outlieri_iqr": 0.038371
+    },
+    "loan_percent_income": {
+      "min": 0.0,
+      "p1": 0.02,
+      "p25": 0.09,
+      "mediana": 0.15,
+      "p75": 0.23,
+      "p99": 0.53,
+      "max": 1.3,
+      "medie": 0.17166783999999996,
+      "std": 0.11385643113032483,
+      "asimetrie": 1.2855541928383807,
+      "cota_outlieri_iqr": 0.028099
+    },
+    "bureau_inquiries_6m": {
+      "min": 0.0,
+      "p1": 0.0,
+      "p25": 0.0,
+      "mediana": 0.0,
+      "p75": 1.0,
+      "p99": 4.0,
+      "max": 10.0,
+      "medie": 0.721381,
+      "std": 0.8974889708731801,
+      "asimetrie": 1.409214795292376,
+      "cota_outlieri_iqr": 0.045054
+    },
+    "bureau_active_loans": {
+      "min": 0.0,
+      "p1": 0.0,
+      "p25": 0.0,
+      "mediana": 1.0,
+      "p75": 1.0,
+      "p99": 3.0,
+      "max": 7.0,
+      "medie": 0.701108,
+      "std": 0.8376130206342305,
+      "asimetrie": 1.1935238731530708,
+      "cota_outlieri_iqr": 0.0343
+    },
+    "existing_debt_payment": {
+      "min": 0.0,
+      "p1": 0.0,
+      "p25": 0.0,
+      "mediana": 54.265,
+      "p75": 311.08,
+      "p99": 1605.7813000000012,
+      "max": 33402.14,
+      "medie": 215.88226901999997,
+      "std": 393.6755505448005,
+      "asimetrie": 9.742831503920629,
+      "cota_outlieri_iqr": 0.058499
+    },
+    "prev_applications_internal": {
+      "min": 0.0,
+      "p1": 0.0,
+      "p25": 0.0,
+      "mediana": 0.0,
+      "p75": 0.0,
+      "p99": 2.0,
+      "max": 4.0,
+      "medie": 0.200403,
+      "std": 0.4508743035381369,
+      "asimetrie": 2.273237250659337,
+      "cota_outlieri_iqr": 0.180331
+    },
+    "refusals_12m": {
+      "min": 0.0,
+      "p1": 0.0,
+      "p25": 0.0,
+      "mediana": 0.0,
+      "p75": 0.0,
+      "p99": 2.0,
+      "max": 5.0,
+      "medie": 0.137925,
+      "std": 0.3785124758511931,
+      "asimetrie": 2.8555936588614195,
+      "cota_outlieri_iqr": 0.126637
+    },
+    "own_contribution_pct": {
+      "min": 0.0,
+      "p1": 0.0,
+      "p25": 0.0,
+      "mediana": 0.0,
+      "p75": 0.0,
+      "p99": 0.29,
+      "max": 0.3,
+      "medie": 0.02735377,
+      "std": 0.07199340224483837,
+      "asimetrie": 2.4762424446182663,
+      "cota_outlieri_iqr": 0.136681
+    },
+    "monthly_payment": {
+      "min": 8.16,
+      "p1": 39.18,
+      "p25": 192.41,
+      "mediana": 341.43,
+      "p75": 584.51,
+      "p99": 1954.5017000000016,
+      "max": 3252.43,
+      "medie": 456.17573903,
+      "std": 392.2117631178474,
+      "asimetrie": 2.1182352296161566,
+      "cota_outlieri_iqr": 0.059493
+    },
+    "dsti": {
+      "min": 0.0002,
+      "p1": 0.0129,
+      "p25": 0.0852,
+      "mediana": 0.1497,
+      "p75": 0.2499,
+      "p99": 1.1499020000000018,
+      "max": 430.26,
+      "medie": 0.2121922618,
+      "std": 0.5940084731781191,
+      "asimetrie": 442.13272817912076,
+      "cota_outlieri_iqr": 0.062098
+    },
+    "fraud_score": {
+      "min": 0.0,
+      "p1": 0.0,
+      "p25": 0.0,
+      "mediana": 0.0,
+      "p75": 1.0,
+      "p99": 3.0,
+      "max": 7.0,
+      "medie": 0.537105,
+      "std": 0.6943710960106275,
+      "asimetrie": 1.2561868123811404,
+      "cota_outlieri_iqr": 0.010568
+    },
+    "dependents_under18": {
+      "min": 0.0,
+      "p1": 0.0,
+      "p25": 0.0,
+      "mediana": 0.0,
+      "p75": 1.0,
+      "p99": 3.0,
+      "max": 5.0,
+      "medie": 0.427503,
+      "std": 0.7606695636023568,
+      "asimetrie": 2.1228547377552314,
+      "cota_outlieri_iqr": 0.026027
+    },
+    "dependents_over18": {
+      "min": 0.0,
+      "p1": 0.0,
+      "p25": 0.0,
+      "mediana": 0.0,
+      "p75": 0.0,
+      "p99": 1.0,
+      "max": 3.0,
+      "medie": 0.105884,
+      "std": 0.32808623644401785,
+      "asimetrie": 3.1498676468967006,
+      "cota_outlieri_iqr": 0.099705
+    }
+  },
+  "valori_imposibile": {
+    "loan_amnt < 0": 0,
+    "person_income < 0": 0,
+    "person_income = 0": 0,
+    "income_confirmed < 0": 0,
+    "existing_debt_payment < 0": 0,
+    "monthly_payment <= 0": 0,
+    "person_age < 18 sau > 100": 0,
+    "dsti < 0": 0,
+    "dsti > 1 (rata depaseste venitul confirmat)": 13263,
+    "dsti > 5": 520,
+    "income_confirmed_ratio < 0 sau > 1": 0,
+    "income_confirmed > person_income": 0,
+    "own_contribution_pct < 0 sau > 1": 0,
+    "loan_percent_income < 0": 0,
+    "loan_int_rate <= 0 sau > 40": 0,
+    "term_months <= 0": 0,
+    "fraud_score in afara 0-7": 0,
+    "person_emp_length < 0": 0,
+    "person_emp_length > varsta - 14": 0,
+    "cb_person_cred_hist_length < 0": 0,
+    "cb_person_cred_hist_length > varsta - 18": 73404,
+    "contoare negative (interogari, credite, cereri, refuzuri, intretinuti)": 0
+  },
+  "categoriale": {
+    "restructured_24m": {
+      "cardinalitate": 2,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "False",
+          "cota": 0.995554,
+          "acordate": 588941,
+          "neplati": 31306,
+          "rata": 0.05315642823304881,
+          "rar": false
+        },
+        {
+          "nivel": "True",
+          "cota": 0.004446,
+          "acordate": 0,
+          "neplati": 0,
+          "rata": null,
+          "rar": true
+        }
+      ]
+    },
+    "ever_stage23": {
+      "cardinalitate": 2,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "False",
+          "cota": 0.993928,
+          "acordate": 588941,
+          "neplati": 31306,
+          "rata": 0.05315642823304881,
+          "rar": false
+        },
+        {
+          "nivel": "True",
+          "cota": 0.006072,
+          "acordate": 0,
+          "neplati": 0,
+          "rata": null,
+          "rar": false
+        }
+      ]
+    },
+    "has_collateral": {
+      "cardinalitate": 2,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "False",
+          "cota": 0.770087,
+          "acordate": 448131,
+          "neplati": 25024,
+          "rata": 0.05584081440471648,
+          "rar": false
+        },
+        {
+          "nivel": "True",
+          "cota": 0.229913,
+          "acordate": 140810,
+          "neplati": 6282,
+          "rata": 0.04461330871386975,
+          "rar": false
+        }
+      ]
+    },
+    "has_guarantor": {
+      "cardinalitate": 2,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "False",
+          "cota": 0.855419,
+          "acordate": 500182,
+          "neplati": 27522,
+          "rata": 0.055023971274456095,
+          "rar": false
+        },
+        {
+          "nivel": "True",
+          "cota": 0.144581,
+          "acordate": 88759,
+          "neplati": 3784,
+          "rata": 0.04263229644317759,
+          "rar": false
+        }
+      ]
+    },
+    "is_resident": {
+      "cardinalitate": 2,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "True",
+          "cota": 0.979908,
+          "acordate": 576994,
+          "neplati": 30656,
+          "rata": 0.05313053515287854,
+          "rar": false
+        },
+        {
+          "nivel": "False",
+          "cota": 0.020092,
+          "acordate": 11947,
+          "neplati": 650,
+          "rata": 0.0544069640914037,
+          "rar": false
+        }
+      ]
+    },
+    "flag_shared_phone": {
+      "cardinalitate": 2,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "False",
+          "cota": 0.977534,
+          "acordate": 576316,
+          "neplati": 29828,
+          "rata": 0.05175632812554224,
+          "rar": false
+        },
+        {
+          "nivel": "True",
+          "cota": 0.022466,
+          "acordate": 12625,
+          "neplati": 1478,
+          "rata": 0.11706930693069308,
+          "rar": false
+        }
+      ]
+    },
+    "flag_shared_guarantor": {
+      "cardinalitate": 2,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "False",
+          "cota": 0.988163,
+          "acordate": 582415,
+          "neplati": 30417,
+          "rata": 0.05222564666088614,
+          "rar": false
+        },
+        {
+          "nivel": "True",
+          "cota": 0.011837,
+          "acordate": 6526,
+          "neplati": 889,
+          "rata": 0.13622433343548881,
+          "rar": false
+        }
+      ]
+    },
+    "flag_multi_approvals_3d": {
+      "cardinalitate": 2,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "False",
+          "cota": 0.988014,
+          "acordate": 582381,
+          "neplati": 30344,
+          "rata": 0.05210334815181127,
+          "rar": false
+        },
+        {
+          "nivel": "True",
+          "cota": 0.011986,
+          "acordate": 6560,
+          "neplati": 962,
+          "rata": 0.14664634146341463,
+          "rar": false
+        }
+      ]
+    },
+    "flag_partner_complaints": {
+      "cardinalitate": 2,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "False",
+          "cota": 0.978305,
+          "acordate": 576455,
+          "neplati": 30259,
+          "rata": 0.05249152145440668,
+          "rar": false
+        },
+        {
+          "nivel": "True",
+          "cota": 0.021695,
+          "acordate": 12486,
+          "neplati": 1047,
+          "rata": 0.08385391638635271,
+          "rar": false
+        }
+      ]
+    },
+    "flag_holiday_application": {
+      "cardinalitate": 2,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "False",
+          "cota": 0.855798,
+          "acordate": 504663,
+          "neplati": 26266,
+          "rata": 0.05204661328450867,
+          "rar": false
+        },
+        {
+          "nivel": "True",
+          "cota": 0.144202,
+          "acordate": 84278,
+          "neplati": 5040,
+          "rata": 0.0598020835805311,
+          "rar": false
+        }
+      ]
+    },
+    "flag_recent_refusal": {
+      "cardinalitate": 2,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "False",
+          "cota": 0.873363,
+          "acordate": 516279,
+          "neplati": 26988,
+          "rata": 0.05227406111811637,
+          "rar": false
+        },
+        {
+          "nivel": "True",
+          "cota": 0.126637,
+          "acordate": 72662,
+          "neplati": 4318,
+          "rata": 0.05942583468663125,
+          "rar": false
+        }
+      ]
+    },
+    "flag_online_application": {
+      "cardinalitate": 2,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "False",
+          "cota": 0.801718,
+          "acordate": 477401,
+          "neplati": 24191,
+          "rata": 0.050672285981805655,
+          "rar": false
+        },
+        {
+          "nivel": "True",
+          "cota": 0.198282,
+          "acordate": 111540,
+          "neplati": 7115,
+          "rata": 0.06378877532723687,
+          "rar": false
+        }
+      ]
+    },
+    "channel": {
+      "cardinalitate": 3,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "filiala",
+          "cota": 0.722699,
+          "acordate": 431514,
+          "neplati": 21362,
+          "rata": 0.04950476693687806,
+          "rar": false
+        },
+        {
+          "nivel": "online",
+          "cota": 0.198282,
+          "acordate": 111540,
+          "neplati": 7115,
+          "rata": 0.06378877532723687,
+          "rar": false
+        },
+        {
+          "nivel": "partener",
+          "cota": 0.079019,
+          "acordate": 45887,
+          "neplati": 2829,
+          "rata": 0.061651448122561944,
+          "rar": false
+        }
+      ]
+    },
+    "product": {
+      "cardinalitate": 6,
+      "suma_cotelor": 1.0000000000000002,
+      "niveluri": [
+        {
+          "nivel": "Consum",
+          "cota": 0.471675,
+          "acordate": 279202,
+          "neplati": 15394,
+          "rata": 0.055135708196932684,
+          "rar": false
+        },
+        {
+          "nivel": "Business",
+          "cota": 0.174959,
+          "acordate": 115728,
+          "neplati": 3142,
+          "rata": 0.027149868657541824,
+          "rar": false
+        },
+        {
+          "nivel": "Refinantare",
+          "cota": 0.159886,
+          "acordate": 87615,
+          "neplati": 5047,
+          "rata": 0.057604291502596584,
+          "rar": false
+        },
+        {
+          "nivel": "HIL",
+          "cota": 0.110817,
+          "acordate": 62058,
+          "neplati": 4716,
+          "rata": 0.07599342550517257,
+          "rar": false
+        },
+        {
+          "nivel": "Online Cash",
+          "cota": 0.056799,
+          "acordate": 28968,
+          "neplati": 2318,
+          "rata": 0.0800193316763325,
+          "rar": false
+        },
+        {
+          "nivel": "Auto",
+          "cota": 0.025864,
+          "acordate": 15370,
+          "neplati": 689,
+          "rata": 0.04482758620689655,
+          "rar": false
+        }
+      ]
+    },
+    "loan_intent": {
+      "cardinalitate": 6,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "EDUCATION",
+          "cota": 0.198612,
+          "acordate": 123045,
+          "neplati": 6288,
+          "rata": 0.05110325490674143,
+          "rar": false
+        },
+        {
+          "nivel": "MEDICAL",
+          "cota": 0.186051,
+          "acordate": 99673,
+          "neplati": 6491,
+          "rata": 0.06512295205321401,
+          "rar": false
+        },
+        {
+          "nivel": "VENTURE",
+          "cota": 0.174959,
+          "acordate": 115728,
+          "neplati": 3142,
+          "rata": 0.027149868657541824,
+          "rar": false
+        },
+        {
+          "nivel": "PERSONAL",
+          "cota": 0.169675,
+          "acordate": 100822,
+          "neplati": 5622,
+          "rata": 0.05576163932475055,
+          "rar": false
+        },
+        {
+          "nivel": "DEBTCONSOLIDATION",
+          "cota": 0.159886,
+          "acordate": 87615,
+          "neplati": 5047,
+          "rata": 0.057604291502596584,
+          "rar": false
+        },
+        {
+          "nivel": "HOMEIMPROVEMENT",
+          "cota": 0.110817,
+          "acordate": 62058,
+          "neplati": 4716,
+          "rata": 0.07599342550517257,
+          "rar": false
+        }
+      ]
+    },
+    "loan_grade": {
+      "cardinalitate": 7,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "A",
+          "cota": 0.329967,
+          "acordate": 233095,
+          "neplati": 6634,
+          "rata": 0.028460498938201163,
+          "rar": false
+        },
+        {
+          "nivel": "B",
+          "cota": 0.321192,
+          "acordate": 205075,
+          "neplati": 9873,
+          "rata": 0.04814336218456662,
+          "rar": false
+        },
+        {
+          "nivel": "C",
+          "cota": 0.198638,
+          "acordate": 108327,
+          "neplati": 7977,
+          "rata": 0.07363815115345204,
+          "rar": false
+        },
+        {
+          "nivel": "D",
+          "cota": 0.111368,
+          "acordate": 33168,
+          "neplati": 4942,
+          "rata": 0.14899903521466473,
+          "rar": false
+        },
+        {
+          "nivel": "E",
+          "cota": 0.029465,
+          "acordate": 7544,
+          "neplati": 1400,
+          "rata": 0.1855779427359491,
+          "rar": false
+        },
+        {
+          "nivel": "F",
+          "cota": 0.007415,
+          "acordate": 1628,
+          "neplati": 394,
+          "rata": 0.24201474201474202,
+          "rar": false
+        },
+        {
+          "nivel": "G",
+          "cota": 0.001955,
+          "acordate": 104,
+          "neplati": 86,
+          "rata": 0.8269230769230769,
+          "rar": true
+        }
+      ]
+    },
+    "currency": {
+      "cardinalitate": 2,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "MDL",
+          "cota": 0.95328,
+          "acordate": 560244,
+          "neplati": 29933,
+          "rata": 0.0534285061508914,
+          "rar": false
+        },
+        {
+          "nivel": "EUR",
+          "cota": 0.04672,
+          "acordate": 28697,
+          "neplati": 1373,
+          "rata": 0.04784472244485486,
+          "rar": false
+        }
+      ]
+    },
+    "interest_type": {
+      "cardinalitate": 2,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "fix",
+          "cota": 0.850127,
+          "acordate": 501235,
+          "neplati": 26666,
+          "rata": 0.053200594531507175,
+          "rar": false
+        },
+        {
+          "nivel": "flotant",
+          "cota": 0.149873,
+          "acordate": 87706,
+          "neplati": 4640,
+          "rata": 0.05290402024946982,
+          "rar": false
+        }
+      ]
+    },
+    "person_home_ownership": {
+      "cardinalitate": 4,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "RENT",
+          "cota": 0.505952,
+          "acordate": 256837,
+          "neplati": 16644,
+          "rata": 0.06480374712366209,
+          "rar": false
+        },
+        {
+          "nivel": "MORTGAGE",
+          "cota": 0.412093,
+          "acordate": 275325,
+          "neplati": 14041,
+          "rata": 0.05099791155906656,
+          "rar": false
+        },
+        {
+          "nivel": "OWN",
+          "cota": 0.078527,
+          "acordate": 54967,
+          "neplati": 510,
+          "rata": 0.009278294249276838,
+          "rar": false
+        },
+        {
+          "nivel": "OTHER",
+          "cota": 0.003428,
+          "acordate": 1812,
+          "neplati": 111,
+          "rata": 0.061258278145695365,
+          "rar": true
+        }
+      ]
+    },
+    "cb_person_default_on_file": {
+      "cardinalitate": 2,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "N",
+          "cota": 0.823047,
+          "acordate": 518989,
+          "neplati": 24223,
+          "rata": 0.04667343623853299,
+          "rar": false
+        },
+        {
+          "nivel": "Y",
+          "cota": 0.176953,
+          "acordate": 69952,
+          "neplati": 7083,
+          "rata": 0.10125514638609331,
+          "rar": false
+        }
+      ]
+    },
+    "ext_max_dpd_12m": {
+      "cardinalitate": 4,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "0",
+          "cota": 0.7966,
+          "acordate": 515469,
+          "neplati": 25748,
+          "rata": 0.04995062748681298,
+          "rar": false
+        },
+        {
+          "nivel": "1-30",
+          "cota": 0.126759,
+          "acordate": 73472,
+          "neplati": 5558,
+          "rata": 0.07564786585365854,
+          "rar": false
+        },
+        {
+          "nivel": "31-60",
+          "cota": 0.050074,
+          "acordate": 0,
+          "neplati": 0,
+          "rata": null,
+          "rar": false
+        },
+        {
+          "nivel": "60+",
+          "cota": 0.026567,
+          "acordate": 0,
+          "neplati": 0,
+          "rata": null,
+          "rar": false
+        }
+      ]
+    },
+    "prev_max_dpd_internal": {
+      "cardinalitate": 5,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "(lipsa)",
+          "cota": 0.819669,
+          "acordate": 490487,
+          "neplati": 26727,
+          "rata": 0.05449074083512917,
+          "rar": false
+        },
+        {
+          "nivel": "0",
+          "cota": 0.140519,
+          "acordate": 83982,
+          "neplati": 3740,
+          "rata": 0.04453335238503489,
+          "rar": false
+        },
+        {
+          "nivel": "1-30",
+          "cota": 0.025207,
+          "acordate": 14472,
+          "neplati": 839,
+          "rata": 0.05797401879491432,
+          "rar": false
+        },
+        {
+          "nivel": "31-60",
+          "cota": 0.009181,
+          "acordate": 0,
+          "neplati": 0,
+          "rata": null,
+          "rar": false
+        },
+        {
+          "nivel": "60+",
+          "cota": 0.005424,
+          "acordate": 0,
+          "neplati": 0,
+          "rata": null,
+          "rar": false
+        }
+      ]
+    },
+    "marital_status": {
+      "cardinalitate": 4,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "necasatorit",
+          "cota": 0.644251,
+          "acordate": 378031,
+          "neplati": 20114,
+          "rata": 0.05320727665191479,
+          "rar": false
+        },
+        {
+          "nivel": "casatorit",
+          "cota": 0.323122,
+          "acordate": 191498,
+          "neplati": 10157,
+          "rata": 0.05303971843047969,
+          "rar": false
+        },
+        {
+          "nivel": "divortat",
+          "cota": 0.027161,
+          "acordate": 16260,
+          "neplati": 870,
+          "rata": 0.05350553505535055,
+          "rar": false
+        },
+        {
+          "nivel": "vaduv",
+          "cota": 0.005466,
+          "acordate": 3152,
+          "neplati": 165,
+          "rata": 0.052347715736040606,
+          "rar": false
+        }
+      ]
+    },
+    "region": {
+      "cardinalitate": 5,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "Chisinau",
+          "cota": 0.299773,
+          "acordate": 177320,
+          "neplati": 9303,
+          "rata": 0.05246447101285811,
+          "rar": false
+        },
+        {
+          "nivel": "Nord",
+          "cota": 0.250204,
+          "acordate": 147189,
+          "neplati": 7893,
+          "rata": 0.05362493121089212,
+          "rar": false
+        },
+        {
+          "nivel": "Centru",
+          "cota": 0.249832,
+          "acordate": 146829,
+          "neplati": 7929,
+          "rata": 0.0540015936906197,
+          "rar": false
+        },
+        {
+          "nivel": "Sud",
+          "cota": 0.149915,
+          "acordate": 88104,
+          "neplati": 4671,
+          "rata": 0.05301688913102697,
+          "rar": false
+        },
+        {
+          "nivel": "UTA Gagauzia",
+          "cota": 0.050276,
+          "acordate": 29499,
+          "neplati": 1510,
+          "rata": 0.05118817587036849,
+          "rar": false
+        }
+      ]
+    },
+    "locality_type": {
+      "cardinalitate": 2,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "rural",
+          "cota": 0.502231,
+          "acordate": 294283,
+          "neplati": 16099,
+          "rata": 0.054705844374292774,
+          "rar": false
+        },
+        {
+          "nivel": "urban",
+          "cota": 0.497769,
+          "acordate": 294658,
+          "neplati": 15207,
+          "rata": 0.05160898397464179,
+          "rar": false
+        }
+      ]
+    },
+    "employment_type": {
+      "cardinalitate": 4,
+      "suma_cotelor": 1.0,
+      "niveluri": [
+        {
+          "nivel": "salariat",
+          "cota": 0.790517,
+          "acordate": 489694,
+          "neplati": 24226,
+          "rata": 0.04947171090517752,
+          "rar": false
+        },
+        {
+          "nivel": "independent",
+          "cota": 0.139917,
+          "acordate": 74370,
+          "neplati": 4826,
+          "rata": 0.06489175742907086,
+          "rar": false
+        },
+        {
+          "nivel": "fara_loc_de_munca",
+          "cota": 0.068265,
+          "acordate": 24430,
+          "neplati": 2234,
+          "rata": 0.09144494474007368,
+          "rar": false
+        },
+        {
+          "nivel": "pensionar",
+          "cota": 0.001301,
+          "acordate": 447,
+          "neplati": 20,
+          "rata": 0.0447427293064877,
+          "rar": true
+        }
+      ]
+    }
+  },
+  "niveluri_rare": [
+    {
+      "variabila": "restructured_24m",
+      "nivel": "True",
+      "cota": 0.004446
+    },
+    {
+      "variabila": "loan_grade",
+      "nivel": "G",
+      "cota": 0.001955
+    },
+    {
+      "variabila": "person_home_ownership",
+      "nivel": "OTHER",
+      "cota": 0.003428
+    },
+    {
+      "variabila": "employment_type",
+      "nivel": "pensionar",
+      "cota": 0.001301
+    }
+  ],
+  "putere_predictiva": [
+    {
+      "variabila": "loan_grade",
+      "tip": "categoriala",
+      "iv": 0.348097605914238,
+      "auc": 0.6521470880263432,
+      "directie": "+",
+      "marcaj": ""
+    },
+    {
+      "variabila": "loan_int_rate",
+      "tip": "numerica",
+      "iv": 0.29509269843477426,
+      "auc": 0.6498795630686499,
+      "directie": "+",
+      "marcaj": ""
+    },
+    {
+      "variabila": "person_home_ownership",
+      "tip": "categoriala",
+      "iv": 0.16698746537208498,
+      "auc": 0.5662322562877071,
+      "directie": "+",
+      "marcaj": ""
+    },
+    {
+      "variabila": "income_confirmed",
+      "tip": "numerica",
+      "iv": 0.15881750244218312,
+      "auc": 0.6133578169627898,
+      "directie": "-",
+      "marcaj": ""
+    },
+    {
+      "variabila": "person_income",
+      "tip": "numerica",
+      "iv": 0.12636326952704835,
+      "auc": 0.5990516591481441,
+      "directie": "-",
+      "marcaj": ""
+    },
+    {
+      "variabila": "product",
+      "tip": "categoriala",
+      "iv": 0.10025055008778906,
+      "auc": 0.5745571588765653,
+      "directie": "+",
+      "marcaj": ""
+    },
+    {
+      "variabila": "loan_intent",
+      "tip": "categoriala",
+      "iv": 0.09709850867375022,
+      "auc": 0.5759022392139104,
+      "directie": "+",
+      "marcaj": ""
+    },
+    {
+      "variabila": "dsti",
+      "tip": "numerica",
+      "iv": 0.09656892964489333,
+      "auc": 0.5877793139563429,
+      "directie": "+",
+      "marcaj": ""
+    },
+    {
+      "variabila": "cb_person_default_on_file",
+      "tip": "categoriala",
+      "iv": 0.09563589066254125,
+      "auc": 0.5569809444832445,
+      "directie": "+",
+      "marcaj": ""
+    },
+    {
+      "variabila": "fraud_score",
+      "tip": "numerica",
+      "iv": 0.06754270374511365,
+      "auc": 0.5402267089508096,
+      "directie": "+",
+      "marcaj": ""
+    },
+    {
+      "variabila": "loan_percent_income",
+      "tip": "numerica",
+      "iv": 0.06668728033707387,
+      "auc": 0.5684379008536293,
+      "directie": "+",
+      "marcaj": ""
+    },
+    {
+      "variabila": "bureau_inquiries_6m",
+      "tip": "numerica",
+      "iv": 0.03513601642372627,
+      "auc": 0.5406548723953541,
+      "directie": "+",
+      "marcaj": ""
+    },
+    {
+      "variabila": "income_confirmed_ratio",
+      "tip": "numerica",
+      "iv": 0.03437713203613771,
+      "auc": 0.5446065014179469,
+      "directie": "-",
+      "marcaj": ""
+    },
+    {
+      "variabila": "employment_type",
+      "tip": "categoriala",
+      "iv": 0.033561187134899716,
+      "auc": 0.5342146349993392,
+      "directie": "+",
+      "marcaj": ""
+    },
+    {
+      "variabila": "ext_max_dpd_12m",
+      "tip": "categoriala",
+      "iv": 0.024978649914171612,
+      "auc": 0.5280299687526953,
+      "directie": "+",
+      "marcaj": ""
+    },
+    {
+      "variabila": "flag_shared_phone",
+      "tip": "booleana",
+      "iv": 0.02422275666005176,
+      "auc": 0.5136285455542334,
+      "directie": "+",
+      "marcaj": ""
+    },
+    {
+      "variabila": "flag_multi_approvals_3d",
+      "tip": "booleana",
+      "iv": 0.022535046017419045,
+      "auc": 0.5100363302924981,
+      "directie": "+",
+      "marcaj": ""
+    },
+    {
+      "variabila": "channel",
+      "tip": "categoriala",
+      "iv": 0.014539079492326787,
+      "auc": 0.5274501874561892,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "flag_shared_guarantor",
+      "tip": "booleana",
+      "iv": 0.014121032229610598,
+      "auc": 0.5075927242271783,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "term_months",
+      "tip": "numerica",
+      "iv": 0.013602010268079898,
+      "auc": 0.5152116536652753,
+      "directie": "-",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "existing_debt_payment",
+      "tip": "numerica",
+      "iv": 0.012349080945918533,
+      "auc": 0.5056591451700239,
+      "directie": "-",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "loan_amnt",
+      "tip": "numerica",
+      "iv": 0.012294999584144373,
+      "auc": 0.5056396305260986,
+      "directie": "-",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "has_collateral",
+      "tip": "booleana",
+      "iv": 0.011559812674208532,
+      "auc": 0.5222022550002131,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "own_contribution_pct",
+      "tip": "numerica",
+      "iv": 0.009927574088773972,
+      "auc": 0.5199293374125821,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "flag_online_application",
+      "tip": "booleana",
+      "iv": 0.009622696920596403,
+      "auc": 0.519823605003174,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "has_guarantor",
+      "tip": "booleana",
+      "iv": 0.008351143304714257,
+      "auc": 0.5156821210931559,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "flag_partner_complaints",
+      "tip": "booleana",
+      "iv": 0.005522400485273458,
+      "auc": 0.5059137697537726,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "person_emp_length",
+      "tip": "numerica",
+      "iv": 0.005235611096570817,
+      "auc": 0.5077195555892071,
+      "directie": "-",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "monthly_payment",
+      "tip": "numerica",
+      "iv": 0.004899720551723992,
+      "auc": 0.5160226525610215,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "person_age",
+      "tip": "numerica",
+      "iv": 0.003984838846579429,
+      "auc": 0.5072575565658126,
+      "directie": "-",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "flag_holiday_application",
+      "tip": "booleana",
+      "iv": 0.002503533252740673,
+      "auc": 0.5089487560003417,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "prev_max_dpd_internal",
+      "tip": "categoriala",
+      "iv": 0.0024635986726385924,
+      "auc": 0.5068438655262999,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "refusals_12m",
+      "tip": "numerica",
+      "iv": 0.0024097779921556915,
+      "auc": 0.5073370155292244,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "bureau_active_loans",
+      "tip": "numerica",
+      "iv": 0.002170329775503489,
+      "auc": 0.5113437468278532,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "flag_recent_refusal",
+      "tip": "booleana",
+      "iv": 0.0021390962021645868,
+      "auc": 0.5074060594276639,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "cb_person_cred_hist_length",
+      "tip": "numerica",
+      "iv": 0.0018129061680430454,
+      "auc": 0.5080653297855255,
+      "directie": "-",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "prev_applications_internal",
+      "tip": "numerica",
+      "iv": 0.0017962119653986764,
+      "auc": 0.5055144219040157,
+      "directie": "-",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "locality_type",
+      "tip": "categoriala",
+      "iv": 0.00115769468573345,
+      "auc": 0.508505016624857,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "currency",
+      "tip": "categoriala",
+      "iv": 0.0006676772417687414,
+      "auc": 0.5027226646891398,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "dependents_under18",
+      "tip": "numerica",
+      "iv": 0.0006491058930190379,
+      "auc": 0.5019906436799014,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "region",
+      "tip": "categoriala",
+      "iv": 0.00034667422917768035,
+      "auc": 0.5048960143575952,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "is_resident",
+      "tip": "booleana",
+      "iv": 0.0002830918129327986,
+      "auc": 0.5012023228494095,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "dependents_over18",
+      "tip": "numerica",
+      "iv": 0.0002606092440212979,
+      "auc": 0.500357707295687,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "marital_status",
+      "tip": "categoriala",
+      "iv": 5.729091220176652e-05,
+      "auc": 0.5017942948915249,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "interest_type",
+      "tip": "categoriala",
+      "iv": 1.0836300511345554e-05,
+      "auc": 0.5005773777747253,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "restructured_24m",
+      "tip": "booleana",
+      "iv": 0.0,
+      "auc": 0.5,
+      "directie": "+",
+      "marcaj": "slab"
+    },
+    {
+      "variabila": "ever_stage23",
+      "tip": "booleana",
+      "iv": 0.0,
+      "auc": 0.5,
+      "directie": "+",
+      "marcaj": "slab"
+    }
+  ],
+  "excluse": {
+    "application_id": "identificator al cererii, fara continut predictiv",
+    "client_id": "identificator al clientului, fara continut predictiv",
+    "application_date": "data calendaristica; folosita doar pentru impartirea pe perioade",
+    "application_seq": "numar de ordine tehnic al cererii",
+    "incumbent_pd": "PD-ul modelului existent al institutiei; reper de comparatie, nu variabila de intrare",
+    "review_type": "tipul examinarii (automat/manual) rezulta din procesul de decizie",
+    "decision": "decizia institutiei, ulterioara cererii; ar introduce scurgere de informatie",
+    "refusal_reason": "motivul refuzului, rezultat al deciziei",
+    "gender": "atribut protejat; folosit doar la analiza echitatii",
+    "loan_id": "identificator al creditului, exista doar dupa acordare",
+    "target_default_12m": "variabila tinta",
+    "gt_true_pd": "adevar de baza (PD real simulat); doar pentru diagnostic",
+    "gt_true_default_12m": "adevar de baza (neplata simulata, inclusiv pentru cererile neacordate)",
+    "gt_is_fraud": "adevar de baza privind frauda; doar pentru diagnostic",
+    "is_disbursed": "indicator de acordare; defineste populatia pe care tinta este observata"
+  },
+  "psi": {
+    "loan_amnt": {
+      "toate": 6.546330855696018e-05,
+      "acordate": 4.316596646087451e-05
+    },
+    "term_months": {
+      "toate": 2.5086216093283655e-05,
+      "acordate": 5.497185867351668e-05
+    },
+    "loan_int_rate": {
+      "toate": 5.566612407363015e-05,
+      "acordate": 0.0001641030324071518
+    },
+    "person_age": {
+      "toate": 0.010169693663056393,
+      "acordate": 0.009477858102940363
+    },
+    "person_income": {
+      "toate": 0.0008116823177524259,
+      "acordate": 0.00044050979688257393
+    },
+    "income_confirmed": {
+      "toate": 0.0006958264285577727,
+      "acordate": 0.00031802901960876036
+    },
+    "income_confirmed_ratio": {
+      "toate": 5.782896086383633e-05,
+      "acordate": 8.675351193998652e-05
+    },
+    "person_emp_length": {
+      "toate": 0.016196518745121822,
+      "acordate": 0.014226625593350499
+    },
+    "cb_person_cred_hist_length": {
+      "toate": 0.02450393378877462,
+      "acordate": 0.023442201073488527
+    },
+    "loan_percent_income": {
+      "toate": 0.0005868299938979176,
+      "acordate": 0.0003058463014609859
+    },
+    "bureau_inquiries_6m": {
+      "toate": 3.0535053847068865e-05,
+      "acordate": 0.00020328064311169917
+    },
+    "bureau_active_loans": {
+      "toate": 5.058429595895291e-05,
+      "acordate": 5.8070121951623236e-05
+    },
+    "existing_debt_payment": {
+      "toate": 0.00025137609023318853,
+      "acordate": 9.875926181119598e-05
+    },
+    "prev_applications_internal": {
+      "toate": 0.29894729647880597,
+      "acordate": 0.29512574617741966
+    },
+    "refusals_12m": {
+      "toate": 0.01173105613340999,
+      "acordate": 0.011345994382314989
+    },
+    "own_contribution_pct": {
+      "toate": 3.1314060038102243e-06,
+      "acordate": 5.859656611206922e-06
+    },
+    "monthly_payment": {
+      "toate": 5.821749170222103e-05,
+      "acordate": 0.0001544561948073931
+    },
+    "dsti": {
+      "toate": 0.00021749132580995822,
+      "acordate": 9.022085582639974e-05
+    },
+    "fraud_score": {
+      "toate": 0.002495802004527824,
+      "acordate": 0.0026682449631719226
+    },
+    "dependents_under18": {
+      "toate": 4.318664826945594e-05,
+      "acordate": 7.949694252240641e-05
+    },
+    "dependents_over18": {
+      "toate": 5.955742958713737e-07,
+      "acordate": 7.66452099066603e-06
+    },
+    "restructured_24m": {
+      "toate": 0.005603355349790445,
+      "acordate": 0.0
+    },
+    "ever_stage23": {
+      "toate": 0.006918927669665595,
+      "acordate": 0.0
+    },
+    "has_collateral": {
+      "toate": 9.776285757249754e-06,
+      "acordate": 1.0351719735144752e-05
+    },
+    "has_guarantor": {
+      "toate": 1.6726401072469774e-07,
+      "acordate": 2.498299075784869e-07
+    },
+    "is_resident": {
+      "toate": 3.858154384238887e-08,
+      "acordate": 5.832859795830268e-06
+    },
+    "flag_shared_phone": {
+      "toate": 5.971031931859588e-07,
+      "acordate": 6.47148482136736e-07
+    },
+    "flag_shared_guarantor": {
+      "toate": 2.3827254241924852e-06,
+      "acordate": 5.14399183298947e-06
+    },
+    "flag_multi_approvals_3d": {
+      "toate": 9.329140415579514e-06,
+      "acordate": 1.5609345405565e-06
+    },
+    "flag_partner_complaints": {
+      "toate": 1.9017731699825634e-07,
+      "acordate": 1.7330238323461318e-06
+    },
+    "flag_holiday_application": {
+      "toate": 6.553197991114049e-09,
+      "acordate": 5.033475870736136e-06
+    },
+    "flag_recent_refusal": {
+      "toate": 0.010219796105443196,
+      "acordate": 0.010131492006862485
+    },
+    "flag_online_application": {
+      "toate": 6.263019393047763e-08,
+      "acordate": 1.8200997005242659e-06
+    },
+    "channel": {
+      "toate": 6.904513691226152e-07,
+      "acordate": 5.421916417129764e-06
+    },
+    "product": {
+      "toate": 1.0287387505168971e-05,
+      "acordate": 4.204933450801436e-05
+    },
+    "loan_intent": {
+      "toate": 9.500532730066599e-06,
+      "acordate": 3.493334293812859e-05
+    },
+    "loan_grade": {
+      "toate": 6.282198951232666e-05,
+      "acordate": 0.0002806615898057327
+    },
+    "currency": {
+      "toate": 2.91686528199101e-06,
+      "acordate": 1.274187692283383e-06
+    },
+    "interest_type": {
+      "toate": 3.4550917376198294e-08,
+      "acordate": 1.7743171119604977e-06
+    },
+    "person_home_ownership": {
+      "toate": 3.072387875424402e-05,
+      "acordate": 0.00012501355188257714
+    },
+    "cb_person_default_on_file": {
+      "toate": 1.1802999223125375e-06,
+      "acordate": 4.4147461999892725e-05
+    },
+    "ext_max_dpd_12m": {
+      "toate": 2.022233441868045e-06,
+      "acordate": 2.7315269876803046e-05
+    },
+    "prev_max_dpd_internal": {
+      "toate": 0.28098280232568806,
+      "acordate": 0.2781523040612755
+    },
+    "marital_status": {
+      "toate": 3.139613469216047e-05,
+      "acordate": 6.351561515100996e-05
+    },
+    "region": {
+      "toate": 3.5601092508354716e-05,
+      "acordate": 6.174652285280752e-05
+    },
+    "locality_type": {
+      "toate": 1.777099526533072e-05,
+      "acordate": 7.089285777270837e-05
+    },
+    "employment_type": {
+      "toate": 1.566583978915942e-05,
+      "acordate": 4.9215034266686164e-05
+    }
+  },
+  "corelatii_peste_0_8": [
+    {
+      "a": "bureau_active_loans",
+      "b": "existing_debt_payment",
+      "spearman": 0.9370155242206938
+    },
+    {
+      "a": "person_income",
+      "b": "income_confirmed",
+      "spearman": 0.8793438767128464
+    }
+  ],
+  "corelatii_top10": [
+    {
+      "a": "bureau_active_loans",
+      "b": "existing_debt_payment",
+      "spearman": 0.9370155242206938
+    },
+    {
+      "a": "person_income",
+      "b": "income_confirmed",
+      "spearman": 0.8793438767128464
+    },
+    {
+      "a": "person_age",
+      "b": "cb_person_cred_hist_length",
+      "spearman": 0.784658566808911
+    },
+    {
+      "a": "loan_amnt",
+      "b": "monthly_payment",
+      "spearman": 0.7063306850976686
+    },
+    {
+      "a": "loan_amnt",
+      "b": "loan_percent_income",
+      "spearman": 0.6470365816117515
+    },
+    {
+      "a": "term_months",
+      "b": "monthly_payment",
+      "spearman": -0.5475094883558996
+    },
+    {
+      "a": "monthly_payment",
+      "b": "dsti",
+      "spearman": 0.5465382413523233
+    },
+    {
+      "a": "loan_percent_income",
+      "b": "dsti",
+      "spearman": 0.5255445914159919
+    },
+    {
+      "a": "bureau_active_loans",
+      "b": "dsti",
+      "spearman": 0.4830240558778597
+    },
+    {
+      "a": "refusals_12m",
+      "b": "fraud_score",
+      "spearman": 0.4767902622532438
+    }
+  ],
+  "cramer_v_peste_0_8": [
+    {
+      "a": "flag_online_application",
+      "b": "channel",
+      "cramer_v": 0.9999999999999999
+    }
+  ],
+  "diagnostic_2025": {
+    "acordate_2025": 145340,
+    "rata_neplata": 0.05129351864593367,
+    "pd_real_medie": 0.046932167496903814,
+    "auc_gt_true_pd": 0.8274678674846093,
+    "acuratete_bayes_asteptata": 0.9587550273427824,
+    "acuratete_bayes_realizata": 0.9547612494839687,
+    "acuratete_mereu_fara_neplata": 0.9487064813540663,
+    "auc_incumbent_pd": 0.7066694859174508,
+    "acord_tinta_gt_true_default": 1.0,
+    "cota_pd_real_peste_0_5": 0.00988028072106784,
+    "cota_frauda_reala": 0.0044241089858263385,
+    "rata_neplata_frauda": 1.0,
+    "pd_real_medie_frauda": 0.04280818818040436,
+    "rata_neplata_fara_frauda": 0.04707768647587718,
+    "pd_real_medie_fara_frauda": 0.04695049350712178
+  },
+  "niveluri_niciodata_acordate": [
+    {
+      "variabila": "restructured_24m",
+      "nivel": "True",
+      "cota_cereri": 0.004446
+    },
+    {
+      "variabila": "ever_stage23",
+      "nivel": "True",
+      "cota_cereri": 0.006072
+    },
+    {
+      "variabila": "ext_max_dpd_12m",
+      "nivel": "31-60",
+      "cota_cereri": 0.050074
+    },
+    {
+      "variabila": "ext_max_dpd_12m",
+      "nivel": "60+",
+      "cota_cereri": 0.026567
+    },
+    {
+      "variabila": "prev_max_dpd_internal",
+      "nivel": "31-60",
+      "cota_cereri": 0.009181
+    },
+    {
+      "variabila": "prev_max_dpd_internal",
+      "nivel": "60+",
+      "cota_cereri": 0.005424
+    }
+  ],
+  "durata_secunde": 83.6447241306305
+}

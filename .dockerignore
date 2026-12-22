@@ -1,0 +1,11 @@
+.venv
+.pytest_cache
+**/__pycache__
+catboost_info
+data
+artifacts
+reports
+universal
+tests
+*.md
+!README.md

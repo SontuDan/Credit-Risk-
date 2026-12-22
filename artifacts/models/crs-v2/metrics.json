@@ -1,0 +1,587 @@
+{
+  "version": "crs-v2",
+  "trained_at": "2026-12-22T20:41:24",
+  "data": {
+    "file": "data\\synthetic\\v1\\model_dataset.parquet",
+    "sha256": "6b2076f2ee8892f30d06bdb9fef85c752a0d63a174df904dafea9dacbae4f0dd",
+    "extra_files": [
+      {
+        "file": "data\\synthetic\\_extra_s43\\model_dataset.parquet",
+        "sha256": "534c955543370fda6ad30cbcc27a3e0128865e2892bf2415d54742e3a29a9a70"
+      },
+      {
+        "file": "data\\synthetic\\_extra_s44\\model_dataset.parquet",
+        "sha256": "79ab8a450028c055e24c2013d4000abf9ace680eea7594f7e0399deedf40ecd6"
+      },
+      {
+        "file": "data\\synthetic\\_extra_s45\\model_dataset.parquet",
+        "sha256": "111bc648f743b87f88f8e7435c545329bd0a857b67f6d23a06c9ddcdf0862b41"
+      },
+      {
+        "file": "data\\synthetic\\_extra_s46\\model_dataset.parquet",
+        "sha256": "3a186688d841489ccf62e075bd4f318307640095fe20b54840365e628525985c"
+      }
+    ],
+    "rows": {
+      "train": 1566059,
+      "valid_a": 315442,
+      "valid_b": 337788,
+      "test": 145340
+    },
+    "features": [
+      "loan_amnt",
+      "term_months",
+      "loan_int_rate",
+      "person_age",
+      "person_income",
+      "income_confirmed",
+      "income_confirmed_ratio",
+      "person_emp_length",
+      "cb_person_cred_hist_length",
+      "loan_percent_income",
+      "bureau_inquiries_6m",
+      "bureau_active_loans",
+      "existing_debt_payment",
+      "prev_applications_internal",
+      "refusals_12m",
+      "own_contribution_pct",
+      "monthly_payment",
+      "dsti",
+      "fraud_score",
+      "dependents_under18",
+      "dependents_over18",
+      "restructured_24m",
+      "ever_stage23",
+      "has_collateral",
+      "has_guarantor",
+      "is_resident",
+      "flag_shared_phone",
+      "flag_shared_guarantor",
+      "flag_multi_approvals_3d",
+      "flag_partner_complaints",
+      "flag_holiday_application",
+      "flag_recent_refusal",
+      "flag_online_application",
+      "channel",
+      "product",
+      "loan_intent",
+      "loan_grade",
+      "currency",
+      "interest_type",
+      "person_home_ownership",
+      "cb_person_default_on_file",
+      "ext_max_dpd_12m",
+      "prev_max_dpd_internal",
+      "marital_status",
+      "region",
+      "locality_type",
+      "employment_type"
+    ]
+  },
+  "results_test": {
+    "scorecard": {
+      "auc": 0.76821,
+      "gini": 0.53642,
+      "ks": 0.39627,
+      "pr_auc": 0.17038,
+      "brier": 0.045701,
+      "logloss": 0.178134,
+      "mean_pd": 0.05534,
+      "default_rate": 0.05129,
+      "n": 145340,
+      "train_seconds": 38.7
+    },
+    "lightgbm": {
+      "auc": 0.83302,
+      "gini": 0.66603,
+      "ks": 0.49392,
+      "pr_auc": 0.36104,
+      "brier": 0.039668,
+      "logloss": 0.154665,
+      "mean_pd": 0.05365,
+      "default_rate": 0.05129,
+      "n": 145340,
+      "train_seconds": 157.1
+    },
+    "xgboost": {
+      "auc": 0.83249,
+      "gini": 0.66497,
+      "ks": 0.49187,
+      "pr_auc": 0.35881,
+      "brier": 0.03976,
+      "logloss": 0.154968,
+      "mean_pd": 0.05356,
+      "default_rate": 0.05129,
+      "n": 145340,
+      "train_seconds": 197.5
+    },
+    "catboost": {
+      "auc": 0.83097,
+      "gini": 0.66195,
+      "ks": 0.4895,
+      "pr_auc": 0.36053,
+      "brier": 0.039623,
+      "logloss": 0.154961,
+      "mean_pd": 0.05396,
+      "default_rate": 0.05129,
+      "n": 145340,
+      "train_seconds": 2310.1
+    },
+    "mlp": {
+      "auc": 0.81563,
+      "gini": 0.63126,
+      "ks": 0.45966,
+      "pr_auc": 0.33026,
+      "brier": 0.040703,
+      "logloss": 0.159703,
+      "mean_pd": 0.05558,
+      "default_rate": 0.05129,
+      "n": 145340,
+      "train_seconds": 674.9
+    },
+    "ensemble": {
+      "auc": 0.83328,
+      "gini": 0.66657,
+      "ks": 0.4936,
+      "pr_auc": 0.36332,
+      "brier": 0.039546,
+      "logloss": 0.154203,
+      "mean_pd": 0.04971,
+      "default_rate": 0.05129,
+      "n": 145340
+    },
+    "incumbent": {
+      "auc": 0.70667,
+      "gini": 0.41334,
+      "ks": 0.29834,
+      "pr_auc": 0.12248,
+      "brier": 0.047969,
+      "logloss": 0.192742,
+      "mean_pd": 0.06553,
+      "default_rate": 0.05129,
+      "n": 145340
+    },
+    "oracle_true_pd": {
+      "auc": 0.82747,
+      "gini": 0.65494,
+      "ks": 0.49233,
+      "pr_auc": 0.37017,
+      "brier": 0.039388,
+      "logloss": 0.156547,
+      "mean_pd": 0.04693,
+      "default_rate": 0.05129,
+      "n": 145340
+    }
+  },
+  "ensemble": {
+    "intercept": 0.04453855776235753,
+    "weights": {
+      "scorecard": 0.0,
+      "lightgbm": 0.393108,
+      "xgboost": 0.292982,
+      "catboost": 0.325924,
+      "mlp": 0.047084
+    }
+  },
+  "cutoff": {
+    "approve_below": 0.06037,
+    "refer_below": 0.09055,
+    "approval_at_cutoff": 0.77
+  },
+  "business_test": {
+    "approval_rate_test": 0.7724,
+    "bad_rate_approved_test": 0.02096,
+    "bad_rate_all_test": 0.05129,
+    "profit_with_model_test": 10648141.0,
+    "profit_all_booked_test": -5051382.0,
+    "econ_assumptions": {
+      "funding_rate": 0.05,
+      "opex_rate": 0.02,
+      "avg_balance_ratio": 0.75,
+      "ead_ratio": 0.85,
+      "lgd": 0.65,
+      "target_margin": 0.04
+    }
+  },
+  "fairness_test": {
+    "gender": {
+      "groups": [
+        {
+          "group": "F",
+          "n": 73008,
+          "default_rate": 0.0516,
+          "mean_pd": 0.04921,
+          "approval_rate": 0.7735,
+          "auc": 0.829
+        },
+        {
+          "group": "M",
+          "n": 72332,
+          "default_rate": 0.05099,
+          "mean_pd": 0.05021,
+          "approval_rate": 0.7713,
+          "auc": 0.8376
+        }
+      ],
+      "disparate_impact": 0.9972
+    },
+    "age_band": {
+      "groups": [
+        {
+          "group": "25-34",
+          "n": 79713,
+          "default_rate": 0.05113,
+          "mean_pd": 0.04988,
+          "approval_rate": 0.7695,
+          "auc": 0.8301
+        },
+        {
+          "group": "35-49",
+          "n": 19507,
+          "default_rate": 0.04732,
+          "mean_pd": 0.04522,
+          "approval_rate": 0.8027,
+          "auc": 0.8365
+        },
+        {
+          "group": "50+",
+          "n": 1651,
+          "default_rate": 0.04724,
+          "mean_pd": 0.05529,
+          "approval_rate": 0.7832,
+          "auc": 0.8733
+        },
+        {
+          "group": "<25",
+          "n": 44469,
+          "default_rate": 0.05348,
+          "mean_pd": 0.05118,
+          "approval_rate": 0.7639,
+          "auc": 0.8358
+        }
+      ],
+      "disparate_impact": 0.9517
+    }
+  },
+  "grades_test": [
+    {
+      "grade": "A",
+      "n": 40420,
+      "default_rate": 0.00383,
+      "mean_pd": 0.00413
+    },
+    {
+      "grade": "B",
+      "n": 23119,
+      "default_rate": 0.01523,
+      "mean_pd": 0.01484
+    },
+    {
+      "grade": "C",
+      "n": 30798,
+      "default_rate": 0.02916,
+      "mean_pd": 0.02907
+    },
+    {
+      "grade": "D",
+      "n": 23567,
+      "default_rate": 0.05605,
+      "mean_pd": 0.05304
+    },
+    {
+      "grade": "E",
+      "n": 15339,
+      "default_rate": 0.09427,
+      "mean_pd": 0.09055
+    },
+    {
+      "grade": "F",
+      "n": 7148,
+      "default_rate": 0.15165,
+      "mean_pd": 0.15046
+    },
+    {
+      "grade": "G",
+      "n": 4949,
+      "default_rate": 0.44433,
+      "mean_pd": 0.42545
+    }
+  ],
+  "importance": [
+    {
+      "feature": "person_home_ownership",
+      "label": "Situatia locativa",
+      "mean_abs_logodds": 0.47715
+    },
+    {
+      "feature": "person_income",
+      "label": "Venitul declarat",
+      "mean_abs_logodds": 0.33059
+    },
+    {
+      "feature": "loan_grade",
+      "label": "Clasa de risc a creditorului",
+      "mean_abs_logodds": 0.29136
+    },
+    {
+      "feature": "loan_int_rate",
+      "label": "Rata dobanzii",
+      "mean_abs_logodds": 0.27653
+    },
+    {
+      "feature": "product",
+      "label": "Produsul",
+      "mean_abs_logodds": 0.26711
+    },
+    {
+      "feature": "loan_intent",
+      "label": "Scopul creditului",
+      "mean_abs_logodds": 0.16346
+    },
+    {
+      "feature": "income_confirmed",
+      "label": "Venitul confirmat",
+      "mean_abs_logodds": 0.15061
+    },
+    {
+      "feature": "loan_percent_income",
+      "label": "Suma raportata la venit",
+      "mean_abs_logodds": 0.13414
+    },
+    {
+      "feature": "fraud_score",
+      "label": "Scorul antifrauda",
+      "mean_abs_logodds": 0.11321
+    },
+    {
+      "feature": "dsti",
+      "label": "Gradul de indatorare (DSTI)",
+      "mean_abs_logodds": 0.10657
+    },
+    {
+      "feature": "ext_max_dpd_12m",
+      "label": "Intarzieri la alti creditori (12 luni)",
+      "mean_abs_logodds": 0.09014
+    },
+    {
+      "feature": "loan_amnt",
+      "label": "Suma solicitata",
+      "mean_abs_logodds": 0.08413
+    },
+    {
+      "feature": "employment_type",
+      "label": "Tipul ocuparii",
+      "mean_abs_logodds": 0.08165
+    },
+    {
+      "feature": "prev_max_dpd_internal",
+      "label": "Intarzieri anterioare la noi",
+      "mean_abs_logodds": 0.06831
+    },
+    {
+      "feature": "has_collateral",
+      "label": "Gaj real",
+      "mean_abs_logodds": 0.06756
+    },
+    {
+      "feature": "person_emp_length",
+      "label": "Vechimea in munca",
+      "mean_abs_logodds": 0.06666
+    },
+    {
+      "feature": "bureau_inquiries_6m",
+      "label": "Interogari la biroul de credit (6 luni)",
+      "mean_abs_logodds": 0.06624
+    },
+    {
+      "feature": "person_age",
+      "label": "Varsta",
+      "mean_abs_logodds": 0.05983
+    },
+    {
+      "feature": "income_confirmed_ratio",
+      "label": "Gradul de confirmare a venitului",
+      "mean_abs_logodds": 0.04531
+    },
+    {
+      "feature": "locality_type",
+      "label": "Mediul de resedinta",
+      "mean_abs_logodds": 0.04084
+    },
+    {
+      "feature": "dependents_under18",
+      "label": "Persoane in intretinere sub 18 ani",
+      "mean_abs_logodds": 0.03757
+    },
+    {
+      "feature": "has_guarantor",
+      "label": "Garant",
+      "mean_abs_logodds": 0.03298
+    },
+    {
+      "feature": "flag_shared_phone",
+      "label": "Telefon comun cu alti clienti",
+      "mean_abs_logodds": 0.03084
+    },
+    {
+      "feature": "prev_applications_internal",
+      "label": "Cereri anterioare",
+      "mean_abs_logodds": 0.02818
+    },
+    {
+      "feature": "cb_person_cred_hist_length",
+      "label": "Durata istoricului de credit",
+      "mean_abs_logodds": 0.02354
+    },
+    {
+      "feature": "flag_multi_approvals_3d",
+      "label": "Aprobari multiple in 3 zile",
+      "mean_abs_logodds": 0.02052
+    },
+    {
+      "feature": "monthly_payment",
+      "label": "Rata lunara",
+      "mean_abs_logodds": 0.02038
+    },
+    {
+      "feature": "channel",
+      "label": "Canalul de depunere",
+      "mean_abs_logodds": 0.01707
+    },
+    {
+      "feature": "flag_shared_guarantor",
+      "label": "Garant comun cu alti clienti",
+      "mean_abs_logodds": 0.01676
+    },
+    {
+      "feature": "existing_debt_payment",
+      "label": "Plati lunare pentru datorii existente",
+      "mean_abs_logodds": 0.01562
+    }
+  ],
+  "stability_test": [
+    {
+      "month": "2025-01",
+      "psi": 0.0005,
+      "auc": 0.8215,
+      "default_rate": 0.04989,
+      "n": 11766
+    },
+    {
+      "month": "2025-02",
+      "psi": 0.00011,
+      "auc": 0.8389,
+      "default_rate": 0.05153,
+      "n": 10693
+    },
+    {
+      "month": "2025-03",
+      "psi": 0.0007,
+      "auc": 0.8443,
+      "default_rate": 0.05299,
+      "n": 11908
+    },
+    {
+      "month": "2025-04",
+      "psi": 0.00087,
+      "auc": 0.8383,
+      "default_rate": 0.05332,
+      "n": 11535
+    },
+    {
+      "month": "2025-05",
+      "psi": 0.00033,
+      "auc": 0.8345,
+      "default_rate": 0.05366,
+      "n": 12094
+    },
+    {
+      "month": "2025-06",
+      "psi": 0.00084,
+      "auc": 0.8358,
+      "default_rate": 0.05383,
+      "n": 11908
+    },
+    {
+      "month": "2025-07",
+      "psi": 0.00064,
+      "auc": 0.8377,
+      "default_rate": 0.05154,
+      "n": 12496
+    },
+    {
+      "month": "2025-08",
+      "psi": 0.0007,
+      "auc": 0.8268,
+      "default_rate": 0.04975,
+      "n": 12643
+    },
+    {
+      "month": "2025-09",
+      "psi": 0.0008,
+      "auc": 0.8297,
+      "default_rate": 0.04956,
+      "n": 12167
+    },
+    {
+      "month": "2025-10",
+      "psi": 0.00082,
+      "auc": 0.83,
+      "default_rate": 0.05058,
+      "n": 12674
+    },
+    {
+      "month": "2025-11",
+      "psi": 0.00147,
+      "auc": 0.836,
+      "default_rate": 0.04994,
+      "n": 12455
+    },
+    {
+      "month": "2025-12",
+      "psi": 0.00062,
+      "auc": 0.826,
+      "default_rate": 0.04938,
+      "n": 13001
+    }
+  ],
+  "total_seconds": 3439.5,
+  "hyperparameters": {
+    "scorecard": {},
+    "lightgbm": {
+      "learning_rate": 0.02,
+      "num_leaves": 15,
+      "min_child_samples": 50,
+      "subsample": 0.8,
+      "colsample_bytree": 1.0,
+      "reg_lambda": 5.0
+    },
+    "xgboost": {
+      "learning_rate": 0.03,
+      "max_depth": 6,
+      "min_child_weight": 5,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 1.0
+    },
+    "catboost": {
+      "iterations": 3000,
+      "learning_rate": 0.06,
+      "depth": 5,
+      "l2_leaf_reg": 3
+    },
+    "mlp": {
+      "hidden": [
+        512,
+        256,
+        64
+      ],
+      "dropout": 0.3,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "epochs": 30,
+      "batch": 4096,
+      "patience": 4
+    }
+  }
+}

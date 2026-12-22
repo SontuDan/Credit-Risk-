@@ -1,0 +1,176 @@
+[
+  {
+    "model": "qwen3:4b-instruct",
+    "questions": [
+      {
+        "question": "Care este rata de neplata pe produs?",
+        "seconds": 0.87,
+        "mode": "llm",
+        "correct": true,
+        "sql": "SELECT \n    product,\n    AVG(CAST(target_default_12m AS INT)) AS rate_of_default\nFROM model_dataset\nWHERE is_disbursed\nGROUP BY product LIMIT 200"
+      },
+      {
+        "question": "Cate cereri au fost refuzate in fiecare an?",
+        "seconds": 0.75,
+        "mode": "llm",
+        "correct": true,
+        "sql": "SELECT \n    EXTRACT(YEAR FROM application_date), EXTRACT(YEAR FROM application_date) AS an,\n    COUNT(*) AS cereri_refuzate\nFROM model_dataset\nWHERE decision = 'Refuzat'\nGROUP BY EXTRACT(YEAR FROM application_date) LIMIT 200"
+      },
+      {
+        "question": "Care este suma medie a creditelor acordate pe regiune?",
+        "seconds": 0.85,
+        "mode": "llm",
+        "correct": true,
+        "sql": "SELECT \n    m.region, AVG(l.loan_amnt) AS avg_loan_amount\nFROM model_dataset m\nJOIN loans l ON m.application_id = l.application_id\nWHERE m.is_disbursed = 1\nGROUP BY m.region LIMIT 200"
+      },
+      {
+        "question": "Care este rata de aprobare pe canal de depunere?",
+        "seconds": 0.67,
+        "mode": "llm",
+        "correct": true,
+        "sql": "SELECT \n    channel AS channel,\n    AVG(CASE WHEN decision <> 'Refuzat' THEN 1.0 ELSE 0.0 END) AS approval_rate\nFROM model_dataset\nGROUP BY channel LIMIT 200"
+      },
+      {
+        "question": "Cate credite au fost acordate pe fiecare produs in anul 2025?",
+        "seconds": 1.11,
+        "mode": "llm",
+        "correct": true,
+        "sql": "SELECT \n    l.product AS product,\n    COUNT(*) AS credits_granted\nFROM \n    model_dataset m\nJOIN \n    loans l ON m.application_id = l.application_id\nWHERE \n    m.is_disbursed = 1\n    AND EXTRACT(YEAR FROM m.application_date) = 2025\nGROUP BY \n    l.product LIMIT 200"
+      },
+      {
+        "question": "Cate dosare a examinat fiecare analist?",
+        "seconds": 0.7,
+        "mode": "llm",
+        "correct": true,
+        "sql": "SELECT \n    a.analyst_id,\n    COUNT(*) AS numar_dosare\nFROM analyst_reviews ar\nJOIN analysts a ON ar.analyst_id = a.analyst_id\nGROUP BY a.analyst_id LIMIT 200"
+      }
+    ],
+    "correct": 6,
+    "n": 6,
+    "median_seconds": 0.8,
+    "explain": {
+      "seconds": 1.15,
+      "mode": "llm",
+      "text": "Creditul dumneavoastră a fost refuzat din cauza clasei de risc a creditorului D, situației locative chirie, ratei dobanzii de 16,50 și a scopului creditului medical. În același timp, avem ca factor favorabil mediul de rezidență urban.",
+      "raw_codes": false,
+      "factors_mentioned": 4,
+      "invented_percent": false
+    }
+  },
+  {
+    "model": "qwen2.5:3b",
+    "questions": [
+      {
+        "question": "Care este rata de neplata pe produs?",
+        "seconds": 0.65,
+        "mode": "llm",
+        "correct": true,
+        "sql": "SELECT product, AVG(CAST(target_default_12m AS INT)) AS default_rate\nFROM model_dataset\nWHERE is_disbursed\nGROUP BY product LIMIT 200"
+      },
+      {
+        "question": "Cate cereri au fost refuzate in fiecare an?",
+        "seconds": 1.07,
+        "mode": "llm",
+        "correct": true,
+        "sql": "SELECT an, CAST(EXTRACT(YEAR FROM application_date) AS INT) AS an, COUNT(*) AS num_cerere_refuzate\nFROM model_dataset\nWHERE decision = 'Refuzat'\nGROUP BY an\nLIMIT 200"
+      },
+      {
+        "question": "Care este suma medie a creditelor acordate pe regiune?",
+        "seconds": 0.44,
+        "mode": "llm",
+        "correct": true,
+        "sql": "SELECT region, AVG(CAST(loan_amnt AS FLOAT)) AS average_loan_amount\nFROM model_dataset\nWHERE is_disbursed = TRUE\nGROUP BY region LIMIT 200"
+      },
+      {
+        "question": "Care este rata de aprobare pe canal de depunere?",
+        "seconds": 0.56,
+        "mode": "llm",
+        "correct": true,
+        "sql": "SELECT \n    channel, \n    AVG(CASE WHEN decision NOT IN ('Refuzat') THEN 1.0 ELSE 0.0 END) AS approval_rate\nFROM \n    model_dataset\nGROUP BY \n    channel LIMIT 200"
+      },
+      {
+        "question": "Cate credite au fost acordate pe fiecare produs in anul 2025?",
+        "seconds": 0.88,
+        "mode": "llm",
+        "correct": true,
+        "sql": "SELECT \n    product,\n    COUNT(DISTINCT loan_id) AS credit_count\nFROM \n    model_dataset\nWHERE \n    is_disbursed = 1\n    AND product IN ('Consum', 'Online Cash', 'Auto', 'HIL', 'Business', 'Refinantare')\n    AND YEAR(application_date) = 2025\nGROUP BY \n    product LIMIT 200"
+      },
+      {
+        "question": "Cate dosare a examinat fiecare analist?",
+        "seconds": 0.3,
+        "mode": "llm",
+        "correct": true,
+        "sql": "SELECT analyst_id, COUNT(*) AS num_of_reviews\nFROM analyst_reviews\nGROUP BY analyst_id LIMIT 200"
+      }
+    ],
+    "correct": 6,
+    "n": 6,
+    "median_seconds": 0.6,
+    "explain": {
+      "seconds": 0.74,
+      "mode": "llm",
+      "text": "Pentru decizia noastră referitoare la decuzirea creditului, factorii din listele noastre de factori de risc și de factori favorabile sunt următores: clasă de risc a creditorului \"D\", și mediul de resedinta urban.",
+      "raw_codes": false,
+      "factors_mentioned": 1,
+      "invented_percent": false
+    }
+  },
+  {
+    "model": "llama3.2:3b",
+    "questions": [
+      {
+        "question": "Care este rata de neplata pe produs?",
+        "seconds": 0.85,
+        "mode": "llm",
+        "correct": true,
+        "sql": "SELECT \n  product, \n  AVG(CAST(target_default_12m AS INT)) AS rata_neplata\nFROM \n  model_dataset\nWHERE \n  is_disbursed = TRUE\nGROUP BY \n  product\nORDER BY \n  rata_neplata DESC LIMIT 200"
+      },
+      {
+        "question": "Cate cereri au fost refuzate in fiecare an?",
+        "seconds": 0.73,
+        "mode": "llm",
+        "correct": false,
+        "sql": "SELECT \n  EXTRACT(YEAR FROM application_date), EXTRACT(YEAR FROM application_date) AS an,\n  COUNT(CASE WHEN decision = 'Refuzat' THEN 1 ELSE 0 END) AS num_refuzate\nFROM \n  model_dataset\nGROUP BY \n  EXTRACT(YEAR FROM application_date)\nORDER BY \n  an LIMIT 200"
+      },
+      {
+        "question": "Care este suma medie a creditelor acordate pe regiune?",
+        "seconds": 0.65,
+        "mode": "llm",
+        "correct": true,
+        "sql": "SELECT \n  region, \n  SUM(loan_amnt) / COUNT(DISTINCT loan_id) AS suma_medie\nFROM \n  model_dataset\nWHERE \n  is_disbursed = TRUE\nGROUP BY \n  region LIMIT 200"
+      },
+      {
+        "question": "Care este rata de aprobare pe canal de depunere?",
+        "seconds": 0.64,
+        "mode": "llm",
+        "correct": false,
+        "sql": "SELECT \n  channel, \n  AVG(CASE WHEN decision = 'Aprobat si acordat' THEN 1.0 ELSE 0.0 END) AS rata_aprobare\nFROM \n  model_dataset\nGROUP BY \n  channel LIMIT 200"
+      },
+      {
+        "question": "Cate credite au fost acordate pe fiecare produs in anul 2025?",
+        "seconds": 0.58,
+        "mode": "llm",
+        "correct": false,
+        "sql": "SELECT \n  product, \n  SUM(CASE WHEN year(application_date) = 2025 THEN 1 ELSE 0 END) AS num_credite\nFROM \n  model_dataset\nGROUP BY \n  product LIMIT 200"
+      },
+      {
+        "question": "Cate dosare a examinat fiecare analist?",
+        "seconds": 1.6,
+        "mode": "llm",
+        "correct": false,
+        "sql": "SELECT \n  a.analyst_name, \n  COUNT(ar.review_id) AS numar Dosare examinate\nFROM \n  analyst_reviews ar\n  JOIN analysts a ON ar.analyst_id = a.analyst_id\nGROUP BY \n  a.analyst_name\nORDER BY \n  numar Dosare examinate DESC LIMIT 200"
+      }
+    ],
+    "correct": 2,
+    "n": 6,
+    "median_seconds": 0.69,
+    "explain": {
+      "seconds": 2.06,
+      "mode": "llm",
+      "text": "Prezenta decizie de refuzare a creditului a fost luate în urma analizei detaliate a informațiilor furnizate de către dvs. Iată motivul pentru care a fost refuzat creditul:\n\n- Clasa de risc a creditorului a fost clasificată ca \"D\", ceea ce indică un nivel ridicat de risc pentru creditor.\n- Situarea locativă a fost identificată ca fiind \"chirie\", ceea ce poate afecta capacitatea dvs. de a plăti rata de credit în mod regulat.\n- Rata dobanzii a fost de 16,50%, ceea ce este relativ ridicată în comparație cu standardele de interes pe piața financiară.\n\nDin punct de vedere al factorilor favorabili, nu au fost identificate niciunul în această situație.",
+      "raw_codes": false,
+      "factors_mentioned": 3,
+      "invented_percent": true
+    }
+  }
+]

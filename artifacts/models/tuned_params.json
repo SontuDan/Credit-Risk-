@@ -1,0 +1,37 @@
+{
+  "lightgbm": {
+    "learning_rate": 0.02,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "colsample_bytree": 1.0,
+    "reg_lambda": 5.0
+  },
+  "xgboost": {
+    "learning_rate": 0.03,
+    "max_depth": 6,
+    "min_child_weight": 5,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0
+  },
+  "catboost": {
+    "iterations": 3000,
+    "learning_rate": 0.06,
+    "depth": 5,
+    "l2_leaf_reg": 3
+  },
+  "mlp": {
+    "hidden": [
+      512,
+      256,
+      64
+    ],
+    "dropout": 0.3,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "epochs": 30,
+    "batch": 4096,
+    "patience": 4
+  }
+}

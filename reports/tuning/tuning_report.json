@@ -1,0 +1,643 @@
+{
+  "oracle_auc_valid_b": 0.82696,
+  "best": {
+    "lightgbm": {
+      "params": {
+        "learning_rate": 0.02,
+        "num_leaves": 15,
+        "min_child_samples": 50,
+        "subsample": 0.8,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 5.0
+      },
+      "auc_valid_b": 0.81959,
+      "baseline_auc_valid_b": 0.81861
+    },
+    "xgboost": {
+      "params": {
+        "learning_rate": 0.03,
+        "max_depth": 6,
+        "min_child_weight": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0
+      },
+      "auc_valid_b": 0.8178,
+      "baseline_auc_valid_b": 0.8178
+    },
+    "catboost": {
+      "params": {
+        "iterations": 3000,
+        "learning_rate": 0.06,
+        "depth": 5,
+        "l2_leaf_reg": 3
+      },
+      "auc_valid_b": 0.8176,
+      "baseline_auc_valid_b": 0.81714
+    },
+    "mlp": {
+      "params": {
+        "hidden": [
+          512,
+          256,
+          64
+        ],
+        "dropout": 0.3,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "epochs": 30,
+        "batch": 4096,
+        "patience": 4
+      },
+      "auc_valid_b": 0.78858,
+      "baseline_auc_valid_b": 0.78743
+    }
+  },
+  "trials": [
+    {
+      "model": "lightgbm",
+      "trial": 0,
+      "baseline": true,
+      "params": {
+        "learning_rate": 0.03,
+        "num_leaves": 63,
+        "min_child_samples": 100,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0
+      },
+      "auc_valid_b": 0.81861,
+      "seconds": 5.4
+    },
+    {
+      "model": "lightgbm",
+      "trial": 1,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.05,
+        "num_leaves": 127,
+        "min_child_samples": 400,
+        "subsample": 1.0,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 10.0
+      },
+      "auc_valid_b": 0.81681,
+      "seconds": 4.8
+    },
+    {
+      "model": "lightgbm",
+      "trial": 2,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "min_child_samples": 50,
+        "subsample": 0.7,
+        "colsample_bytree": 0.6,
+        "reg_lambda": 30.0
+      },
+      "auc_valid_b": 0.81897,
+      "seconds": 7.4
+    },
+    {
+      "model": "lightgbm",
+      "trial": 3,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.05,
+        "num_leaves": 15,
+        "min_child_samples": 200,
+        "subsample": 1.0,
+        "colsample_bytree": 0.5,
+        "reg_lambda": 10.0
+      },
+      "auc_valid_b": 0.81901,
+      "seconds": 8.1
+    },
+    {
+      "model": "lightgbm",
+      "trial": 4,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.01,
+        "num_leaves": 63,
+        "min_child_samples": 800,
+        "subsample": 0.7,
+        "colsample_bytree": 0.6,
+        "reg_lambda": 1.0
+      },
+      "auc_valid_b": 0.81654,
+      "seconds": 18.4
+    },
+    {
+      "model": "lightgbm",
+      "trial": 5,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.03,
+        "num_leaves": 31,
+        "min_child_samples": 800,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 5.0
+      },
+      "auc_valid_b": 0.81745,
+      "seconds": 7.4
+    },
+    {
+      "model": "lightgbm",
+      "trial": 6,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.03,
+        "num_leaves": 63,
+        "min_child_samples": 200,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 10.0
+      },
+      "auc_valid_b": 0.81734,
+      "seconds": 4.6
+    },
+    {
+      "model": "lightgbm",
+      "trial": 7,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.03,
+        "num_leaves": 127,
+        "min_child_samples": 100,
+        "subsample": 1.0,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0
+      },
+      "auc_valid_b": 0.8176,
+      "seconds": 5.2
+    },
+    {
+      "model": "lightgbm",
+      "trial": 8,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.05,
+        "num_leaves": 15,
+        "min_child_samples": 800,
+        "subsample": 0.9,
+        "colsample_bytree": 0.5,
+        "reg_lambda": 0.0
+      },
+      "auc_valid_b": 0.81778,
+      "seconds": 8.4
+    },
+    {
+      "model": "lightgbm",
+      "trial": 9,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.02,
+        "num_leaves": 15,
+        "min_child_samples": 50,
+        "subsample": 0.8,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 5.0
+      },
+      "auc_valid_b": 0.81959,
+      "seconds": 11.7
+    },
+    {
+      "model": "lightgbm",
+      "trial": 10,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.05,
+        "num_leaves": 255,
+        "min_child_samples": 800,
+        "subsample": 0.9,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 5.0
+      },
+      "auc_valid_b": 0.81379,
+      "seconds": 5.7
+    },
+    {
+      "model": "lightgbm",
+      "trial": 11,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.02,
+        "num_leaves": 63,
+        "min_child_samples": 100,
+        "subsample": 0.7,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 0.0
+      },
+      "auc_valid_b": 0.81919,
+      "seconds": 7.5
+    },
+    {
+      "model": "lightgbm",
+      "trial": 12,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.01,
+        "num_leaves": 15,
+        "min_child_samples": 800,
+        "subsample": 0.9,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0
+      },
+      "auc_valid_b": 0.81829,
+      "seconds": 22.2
+    },
+    {
+      "model": "lightgbm",
+      "trial": 13,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.03,
+        "num_leaves": 31,
+        "min_child_samples": 200,
+        "subsample": 0.6,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 30.0
+      },
+      "auc_valid_b": 0.81769,
+      "seconds": 7.1
+    },
+    {
+      "model": "lightgbm",
+      "trial": 14,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "min_child_samples": 200,
+        "subsample": 0.7,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 30.0
+      },
+      "auc_valid_b": 0.81873,
+      "seconds": 11.8
+    },
+    {
+      "model": "lightgbm",
+      "trial": 15,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.01,
+        "num_leaves": 63,
+        "min_child_samples": 800,
+        "subsample": 1.0,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 10.0
+      },
+      "auc_valid_b": 0.81678,
+      "seconds": 13.9
+    },
+    {
+      "model": "lightgbm",
+      "trial": 16,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.01,
+        "num_leaves": 127,
+        "min_child_samples": 200,
+        "subsample": 0.6,
+        "colsample_bytree": 0.6,
+        "reg_lambda": 5.0
+      },
+      "auc_valid_b": 0.81849,
+      "seconds": 17.1
+    },
+    {
+      "model": "lightgbm",
+      "trial": 17,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.03,
+        "num_leaves": 63,
+        "min_child_samples": 400,
+        "subsample": 1.0,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0
+      },
+      "auc_valid_b": 0.81816,
+      "seconds": 7.1
+    },
+    {
+      "model": "lightgbm",
+      "trial": 18,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.03,
+        "num_leaves": 63,
+        "min_child_samples": 50,
+        "subsample": 0.6,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0
+      },
+      "auc_valid_b": 0.81823,
+      "seconds": 5.2
+    },
+    {
+      "model": "lightgbm",
+      "trial": 19,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.03,
+        "num_leaves": 31,
+        "min_child_samples": 100,
+        "subsample": 0.6,
+        "colsample_bytree": 0.6,
+        "reg_lambda": 30.0
+      },
+      "auc_valid_b": 0.81758,
+      "seconds": 10.8
+    },
+    {
+      "model": "lightgbm",
+      "trial": 20,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.02,
+        "num_leaves": 31,
+        "min_child_samples": 200,
+        "subsample": 1.0,
+        "colsample_bytree": 0.6,
+        "reg_lambda": 5.0
+      },
+      "auc_valid_b": 0.81903,
+      "seconds": 13.7
+    },
+    {
+      "model": "lightgbm",
+      "trial": 21,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.02,
+        "num_leaves": 127,
+        "min_child_samples": 200,
+        "subsample": 0.9,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 10.0
+      },
+      "auc_valid_b": 0.81865,
+      "seconds": 8.9
+    },
+    {
+      "model": "lightgbm",
+      "trial": 22,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.05,
+        "num_leaves": 15,
+        "min_child_samples": 200,
+        "subsample": 0.8,
+        "colsample_bytree": 0.6,
+        "reg_lambda": 1.0
+      },
+      "auc_valid_b": 0.81887,
+      "seconds": 7.5
+    },
+    {
+      "model": "lightgbm",
+      "trial": 23,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.01,
+        "num_leaves": 63,
+        "min_child_samples": 800,
+        "subsample": 0.6,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 30.0
+      },
+      "auc_valid_b": 0.8147,
+      "seconds": 20.1
+    },
+    {
+      "model": "xgboost",
+      "trial": 0,
+      "baseline": true,
+      "params": {
+        "learning_rate": 0.03,
+        "max_depth": 6,
+        "min_child_weight": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0
+      },
+      "auc_valid_b": 0.8178,
+      "seconds": 22.8
+    },
+    {
+      "model": "xgboost",
+      "trial": 1,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 10,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 5.0
+      },
+      "auc_valid_b": 0.81713,
+      "seconds": 38.5
+    },
+    {
+      "model": "xgboost",
+      "trial": 2,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.02,
+        "max_depth": 5,
+        "min_child_weight": 20,
+        "subsample": 0.8,
+        "colsample_bytree": 0.6,
+        "reg_lambda": 10.0
+      },
+      "auc_valid_b": 0.81702,
+      "seconds": 58.3
+    },
+    {
+      "model": "xgboost",
+      "trial": 3,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.03,
+        "max_depth": 7,
+        "min_child_weight": 50,
+        "subsample": 0.7,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 10.0
+      },
+      "auc_valid_b": 0.81385,
+      "seconds": 21.5
+    },
+    {
+      "model": "xgboost",
+      "trial": 4,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.02,
+        "max_depth": 8,
+        "min_child_weight": 100,
+        "subsample": 0.8,
+        "colsample_bytree": 0.5,
+        "reg_lambda": 20.0
+      },
+      "auc_valid_b": 0.81171,
+      "seconds": 30.2
+    },
+    {
+      "model": "xgboost",
+      "trial": 5,
+      "baseline": false,
+      "params": {
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_weight": 5,
+        "subsample": 0.9,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0
+      },
+      "auc_valid_b": 0.81754,
+      "seconds": 32.0
+    },
+    {
+      "model": "catboost",
+      "trial": 0,
+      "baseline": true,
+      "params": {
+        "iterations": 2000,
+        "learning_rate": 0.08,
+        "depth": 6,
+        "l2_leaf_reg": 3
+      },
+      "auc_valid_b": 0.81714,
+      "seconds": 344.2
+    },
+    {
+      "model": "catboost",
+      "trial": 1,
+      "baseline": false,
+      "params": {
+        "iterations": 3000,
+        "learning_rate": 0.05,
+        "depth": 7,
+        "l2_leaf_reg": 5
+      },
+      "auc_valid_b": 0.81624,
+      "seconds": 395.4
+    },
+    {
+      "model": "catboost",
+      "trial": 2,
+      "baseline": false,
+      "params": {
+        "iterations": 3000,
+        "learning_rate": 0.06,
+        "depth": 5,
+        "l2_leaf_reg": 3
+      },
+      "auc_valid_b": 0.8176,
+      "seconds": 491.5
+    },
+    {
+      "model": "mlp",
+      "trial": 0,
+      "baseline": true,
+      "params": {
+        "hidden": [
+          256,
+          128,
+          64
+        ],
+        "dropout": 0.2,
+        "lr": 0.002,
+        "weight_decay": 0.0001,
+        "epochs": 20,
+        "batch": 4096,
+        "patience": 3
+      },
+      "auc_valid_b": 0.78743,
+      "seconds": 42.5
+    },
+    {
+      "model": "mlp",
+      "trial": 1,
+      "baseline": false,
+      "params": {
+        "hidden": [
+          256,
+          128,
+          64
+        ],
+        "dropout": 0.2,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "epochs": 30,
+        "batch": 4096,
+        "patience": 4
+      },
+      "auc_valid_b": 0.78827,
+      "seconds": 56.1
+    },
+    {
+      "model": "mlp",
+      "trial": 2,
+      "baseline": false,
+      "params": {
+        "hidden": [
+          512,
+          256,
+          64
+        ],
+        "dropout": 0.3,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "epochs": 30,
+        "batch": 4096,
+        "patience": 4
+      },
+      "auc_valid_b": 0.78858,
+      "seconds": 88.0
+    }
+  ],
+  "learning_curve": [
+    {
+      "fraction": 0.05,
+      "train_rows": 15672,
+      "auc_valid_b": 0.78123
+    },
+    {
+      "fraction": 0.1,
+      "train_rows": 31345,
+      "auc_valid_b": 0.79392
+    },
+    {
+      "fraction": 0.25,
+      "train_rows": 78363,
+      "auc_valid_b": 0.80778
+    },
+    {
+      "fraction": 0.5,
+      "train_rows": 156726,
+      "auc_valid_b": 0.81412
+    },
+    {
+      "fraction": 0.75,
+      "train_rows": 235089,
+      "auc_valid_b": 0.8173
+    },
+    {
+      "fraction": 1.0,
+      "train_rows": 313453,
+      "auc_valid_b": 0.81892
+    }
+  ],
+  "gain_from_50_to_100pct": 0.0048,
+  "gap_best_to_oracle": 0.00737,
+  "dataset_enlargement": "poate ajuta",
+  "total_seconds": 1900.2
+}
