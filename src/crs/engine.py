@@ -2,7 +2,7 @@
 
 Motorul lucreaza in doua moduri, dupa setul de variabile al modelului incarcat:
 - setul "v1" (crs-v1, crs-v2): dosar complet; campurile lipsa primesc valorile implicite din DEFAULTS;
-- setul "v2" (crs-v3): dosar partial. Sunt obligatorii doar produsul, suma, termenul, varsta si venitul declarat.
+- seturile "v2" (crs-v3) si "v3" (crs-v4, v2 curatat): dosar partial. Sunt obligatorii doar produsul, suma, termenul, varsta si venitul declarat.
   Restul campurilor pot lipsi si raman lipsa pentru model, ca in datele de antrenare. Daca PD-ul indica aprobare,
   dar lipseste venitul confirmat sau evaluarea gajului, decizia este "Aprobat conditionat", cu lista documentelor.
 """
@@ -176,8 +176,8 @@ class DecisionEngine:
 
     @property
     def partial(self) -> bool:
-        """True pentru modelele pe setul v2 (dosar partial, gaj, istoric intern)."""
-        return self.feature_set == "v2"
+        """True pentru modelele pe seturile v2 si v3 (dosar partial, gaj, istoric intern)."""
+        return self.feature_set in F.PARTIAL_SETS
 
     def _activate(self) -> None:
         # Listele de variabile sunt globale; daca alt model a fost incarcat intre timp, se reactiveaza setul propriu.
@@ -198,7 +198,8 @@ class DecisionEngine:
         self._activate()
         base = set(DEFAULTS) | {"income_confirmed", "loan_int_rate", "flag_recent_refusal"}
         if self.partial:
-            base |= set(FEATURES) | {"external_debt_payment"}
+            v2 = F.INPUT_V2   # schema de intrare a dosarului partial, aceeasi pentru v2 si v3
+            base |= set(v2["NUMERIC"] + v2["BOOLEAN"] + v2["CATEGORICAL"]) | {"external_debt_payment"}
         return base - DERIVED
 
     # --------------------------------------------------------------- pregatirea cererii
@@ -281,15 +282,16 @@ class DecisionEngine:
             given["external_debt_payment"] = given["existing_debt_payment"]
         given.pop("existing_debt_payment", None)
         a = {**SYSTEM_DEFAULTS_V2, **given}
+        IN = F.INPUT_V2   # schema de intrare v2; modelul (v2 sau v3) primeste apoi doar coloanele lui
 
-        for c in BOOLEAN + ["is_blacklisted"]:
+        for c in IN["BOOLEAN"] + ["is_blacklisted"]:
             if c == "flag_online_application" or a.get(c) is None:
                 continue
             try:
                 a[c] = _to_bool(c, a[c])
             except ValueError as e:
                 errs.append(str(e))
-        for c in CATEGORICAL:
+        for c in IN["CATEGORICAL"]:
             v = a.get(c)
             if v is None:
                 continue
@@ -299,8 +301,8 @@ class DecisionEngine:
                 errs.append(f"{_label(c)}: valoare nepermisa")
                 continue
             a[c] = v.strip()
-            if a[c] not in CATEGORY_VALUES[c]:
-                errs.append(f"{_label(c)}: valoare nepermisa '{a[c]}'; permise: {', '.join(map(str, CATEGORY_VALUES[c]))}")
+            if a[c] not in IN["CATEGORY_VALUES"][c]:
+                errs.append(f"{_label(c)}: valoare nepermisa '{a[c]}'; permise: {', '.join(map(str, IN["CATEGORY_VALUES"][c]))}")
         for c, (lo, hi) in {**NUM_RANGES, **NUM_RANGES_V2}.items():
             if a.get(c) is None:
                 continue
@@ -439,7 +441,7 @@ class DecisionEngine:
             errs.append("Credite active la noi: mai multe decat creditele anterioare")
         if errs:
             raise ValueError("; ".join(errs))
-        for c in BOOLEAN:
+        for c in IN["BOOLEAN"]:
             if a.get(c) is None and c != "flag_online_application":
                 a[c] = False
 
@@ -471,7 +473,7 @@ class DecisionEngine:
         a["assumptions"] = assumptions
         a["imputed"] = imputed
         a["marginal"] = marginal
-        for c in FEATURES:          # dosarul complet, cu necunoscutele explicite (None)
+        for c in IN["NUMERIC"] + IN["BOOLEAN"] + IN["CATEGORICAL"]:   # dosarul complet, cu necunoscutele explicite (None)
             a.setdefault(c, None)
         return a
 
@@ -610,7 +612,7 @@ class DecisionEngine:
             derived += ["dsti_basis", "existing_debt_payment", "ltv_appraised", "collateral_coverage",
                         "dossier_completeness"]
         res = {
-            "model_version": self.version, "feature_set": self.feature_set,
+            "model_version": self.version, "feature_set": self.feature_set, "partial": self.partial,
             "pd": round(pd_, 6), "score": int(pd_to_score(np.array([pd_]))[0]),
             "grade": str(pd_to_grade(np.array([pd_]))[0]), "decision": decision,
             "knockouts": kos, "knockout_failed": ko_failed,

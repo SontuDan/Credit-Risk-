@@ -21,9 +21,17 @@
       "version": "crs-v3",
       "trained_at": "2026-12-23T00:06:01",
       "auc_test": 0.82937,
+      "role": "retras",
+      "test_set": "v2, cereri acordate 2025",
+      "note": "Inlocuit de crs-v4 (set v3 curatat + monotonie): AUC test 0,8294 vs 0,8288 (diferenta nesemnificativa), dar relatii ilogice in 29% din cereri; vezi reports/curatare_variabile_v3.md"
+    },
+    {
+      "version": "crs-v4",
+      "trained_at": "2026-12-23T21:57:57",
+      "auc_test": 0.82879,
       "role": "champion",
       "test_set": "v2, cereri acordate 2025"
     }
   ],
-  "active": "crs-v3"
+  "active": "crs-v4"
 }

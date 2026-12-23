@@ -1,0 +1,163 @@
+Variable,Bin,Points
+loan_int_rate,"(-inf, 6.41)",45.07303589904336
+loan_int_rate,"[6.41, 6.87)",43.092347024893584
+loan_int_rate,"[6.87, 7.37)",42.227440861501854
+loan_int_rate,"[7.37, 7.86)",41.4952194733695
+loan_int_rate,"[7.86, 9.07)",40.03279911749349
+loan_int_rate,"[9.07, 9.44)",39.00570044767018
+loan_int_rate,"[9.44, 10.62)",37.28915265700334
+loan_int_rate,"[10.62, 11.12)",36.867658328106174
+loan_int_rate,"[11.12, 11.82)",35.782748436386726
+loan_int_rate,"[11.82, 12.28)",35.198142219530425
+loan_int_rate,"[12.28, 12.76)",34.315738155718044
+loan_int_rate,"[12.76, 13.57)",32.975436873046036
+loan_int_rate,"[13.57, 13.99)",31.632475869867864
+loan_int_rate,"[13.99, 14.78)",28.959043042095434
+loan_int_rate,"[14.78, 15.34)",26.78043457976235
+loan_int_rate,"[15.34, 16.18)",25.417596430884934
+loan_int_rate,"[16.18, inf)",22.033568926052084
+loan_int_rate,Special,35.683170399160744
+loan_int_rate,Missing,35.683170399160744
+person_income,"(-inf, 22450.00)",22.860335953527432
+person_income,"[22450.00, 34050.00)",24.53430114788746
+person_income,"[34050.00, 44750.00)",31.42130949739532
+person_income,"[44750.00, 59350.00)",32.410005802400214
+person_income,"[59350.00, 79050.00)",38.57492898894049
+person_income,"[79050.00, 88050.00)",42.60659026063396
+person_income,"[88050.00, inf)",47.73775242298665
+person_income,Special,35.683170399160744
+person_income,Missing,35.683170399160744
+income_confirmed,"(-inf, 17850.00)",27.71286477275535
+income_confirmed,"[17850.00, 27350.00)",30.995001471840908
+income_confirmed,"[27350.00, 30150.00)",31.689728515329694
+income_confirmed,"[30150.00, 32150.00)",32.36259727205515
+income_confirmed,"[32150.00, 34050.00)",33.31463205729101
+income_confirmed,"[34050.00, 35450.00)",34.02825052260356
+income_confirmed,"[35450.00, 43250.00)",34.5004713488021
+income_confirmed,"[43250.00, 48450.00)",35.53477762097686
+income_confirmed,"[48450.00, 51250.00)",35.73018856108398
+income_confirmed,"[51250.00, 54350.00)",36.151340856400495
+income_confirmed,"[54350.00, 57550.00)",37.18326538948845
+income_confirmed,"[57550.00, 63450.00)",38.066193672845564
+income_confirmed,"[63450.00, 68850.00)",38.78999412570181
+income_confirmed,"[68850.00, 77050.00)",39.80248269948435
+income_confirmed,"[77050.00, 80550.00)",41.33695215674467
+income_confirmed,"[80550.00, 114350.00)",42.30896453176924
+income_confirmed,"[114350.00, inf)",42.849304082349335
+income_confirmed,Special,35.683170399160744
+income_confirmed,Missing,35.683170399160744
+loan_percent_income,"(-inf, 0.02)",47.745744628980574
+loan_percent_income,"[0.02, 0.03)",41.45415623855297
+loan_percent_income,"[0.03, 0.06)",40.99001366444807
+loan_percent_income,"[0.06, 0.07)",39.82095300168638
+loan_percent_income,"[0.07, 0.10)",39.745231088786504
+loan_percent_income,"[0.10, 0.11)",39.66375192859469
+loan_percent_income,"[0.11, 0.13)",38.04917550704873
+loan_percent_income,"[0.13, 0.16)",37.147367161586345
+loan_percent_income,"[0.16, 0.18)",36.059606378198126
+loan_percent_income,"[0.18, 0.20)",35.50503522708827
+loan_percent_income,"[0.20, 0.23)",33.081589135907755
+loan_percent_income,"[0.23, 0.23)",32.253130992592496
+loan_percent_income,"[0.23, 0.25)",30.796082056234212
+loan_percent_income,"[0.25, 0.28)",27.834441886321518
+loan_percent_income,"[0.28, 0.31)",27.130060779321962
+loan_percent_income,"[0.31, inf)",17.41880155499482
+loan_percent_income,Special,35.683170399160744
+loan_percent_income,Missing,35.683170399160744
+bureau_inquiries_6m,"(-inf, 0.50)",37.398891686648746
+bureau_inquiries_6m,"[0.50, 1.50)",35.38114080558666
+bureau_inquiries_6m,"[1.50, 2.50)",32.58482770062405
+bureau_inquiries_6m,"[2.50, inf)",27.831140369948855
+bureau_inquiries_6m,Special,35.683170399160744
+bureau_inquiries_6m,Missing,35.683170399160744
+existing_debt_payment,"(-inf, 37.76)",35.62865468220157
+existing_debt_payment,"[37.76, 113.76)",36.88866980929437
+existing_debt_payment,"[113.76, 154.40)",36.523386232134364
+existing_debt_payment,"[154.40, 187.83)",36.41595988109238
+existing_debt_payment,"[187.83, 211.25)",36.16237571362347
+existing_debt_payment,"[211.25, 229.03)",36.0374873049639
+existing_debt_payment,"[229.03, 265.18)",35.959118136585836
+existing_debt_payment,"[265.18, 330.23)",35.80126724721073
+existing_debt_payment,"[330.23, 378.54)",35.670783804964834
+existing_debt_payment,"[378.54, 413.07)",35.515622458374445
+existing_debt_payment,"[413.07, 478.39)",35.418098332041076
+existing_debt_payment,"[478.39, 532.08)",35.27403426446854
+existing_debt_payment,"[532.08, 628.60)",35.10001200179513
+existing_debt_payment,"[628.60, 936.40)",35.08680293331894
+existing_debt_payment,"[936.40, 1267.43)",34.775566415018766
+existing_debt_payment,"[1267.43, inf)",34.51760235280536
+existing_debt_payment,Special,35.683170399160744
+existing_debt_payment,Missing,35.683170399160744
+dsti,"(-inf, 0.02)",41.3031727658195
+dsti,"[0.02, 0.03)",40.079202218846426
+dsti,"[0.03, 0.04)",39.31551127784702
+dsti,"[0.04, 0.05)",38.79231929249559
+dsti,"[0.05, 0.07)",38.083528660014565
+dsti,"[0.07, 0.09)",37.725832234787035
+dsti,"[0.09, 0.12)",36.809907174504474
+dsti,"[0.12, 0.14)",36.28352675064153
+dsti,"[0.14, 0.15)",35.92993739564628
+dsti,"[0.15, 0.16)",35.36787032170942
+dsti,"[0.16, 0.18)",35.007418373851266
+dsti,"[0.18, 0.21)",34.36390441102496
+dsti,"[0.21, 0.25)",33.67490667597789
+dsti,"[0.25, 0.30)",32.650381694973106
+dsti,"[0.30, 0.35)",31.548733997382406
+dsti,"[0.35, 0.39)",30.184779321967667
+dsti,"[0.39, inf)",28.21854727717331
+dsti,Special,35.683170399160744
+dsti,Missing,35.683170399160744
+fraud_score,"(-inf, 0.50)",38.716781990621065
+fraud_score,"[0.50, 1.50)",35.241105846134175
+fraud_score,"[1.50, inf)",21.15941356200664
+fraud_score,Special,35.683170399160744
+fraud_score,Missing,35.683170399160744
+flag_shared_phone,"(-inf, 0.50)",36.33979603593454
+flag_shared_phone,"[0.50, inf)",15.661574218173161
+flag_shared_phone,Special,35.683170399160744
+flag_shared_phone,Missing,35.683170399160744
+product,['Business'],43.788036320904425
+product,['Auto'],36.97467096821461
+product,['Consum'],35.2351699326577
+product,['Refinantare'],34.716282006942556
+product,['HIL'],31.70445001952881
+product,['Online Cash'],30.77830107956407
+product,Special,35.683170399160744
+product,Missing,35.683170399160744
+loan_intent,['VENTURE'],51.99401234774658
+loan_intent,['EDUCATION'],36.8332106195616
+loan_intent,['PERSONAL'],33.88290791701358
+loan_intent,['DEBTCONSOLIDATION'],33.73733145504158
+loan_intent,['MEDICAL'],30.838205968881294
+loan_intent,['HOMEIMPROVEMENT'],27.676094169103607
+loan_intent,Special,35.683170399160744
+loan_intent,Missing,35.683170399160744
+loan_grade,['A'],50.2537926826487
+loan_grade,['B'],38.21427595638248
+loan_grade,['C'],28.11165651697833
+loan_grade,['D' 'E' 'F' 'G'],7.471740058294298
+loan_grade,Special,35.683170399160744
+loan_grade,Missing,35.683170399160744
+person_home_ownership,['OWN'],89.04439528379537
+person_home_ownership,['MORTGAGE'],36.84492855818155
+person_home_ownership,['OTHER' 'RENT'],29.45137311805904
+person_home_ownership,Special,35.683170399160744
+person_home_ownership,Missing,35.683170399160744
+cb_person_default_on_file,['N'],35.51646454798021
+cb_person_default_on_file,['necunoscut'],35.798971910077235
+cb_person_default_on_file,['Y'],36.51869786749967
+cb_person_default_on_file,Special,35.683170399160744
+cb_person_default_on_file,Missing,35.683170399160744
+ext_max_dpd_12m,['0'],36.98170338139942
+ext_max_dpd_12m,['necunoscut'],33.74640899875991
+ext_max_dpd_12m,['1-30'],28.547861395735183
+ext_max_dpd_12m,Special,35.683170399160744
+ext_max_dpd_12m,Missing,35.683170399160744
+collateral_type,['J'],36.62291188323387
+collateral_type,['F'],36.60967349604676
+collateral_type,['G' 'I'],35.8345910249254
+collateral_type,['K' 'H'],35.7714822543046
+collateral_type,['E'],35.6626007891761
+collateral_type,['fara'],35.61929616545981
+collateral_type,Special,35.683170399160744
+collateral_type,Missing,35.683170399160744

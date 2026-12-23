@@ -27,6 +27,7 @@ SRC = Path(__file__).resolve().parents[2]
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
+from crs.ml import features as _FS  # noqa: E402
 from crs.ml import metrics as M  # noqa: E402
 from crs.ml.ensemble import Ensemble, logit  # noqa: E402
 from crs.ml.features import FEATURES, LABELS_RO, TARGET, prepare, to_target  # noqa: E402
@@ -230,6 +231,7 @@ def main() -> None:
         "grades_test": grade_table.to_dict(orient="records"), "importance": importance[:30],
         "stability_test": stability, "total_seconds": round(time.time() - t_all, 1),
         "hyperparameters": {n: getattr(m, "params", None) for n, m in models.items()},
+        "feature_set": _FS.ACTIVE["name"], "monotone_constraints": _FS.monotone(),
     }
     (out_dir / "metrics.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     (out_dir / "curves.json").write_text(json.dumps(curves), encoding="utf-8")
@@ -295,6 +297,11 @@ def write_model_card(d: Path, r: dict) -> None:
            "(tip, valoare declarata si evaluata, LTV, acoperire), istoricul intern detaliat si fidejusorul; valorile",
            "necunoscute raman lipsa in date, iar modelele le trateaza ca informatie (vezi docs/DICTIONAR_DATE_v2.md)."]
           if set_v == "v2" else []),
+        *(["Setul de variabile v3 este setul v2 curatat dupa ablatie (reports/curatare_variabile_v3.md): raman doar",
+           "variabilele cu mecanism de risc real (gajul, fidejusorul, confirmarea si sursa venitului), iar LightGBM,",
+           "XGBoost si CatBoost respecta constrangeri de monotonie pentru " + str(len(r.get("monotone_constraints") or {}))
+           + " variabile (de exemplu, o dobanda sau un DSTI mai mare nu poate scadea riscul)."]
+          if r.get("feature_set") == "v3" else []),
         *([f"Antrenarea si validarea folosesc in plus {len(r['data']['extra_files'])} seturi generate cu acelasi proces si alte "
            f"seminte (cate 1 milion de cereri fiecare); testul ramane anul 2025 din setul {set_v} principal."]
           if r["data"].get("extra_files") else []),

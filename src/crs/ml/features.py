@@ -124,7 +124,32 @@ _V2 = {
         "bureau_active_loans", "collateral_value_declared", "collateral_value_appraised", "ltv_appraised",
         "collateral_coverage", "internal_ontime_share", "months_since_last_loan"],
 }
-FEATURE_SETS = {"v1": _V1, "v2": _V2}
+# Setul "v3" (crs-v4) este setul v2 curatat dupa ablatie (reports/curatare_variabile_v3.md). Pastreaza din v2 doar
+# variabilele cu mecanism de risc real: valoarea si acoperirea gajului, venitul fidejusorului, confirmarea si sursa
+# venitului. Scoate variabilele fara mecanism de risc sau redundante, care cresc decalajul antrenare-test fara castig
+# pe 2025: relatia cu institutia, lunile de la ultimul credit, completitudinea dosarului, indicatorii "gaj evaluat" si
+# "raport de birou", numarul surselor de venit, metoda de confirmare si agregatele interne (riscul istoricului intern
+# intra deja prin intarzierea maxima, restructurare si Stage 2/3 din v1). Schema de intrare a motorului ramane v2:
+# campurile scoase se colecteaza in continuare pentru documente si reguli, dar modelul nu le mai foloseste.
+_V3_NUMERIC = ["collateral_value_declared", "collateral_value_appraised", "ltv_appraised", "collateral_coverage",
+               "guarantor_income"]
+_V3 = {
+    "NUMERIC": _V1["NUMERIC"] + _V3_NUMERIC,
+    "BOOLEAN": _V1["BOOLEAN"] + ["income_verified"],
+    "CATEGORICAL": _V1["CATEGORICAL"] + ["collateral_type", "income_source_main"],
+    "CATEGORY_VALUES": {k: list(v) for k, v in _V2["CATEGORY_VALUES"].items()},
+    "MISSING_INDICATORS": [c for c in _V2["MISSING_INDICATORS"]
+                           if c not in ("internal_ontime_share", "months_since_last_loan")],
+    # Directia obligatorie a efectului (1 = riscul nu scade cand valoarea creste, -1 = nu creste), doar unde
+    # mecanismul economic este neambiguu. Previne relatii ilogice invatate din zgomot si reduce supra-invatarea.
+    "MONOTONE": {"loan_int_rate": 1, "loan_percent_income": 1, "dsti": 1, "fraud_score": 1, "bureau_inquiries_6m": 1,
+                 "refusals_12m": 1, "income_confirmed_ratio": -1, "collateral_coverage": -1, "ltv_appraised": 1,
+                 "guarantor_income": -1},
+}
+FEATURE_SETS = {"v1": _V1, "v2": _V2, "v3": _V3}
+# Seturile pentru dosar partial: motorul accepta si valideaza campurile dupa schema v2, oricare ar fi setul modelului
+PARTIAL_SETS = ("v2", "v3")
+INPUT_V2 = _V2
 ACTIVE = {"name": "v1"}
 
 LABELS_RO.update({
@@ -165,7 +190,7 @@ VALUE_LABELS_RO["cb_person_default_on_file"]["necunoscut"] = "necunoscut (fara r
 
 
 def use(name: str) -> None:
-    """Activeaza setul de variabile al unei versiuni de model ("v1" sau "v2"), modificand listele pe loc."""
+    """Activeaza setul de variabile al unei versiuni de model ("v1", "v2" sau "v3"), modificand listele pe loc."""
     s = FEATURE_SETS[name]
     NUMERIC[:], BOOLEAN[:], CATEGORICAL[:] = s["NUMERIC"], s["BOOLEAN"], s["CATEGORICAL"]
     FEATURES[:] = s["NUMERIC"] + s["BOOLEAN"] + s["CATEGORICAL"]
@@ -204,6 +229,11 @@ def prepare(df: pd.DataFrame) -> pd.DataFrame:
             s = s.where(s.notna(), "necunoscut")
         out[c] = pd.Categorical(s.astype(str), categories=CATEGORY_VALUES[c])
     return out
+
+
+def monotone() -> dict[str, int]:
+    """Constrangerile de monotonie ale setului activ (gol pentru v1 si v2, care au fost antrenate fara ele)."""
+    return dict(FEATURE_SETS[ACTIVE["name"]].get("MONOTONE", {}))
 
 
 def to_target(df: pd.DataFrame) -> np.ndarray:

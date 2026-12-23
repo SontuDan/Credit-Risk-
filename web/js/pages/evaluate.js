@@ -22,7 +22,7 @@ const SECTIONS = [
     ["refusals_12m", "Refuzuri 12 luni", "number"],
   ]],
 ];
-// Model pe setul v2 (crs-v3): dosar partial. Campurile neobligatorii pot ramane „necunoscut”; datoriile externe sunt
+// Model pe setul v2 (crs-v3) sau v3 (crs-v4): dosar partial. Campurile neobligatorii pot ramane „necunoscut”; datoriile externe sunt
 // separate de ratele interne; gajul se descrie prin tip si valori, iar istoricul intern vine din codul fiscal.
 const V2_SECTIONS = [
   ["Venitul si fidejusorul", [
@@ -42,7 +42,8 @@ const V2_SECTIONS = [
 ];
 // listele care pastreaza valoarea institutiei (nu au optiunea „necunoscut”)
 const NO_BLANK = new Set(["product", "term_months", "currency", "interest_type", "channel"]);
-const isV2 = () => state.meta.feature_set === "v2";
+// dosar partial: seturile v2 (crs-v3) si v3 (crs-v4); "partial" vine de la API, feature_set ramane pentru compatibilitate
+const isV2 = () => state.meta.partial ?? state.meta.feature_set === "v2";
 function sections() {
   if (!isV2()) return SECTIONS;
   const base = SECTIONS.map(([t, fs]) => [t, fs.map((f) => f[0] === "existing_debt_payment" ? ["external_debt_payment", "Plati lunare la alti creditori", "number"] : f)]);

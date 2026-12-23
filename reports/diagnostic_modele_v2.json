@@ -1,5 +1,5 @@
 {
-  "generat": "2026-12-23T20:23:09",
+  "generat": "2026-12-23T21:58:39",
   "versiuni": {
     "crs-v3": {
       "auc": {
@@ -99,6 +99,122 @@
       },
       "acuratete_test": {
         "acuratete_model_prag_0_5": 0.95652,
+        "acuratete_trivial_toti_platesc": 0.95119,
+        "acuratete_oracol_credit_prag_0_5": 0.95654,
+        "acuratete_oracol_complet_prag_0_5": 0.96097,
+        "acuratete_plafon_bayes_complet": 0.96129,
+        "auc_oracol_credit": 0.82396,
+        "auc_oracol_complet": 0.86647
+      },
+      "verdict": {
+        "scorecard": "sub-invatare (departe de plafon); fara supra-invatare",
+        "lightgbm": "peste riscul de credit (prinde si o parte din frauda); supra-invatare usoara",
+        "xgboost": "peste riscul de credit (prinde si o parte din frauda); supra-invatare usoara",
+        "catboost": "la nivelul riscului de credit; fara supra-invatare",
+        "mlp": "aproape de plafon; supra-invatare usoara",
+        "ensemble": "peste riscul de credit (prinde si o parte din frauda); supra-invatare usoara",
+        "oracol_credit": "referinta",
+        "oracol_complet": "referinta"
+      }
+    },
+    "crs-v4": {
+      "auc": {
+        "scorecard": {
+          "train": 0.76483,
+          "valid_a": 0.76455,
+          "valid_b": 0.76553,
+          "test": 0.76343,
+          "diferenta_antrenare_test": 0.0014
+        },
+        "lightgbm": {
+          "train": 0.84174,
+          "valid_a": 0.83033,
+          "valid_b": 0.83284,
+          "test": 0.82899,
+          "diferenta_antrenare_test": 0.01275
+        },
+        "xgboost": {
+          "train": 0.84841,
+          "valid_a": 0.82979,
+          "valid_b": 0.83191,
+          "test": 0.82805,
+          "diferenta_antrenare_test": 0.02036
+        },
+        "catboost": {
+          "train": 0.82327,
+          "valid_a": 0.82657,
+          "valid_b": 0.82775,
+          "test": 0.82297,
+          "diferenta_antrenare_test": 0.0003
+        },
+        "mlp": {
+          "train": 0.8262,
+          "valid_a": 0.81345,
+          "valid_b": 0.8105,
+          "test": 0.81023,
+          "diferenta_antrenare_test": 0.01597
+        },
+        "ensemble": {
+          "train": 0.84171,
+          "valid_a": 0.83083,
+          "valid_b": 0.83273,
+          "test": 0.82879,
+          "diferenta_antrenare_test": 0.01292
+        },
+        "oracol_credit": {
+          "train": 0.82396,
+          "valid_a": 0.82854,
+          "valid_b": 0.83044,
+          "test": 0.82396,
+          "diferenta_antrenare_test": 0.0
+        },
+        "oracol_complet": {
+          "train": 0.86183,
+          "valid_a": 0.86382,
+          "valid_b": 0.87133,
+          "test": 0.86647,
+          "diferenta_antrenare_test": -0.00464
+        }
+      },
+      "test": {
+        "auc": 0.82879,
+        "gini": 0.65758,
+        "ks": 0.48321,
+        "pr_auc": 0.34437,
+        "brier": 0.038259,
+        "logloss": 0.150547,
+        "mean_pd": 0.04712,
+        "default_rate": 0.04881,
+        "n": 134817
+      },
+      "calibrare_test": {
+        "predicted": [
+          0.00125,
+          0.00399,
+          0.00815,
+          0.01359,
+          0.01992,
+          0.02776,
+          0.03798,
+          0.05273,
+          0.07837,
+          0.22745
+        ],
+        "observed": [
+          0.00156,
+          0.00423,
+          0.00749,
+          0.01409,
+          0.02151,
+          0.02848,
+          0.0408,
+          0.05504,
+          0.08115,
+          0.23379
+        ]
+      },
+      "acuratete_test": {
+        "acuratete_model_prag_0_5": 0.95644,
         "acuratete_trivial_toti_platesc": 0.95119,
         "acuratete_oracol_credit_prag_0_5": 0.95654,
         "acuratete_oracol_complet_prag_0_5": 0.96097,

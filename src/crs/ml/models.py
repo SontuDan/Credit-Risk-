@@ -15,7 +15,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from .features import BOOLEAN, CATEGORICAL, FEATURES, MISSING_INDICATORS, NUMERIC
+from .features import BOOLEAN, CATEGORICAL, FEATURES, MISSING_INDICATORS, NUMERIC, monotone
 
 SEED = 42
 
@@ -86,8 +86,11 @@ class LGBMModel(_Tunable):
 
     def fit(self, X, y, X_va, y_va):
         import lightgbm as lgb
+        mono = monotone()   # setul v3: directia efectului impusa pentru variabilele cu mecanism economic clar
+        extra = ({"monotone_constraints": [mono.get(c, 0) for c in X.columns],
+                  "monotone_constraints_method": "advanced"} if mono else {})
         self.m = lgb.LGBMClassifier(
-            n_estimators=5000, subsample_freq=1, random_state=SEED, verbose=-1, **self.params)
+            n_estimators=5000, subsample_freq=1, random_state=SEED, verbose=-1, **self.params, **extra)
         self.m.fit(X, y, eval_set=[(X_va, y_va)], eval_metric="auc",
                    callbacks=[lgb.early_stopping(150, verbose=False)])
         return self
@@ -109,8 +112,10 @@ class XGBModel(_Tunable):
 
     def fit(self, X, y, X_va, y_va):
         import xgboost as xgb
+        mono = {c: d for c, d in monotone().items() if c in X.columns}
+        extra = {"monotone_constraints": mono} if mono else {}
         self.m = xgb.XGBClassifier(
-            n_estimators=5000, **self.params, tree_method="hist", enable_categorical=True,
+            n_estimators=5000, **self.params, **extra, tree_method="hist", enable_categorical=True,
             max_cat_to_onehot=8, eval_metric="auc", early_stopping_rounds=150, random_state=SEED, n_jobs=-1)
         self.m.fit(X, y, eval_set=[(X_va, y_va)], verbose=False)
         return self
@@ -135,8 +140,10 @@ class CatBoostModel(_Tunable):
 
     def fit(self, X, y, X_va, y_va):
         from catboost import CatBoostClassifier
+        mono = {c: d for c, d in monotone().items() if c in X.columns}
+        extra = {"monotone_constraints": mono} if mono else {}
         self.m = CatBoostClassifier(
-            **self.params, eval_metric="AUC",
+            **self.params, **extra, eval_metric="AUC",
             od_type="Iter", od_wait=150, random_seed=SEED, verbose=0, thread_count=-1,
             cat_features=CATEGORICAL)
         self.m.fit(_as_str_cats(X), y, eval_set=(_as_str_cats(X_va), y_va), use_best_model=True)

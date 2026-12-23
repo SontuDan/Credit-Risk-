@@ -1,6 +1,6 @@
 # Prognoza portofoliului
 
-Generat 2026-12-23 19:43:49 de `src/crs/forecast.py`, din datele `data/synthetic/v2`. Un punct al fiecarei serii este o luna. Test retrospectiv: antrenare 2021-2024, test 2025 (12 luni). Prognoza: urmatoarele 12 luni, interval de incredere 80%.
+Generat 2026-12-23 22:04:35 de `src/crs/forecast.py`, din datele `data/synthetic/v2`. Un punct al fiecarei serii este o luna. Test retrospectiv: antrenare 2021-2024, test 2025 (12 luni). Prognoza: urmatoarele 12 luni, interval de incredere 80%.
 
 Erorile: MAE = eroarea absoluta medie (in unitatea seriei), RMSE = radacina erorii patratice medii, MAPE = eroarea procentuala absoluta medie. Modelul recomandat are MAPE minim in test.
 

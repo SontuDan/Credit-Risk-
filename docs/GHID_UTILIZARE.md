@@ -75,7 +75,7 @@ Protecția la ghicirea parolei: după **5 încercări greșite** pentru același
 
 Parolele inițiale trebuie schimbate (secțiunea 12) înainte ca platforma să fie folosită de altcineva decât dumneavoastră.
 
-Numele utilizatorului conectat și rolul lui apar în stânga jos, deasupra legăturii **Ieșire**. Sub numele platformei, în stânga sus, apare versiunea modelului care decide (`model crs-v3`).
+Numele utilizatorului conectat și rolul lui apar în stânga jos, deasupra legăturii **Ieșire**. Sub numele platformei, în stânga sus, apare versiunea modelului care decide (`model crs-v4`).
 
 ## 4. Evaluarea unei cereri
 
@@ -107,7 +107,7 @@ Apăsați **Evaluează cererea**. În partea dreaptă apare rezultatul:
 ![Rezultatul evaluării](ghid/03_evaluare_rezultat.png)
 
 - **Ștampila** arată decizia (Aprobat – verde, Aprobat condiționat și Examinare manuală – chihlimbar, Refuzat – roșu) și scorul pe scala 300–850.
-- **Probabilitatea de neplată (PD)** este cifra mare. Lângă ea apar clasa de risc A–G și cele două praguri ale modelului crs-v3: **aprobare dacă PD ≤ 6,10%**, **examinare manuală dacă PD este între 6,10% și 9,15%**, refuz peste 9,15%. Rigla colorată A–G arată unde se află cererea.
+- **Probabilitatea de neplată (PD)** este cifra mare. Lângă ea apar clasa de risc A–G și cele două praguri ale modelului crs-v4: **aprobare dacă PD ≤ 6,08%**, **examinare manuală dacă PD este între 6,08% și 9,11%**, refuz peste 9,11%. Rigla colorată A–G arată unde se află cererea.
 - Sub ștampilă: dobânda recomandată în funcție de risc, pierderea așteptată, profitul așteptat în 12 luni, rata lunară și gradul de îndatorare (DSTI, calculat pe venitul confirmat sau, dacă acesta lipsește, pe cel declarat), LTV-ul și acoperirea cu gaj, completitudinea dosarului, suma maximă aprobabilă.
 - **Aprobat condiționat: necesită documente** apare când modelul aprobă, dar dosarul este incomplet. Tabelul arată fiecare document și condiția lui: venitul minim care trebuie confirmat, valoarea minimă a evaluării gajului sau datele clientului de completat. Un refuz clar rămâne refuz.
 - **Presupunerile evaluării** arată valorile folosite pentru câmpurile necunoscute (de exemplu clasa de risc tipică sau un client fără istoric la noi).
@@ -224,9 +224,9 @@ Scrieți o întrebare în limba română, de exemplu „Care este rata de neplat
 
 ![Laboratorul de modele](ghid/10_modele.png)
 
-Pagina arată versiunea activă (**crs-v3**) și compară cele cinci modele și ansamblul pe setul de test 2025 din setul de date v2 (134.817 credite, nevăzute la antrenare): AUC, Gini, KS, PR-AUC, Brier, PD mediu, ponderea în ansamblu și timpul de antrenare. Banda de sus arată AUC-ul ansamblului (0,8294), câștigul față de scorul actual al instituției, distanța față de plafonul teoretic (un model care ar cunoaște probabilitatea reală de neplată), rata de aprobare la prag și neplata la cererile aprobate.
+Pagina arată versiunea activă (**crs-v4**) și compară cele cinci modele și ansamblul pe setul de test 2025 din setul de date v2 (134.817 credite, nevăzute la antrenare): AUC, Gini, KS, PR-AUC, Brier, PD mediu, ponderea în ansamblu și timpul de antrenare. Banda de sus arată AUC-ul ansamblului (0,8288), câștigul față de scorul actual al instituției, distanța față de plafonul teoretic (un model care ar cunoaște probabilitatea reală de neplată), rata de aprobare la prag și neplata la cererile aprobate.
 
-Tabelul **Versiunile modelului** arată istoricul: crs-v3 este „champion” (versiunea care decide), iar crs-v2 și crs-v1 sunt „retras”. Fiecare versiune are setul ei de test; coloana „AUC pe testul platformei” le compară pe același test v2 (crs-v2: 0,8264), iar coloana „Față de activă” arată diferența doar când comparația este pe același test. Mai jos se află curbele ROC, calibrarea, curba profitului care a stabilit pragul de aprobare, importanța variabilelor, clasele de risc, echitatea pe gen și vârstă și fișa modelului (model card).
+Tabelul **Versiunile modelului** arată istoricul: crs-v4 este „champion” (versiunea care decide), iar crs-v3, crs-v2 și crs-v1 sunt „retras”. crs-v4 are AUC apropiat de crs-v3 (0,8288 față de 0,8294, diferență nesemnificativă), dar folosește mai puține variabile și respectă relațiile logice (vezi `reports/curatare_variabile_v3.md`). Fiecare versiune are setul ei de test; coloana „AUC pe testul platformei” le compară pe același test v2 (crs-v2: 0,8264), iar coloana „Față de activă” arată diferența doar când comparația este pe același test. Mai jos se află curbele ROC, calibrarea, curba profitului care a stabilit pragul de aprobare, importanța variabilelor, clasele de risc, echitatea pe gen și vârstă și fișa modelului (model card).
 
 ## 11. Performanța analiștilor
 

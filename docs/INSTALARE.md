@@ -40,25 +40,25 @@ Setul vechi `data/synthetic/v1` (dosare complete) se generează cu `src\synth\ge
 
 ## 4. Antrenarea modelelor și scorarea portofoliului
 
-Modelul activ al platformei este **crs-v3**. Fișierele lui se află deja în `artifacts\models\crs-v3` (sunt incluse în depozit), deci pentru a folosi platforma nu trebuie reantrenat nimic: este suficientă scorarea portofoliului, care produce fișierul `artifacts\models\scores_crs-v3.parquet` (neinclus în depozit).
+Modelul activ al platformei este **crs-v4**. Fișierele lui se află deja în `artifacts\models\crs-v4` (sunt incluse în depozit), deci pentru a folosi platforma nu trebuie reantrenat nimic: este suficientă scorarea portofoliului, care produce fișierul `artifacts\models\scores_crs-v4.parquet` (neinclus în depozit).
 
 ```powershell
-.\.venv\Scripts\python.exe src\crs\ml\score_all.py   # circa 1 minut; scrie artifacts\models\scores_crs-v3.parquet
+.\.venv\Scripts\python.exe src\crs\ml\score_all.py   # circa 1 minut; scrie artifacts\models\scores_crs-v4.parquet
 ```
 
-Reantrenarea completă a versiunii crs-v3 folosește hiperparametrii din `artifacts\models\tuned_params.json`, setul de variabile v2 și, la antrenare, patru seturi v2 suplimentare generate cu același proces și alte semințe (43–46); testul rămâne anul 2025 din setul v2. Antrenarea durează circa o oră:
+Reantrenarea completă a versiunii crs-v4 folosește hiperparametrii din `artifacts\models\tuned_params_v3.json` și setul de variabile v3 (setul v2 curățat, cu constrângeri de monotonie; vezi `reports\curatare_variabile_v3.md`). La antrenare se adaugă la antrenare, patru seturi v2 suplimentare generate cu același proces și alte semințe (43–46); testul rămâne anul 2025 din setul v2. Antrenarea durează circa o oră:
 
 ```powershell
 # ambele variabile de versiune sunt necesare: configul v1, importat de v2, refuza o samanta diferita de 42 fara SYNTH_VERSION
 foreach ($s in 43..46) { $env:SYNTH_SEED = "$s"; $env:SYNTH_V2_VERSION = "_extra_v2_s$s"; $env:SYNTH_VERSION = "_extra_s$s"; .\.venv\Scripts\python.exe src\synth\generate_v2.py }
 Remove-Item Env:SYNTH_SEED, Env:SYNTH_V2_VERSION, Env:SYNTH_VERSION
-$env:CRS_VERSION = "crs-v3"; $env:CRS_PARAMS = "artifacts\models\tuned_params.json"
-$env:CRS_DATA = "data\synthetic\v2\model_dataset.parquet"; $env:CRS_FEATURE_SET = "v2"
+$env:CRS_VERSION = "crs-v4"; $env:CRS_PARAMS = "artifacts\models\tuned_params_v3.json"
+$env:CRS_DATA = "data\synthetic\v2\model_dataset.parquet"; $env:CRS_FEATURE_SET = "v3"
 $env:CRS_EXTRA_DATA = (43..46 | ForEach-Object { "data\synthetic\_extra_v2_s$_\model_dataset.parquet" }) -join ";"
-.\.venv\Scripts\python.exe src\crs\ml\train.py       # scrie artifacts\models\crs-v3 si o activeaza in registry.json
+.\.venv\Scripts\python.exe src\crs\ml\train.py       # scrie artifacts\models\crs-v4 si o activeaza in registry.json
 ```
 
-Comparația cu versiunea anterioară pe același test v2 se reface cu `src\crs\ml\compare_versions.py` (raportul `reports\comparatie_crs-v2_crs-v3.md`), iar pipeline-ul multi-model cu `src\crs\ml\multimodel.py` (raportul `reports\multimodel_crs-v3.md`). Diagnosticul de supra-învățare pentru crs-v3 se rulează cu `$env:CRS_DATA = "data\synthetic\v2\model_dataset.parquet"` înainte de `src\crs\ml\diagnose.py` și se scrie în `reports\diagnostic_modele_v2.md`.
+Comparația cu versiunea anterioară pe același test v2 se reface cu `src\crs\ml\compare_versions.py` (rapoartele `reports\comparatie_crs-v2_crs-v3.md` și `reports\comparatie_crs-v3_crs-v4.md`, de exemplu `compare_versions.py crs-v3 crs-v4`), iar pipeline-ul multi-model cu `src\crs\ml\multimodel.py` (raportul `reports\multimodel_crs-v3.md`). Ablația care a dus la setul v3 se reface cu `src\crs\ml\ablation.py` (circa 10 minute). Diagnosticul de supra-învățare pentru crs-v3 și crs-v4 se rulează cu `$env:CRS_DATA = "data\synthetic\v2\model_dataset.parquet"` înainte de `src\crs\ml\diagnose.py crs-v3 crs-v4` și se scrie în `reports\diagnostic_modele_v2.md`.
 
 Versiunile crs-v1 (AUC 0,8276) și crs-v2 (AUC 0,8333 pe testul v1, 0,8264 pe testul v2) sunt retrase. Artefactele crs-v2 rămân în `artifacts\models\crs-v2` pentru comparație, iar metricile ambelor rămân în `reports\diagnostic_modele.md` și în `artifacts\models\registry.json`.
 
@@ -72,9 +72,9 @@ Jurnalul sintetic al analiștilor (pagina „Performanța analiștilor”), fiș
 
 Prognoza folosește bibliotecile din `requirements-analiza.txt` (statsmodels, prophet), care se instalează separat: `.\.venv\Scripts\python.exe -m pip install -r requirements-analiza.txt`. Platforma citește doar rezultatul salvat, deci imaginea Docker nu are nevoie de ele.
 
-Fine-tuning-ul hiperparametrilor și curba de învățare se rulează cu `src\crs\ml\tune.py`; rezultatul se află în `reports\tuning\tuning_report.md`. O versiune nouă a modelului (de exemplu crs-v4) se antrenează ca „challenger”, fără a o înlocui pe cea activă, adăugând `$env:CRS_ACTIVATE = "0"` la comenzile de mai sus.
+Fine-tuning-ul hiperparametrilor și curba de învățare se rulează cu `src\crs\ml\tune.py`; rezultatul se află în `reports\tuning\tuning_report.md`. O versiune nouă a modelului (de exemplu crs-v5) se antrenează ca „challenger”, fără a o înlocui pe cea activă, adăugând `$env:CRS_ACTIVATE = "0"` la comenzile de mai sus.
 
-Scriptul `scripts\rebuild.ps1` rulează în ordine pașii 3 și 4 (inclusiv seturile suplimentare și antrenarea crs-v3), jurnalul analiștilor, fișierele de exemplu și apoi testele; la final șterge seturile suplimentare (opțiunea `-KeepExtra` le păstrează). El cere confirmare, deoarece suprascrie `data\synthetic\v2` și `artifacts\models\crs-v3`.
+Scriptul `scripts\rebuild.ps1` rulează în ordine pașii 3 și 4 (inclusiv seturile suplimentare și antrenarea crs-v4), jurnalul analiștilor, fișierele de exemplu și apoi testele; la final șterge seturile suplimentare (opțiunea `-KeepExtra` le păstrează). El cere confirmare, deoarece suprascrie `data\synthetic\v2` și `artifacts\models\crs-v4`.
 
 Pentru o verificare rapidă se poate antrena o versiune redusă: `$env:CRS_SAMPLE = "50000"` înainte de `train.py` produce versiunea `crs-smoke`, fără a o modifica pe cea activă.
 
@@ -157,7 +157,7 @@ Dacă modelul nu răspunde în 60 de secunde (variabila `CRS_LLM_TIMEOUT`), asis
 
 Documentația interactivă (OpenAPI) se află la `http://127.0.0.1:8000/docs`. Autentificarea se face fie cu un jeton de sesiune (`Authorization: Bearer <token>`), fie cu o cheie API pentru sisteme externe (`X-API-Key: <cheie>`), creată de administrator.
 
-Exemplu în PowerShell: evaluarea unei cereri. Cu modelul crs-v3 sunt obligatorii doar produsul, suma, termenul, vârsta și venitul declarat (lista `required` din `GET /api/v1/meta`); celelalte câmpuri pot lipsi. Când lipsesc informații importante, răspunsul are `preliminary: true`, decizia poate fi „Aprobat conditionat”, iar `missing_documents` arată documentele necesare (de exemplu venitul minim care trebuie confirmat sau valoarea minimă a evaluării gajului).
+Exemplu în PowerShell: evaluarea unei cereri. Cu modelul crs-v4 sunt obligatorii doar produsul, suma, termenul, vârsta și venitul declarat (lista `required` din `GET /api/v1/meta`); celelalte câmpuri pot lipsi. Când lipsesc informații importante, răspunsul are `preliminary: true`, decizia poate fi „Aprobat conditionat”, iar `missing_documents` arată documentele necesare (de exemplu venitul minim care trebuie confirmat sau valoarea minimă a evaluării gajului).
 
 ```powershell
 $s = Invoke-RestMethod -Method Post http://127.0.0.1:8000/api/v1/auth/login `

@@ -137,7 +137,7 @@ def test_client_profile_status_and_prefill(c, auth):
     # un client_id trimis la scorare nu strica evaluarea si devine referinta in audit
     r = c.post("/api/v1/score", headers=auth, json={"application": {**GOOD, "client_id": ids["activ"]}, "reference": ids["activ"]})
     assert r.status_code == 200, r.text
-    if r.json().get("feature_set") == "v2":    # istoricul clientului activ se ia automat din baza de date
+    if r.json().get("partial"):    # istoricul clientului activ se ia automat din baza de date
         assert r.json()["input"]["client_relationship"] == "activ" and r.json()["input"]["internal_active_loans"] >= 1
 
 

@@ -141,7 +141,7 @@ def health():
 def meta(user: Client):
     eng = get_engine()
     return {"categories": CATEGORY_VALUES, "defaults": eng.defaults, "required": eng.required,
-            "feature_set": eng.feature_set, "product_terms": PRODUCT_TERMS,
+            "feature_set": eng.feature_set, "partial": eng.partial, "product_terms": PRODUCT_TERMS,
             "labels": LABELS_RO, "policy": POLICY, "thresholds": {"approve_below": eng.approve_below,
                                                                     "refer_below": eng.refer_below},
             "model_version": eng.version, "user": {k: v for k, v in user.items() if k != "token"}}
