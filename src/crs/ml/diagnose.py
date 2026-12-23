@@ -1,6 +1,6 @@
 """Diagnosticul modelelor: supra-invatare (overfitting), sub-invatare (underfitting) si lucrul pe date noi.
 
-Rulare: .venv\\Scripts\\python.exe src\\crs\\ml\\diagnose.py crs-v2
+Rulare: .venv\\Scripts\\python.exe src\\crs\\ml\\diagnose.py crs-v2   (setul v1); cu $env:CRS_DATA="data\\synthetic\\v2\\model_dataset.parquet": crs-v3
 Optional: CRS_NEW_DATA=data\\synthetic\\_new_s47\\model_dataset.parquet (set generat independent, alta saminta;
 se regenereaza cu src\\synth\\generate.py si alta saminta, deoarece nu se pastreaza in proiect).
 
@@ -31,10 +31,15 @@ if str(SRC) not in sys.path:
 
 from crs.ml import metrics as M  # noqa: E402
 from crs.ml.ensemble import Ensemble  # noqa: E402
+from crs.ml import features as F  # noqa: E402
 from crs.ml.features import FEATURES, TARGET, prepare, to_target  # noqa: E402
 
 ROOT = SRC.parent
-DATA = ROOT / "data" / "synthetic" / "v1" / "model_dataset.parquet"
+# CRS_DATA: setul evaluat (implicit v1, pentru crs-v1/crs-v2); pe setul v2 se activeaza variabilele v2 si
+# raportul se scrie separat (diagnostic_modele_v2), ca sa nu inlocuiasca diagnosticul versiunilor vechi.
+DATA = Path(os.environ.get("CRS_DATA", ROOT / "data" / "synthetic" / "v1" / "model_dataset.parquet"))
+SET_V = "v2" if "v2" in Path(str(DATA).replace("\\", "/")).parts else "v1"
+SUFFIX = "_v2" if SET_V == "v2" else ""
 ART = ROOT / "artifacts" / "models"
 NEW = os.environ.get("CRS_NEW_DATA")
 TRAIN_SAMPLE = 300_000
@@ -126,7 +131,8 @@ def verdict(name: str, auc: dict, credit: dict) -> str:
 
 
 def main(versions: list[str]) -> None:
-    log("Incarc setul v1...")
+    F.use(SET_V)
+    log(f"Incarc setul {SET_V} ({DATA})...")
     S = splits(load(DATA))
     for k, v in S.items():
         log(f"  {k}: {len(v):,} randuri, rata neplata {to_target(v).mean():.4f}")
@@ -155,10 +161,11 @@ def main(versions: list[str]) -> None:
         log(f"  ensemble AUC train/test = {r['auc']['ensemble']['train']} / {r['auc']['ensemble']['test']}; "
             f"acuratete test {r['acuratete_test']['acuratete_model_prag_0_5']}")
 
-    out = ROOT / "reports" / "diagnostic_modele.json"
+    report["set_date"] = SET_V
+    out = ROOT / "reports" / f"diagnostic_modele{SUFFIX}.json"
     out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-    write_md(report, ROOT / "reports" / "diagnostic_modele.md")
-    log(f"Scris {out} si diagnostic_modele.md")
+    write_md(report, ROOT / "reports" / f"diagnostic_modele{SUFFIX}.md")
+    log(f"Scris {out} si diagnostic_modele{SUFFIX}.md")
 
 
 def write_md(r: dict, path: Path) -> None:
@@ -217,4 +224,4 @@ def write_md(r: dict, path: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["crs-v2"])
+    main(sys.argv[1:] or (["crs-v3"] if SET_V == "v2" else ["crs-v2"]))

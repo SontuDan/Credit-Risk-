@@ -12,8 +12,18 @@
       "version": "crs-v2",
       "trained_at": "2026-12-22T20:41:24",
       "auc_test": 0.83328,
-      "role": "champion"
+      "role": "retras",
+      "test_set": "v1, cereri acordate 2025",
+      "auc_test_v2": 0.82644,
+      "note": "Pe testul v2 (dosare partiale) AUC 0,8264, sub crs-v3 (0,8294); vezi reports/comparatie_crs-v2_crs-v3.md"
+    },
+    {
+      "version": "crs-v3",
+      "trained_at": "2026-12-23T00:06:01",
+      "auc_test": 0.82937,
+      "role": "champion",
+      "test_set": "v2, cereri acordate 2025"
     }
   ],
-  "active": "crs-v2"
+  "active": "crs-v3"
 }

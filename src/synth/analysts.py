@@ -7,7 +7,7 @@ Granularitate:
   analysts.parquet         un rand = un analist (fictiv)
   analyst_reviews.parquet  un rand = o examinare manuala a unei cereri (toate cererile cu review_type = Manual)
 
-Logica. Deciziile si rezultatele din setul v1 raman neschimbate: jurnalul doar atribuie fiecare cerere unui
+Logica. Deciziile si rezultatele din setul de date (implicit v2, CRS_DATA_DIR) raman neschimbate: jurnalul doar atribuie fiecare cerere unui
 analist din regiunea ei, activ la data cererii. Atribuirea foloseste regula lui Bayes:
     P(analist | decizie, neplata reala) ~ P(analist) * P(decizie | analist, neplata reala)
 unde fiecare analist are o rata proprie de aprobare (severitate) si o abilitate de a separa clientii buni de
@@ -18,6 +18,7 @@ fiecarui analist si din complexitatea cererii. Numele sunt fictive.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -25,7 +26,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "data" / "synthetic" / "v1"
+DATA = Path(os.environ.get("CRS_DATA_DIR", ROOT / "data" / "synthetic" / "v2"))   # setul folosit de platforma
 MODELS = ROOT / "artifacts" / "models"
 SEED = 2026
 

@@ -56,6 +56,14 @@ def main() -> None:
         settle(page, 1200)
         page.locator("#result .sheet").first.screenshot(path=str(OUT / "04_examinare_manuala.png"))
 
+        # dosar incomplet (setul v2): venitul nu este inca confirmat -> aprobare conditionata cu documentele necesare
+        page.select_option("#scen", "venit_neconfirmat")
+        page.click("#dossier button[type=submit]")
+        page.wait_for_selector("#result .docs-needed", timeout=60000)
+        settle(page, 1200)
+        page.locator("#result .sheet").nth(0).screenshot(path=str(OUT / "13_aprobat_conditionat.png"))
+        page.locator("#result .docs-needed").screenshot(path=str(OUT / "13b_documente_necesare.png"))
+
         page.goto(f"{BASE}/#/lot")
         page.wait_for_selector("#bf")
         page.set_input_files("#file", str(ROOT / "exemple" / "loturi" / "01_scenarii_demonstrative.csv"))
@@ -68,6 +76,9 @@ def main() -> None:
         page.goto(f"{BASE}/#/portofoliu")
         settle(page, 1500)
         shot("08_dashboard")
+        page.goto(f"{BASE}/#/prognoza")
+        settle(page, 1500)
+        shot("14_prognoza")
         page.goto(f"{BASE}/#/asistent")
         settle(page)
         page.fill("#af input[name=q]", "Care este rata de neplata pe produs?")

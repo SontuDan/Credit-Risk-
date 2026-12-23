@@ -89,17 +89,119 @@ VALUE_LABELS_RO = {
 }
 
 
+# Indicatori de lipsa folositi de reteaua neuronala (modelele pe arbori trateaza lipsa nativ)
+MISSING_INDICATORS = ["loan_int_rate", "person_emp_length"]
+
+# ----------------------------------------------------------------------------- seturi de variabile pe versiuni
+# Setul "v1" este cel cu care au fost antrenate crs-v1 si crs-v2 si ramane neschimbat. Setul "v2" adauga
+# variabilele dosarului partial (venit neconfirmat, gaj propus si evaluat, raport de birou lipsa) din datele v2.
+# Listele de mai sus sunt modificate pe loc de use(), ca modulele care le-au importat sa vada setul activ.
+_V1 = {"NUMERIC": list(NUMERIC), "BOOLEAN": list(BOOLEAN), "CATEGORICAL": list(CATEGORICAL),
+       "CATEGORY_VALUES": {k: list(v) for k, v in CATEGORY_VALUES.items()},
+       "MISSING_INDICATORS": list(MISSING_INDICATORS)}
+_V2_NUMERIC = ["collateral_value_declared", "collateral_value_appraised", "ltv_appraised", "collateral_coverage",
+               "guarantor_income", "income_sources_count", "dossier_completeness",
+               # istoricul intern la data cererii (sold curent, rate, plata la zi), din creditele reale ale clientului
+               "internal_loans_count", "internal_active_loans", "internal_balance", "internal_monthly_payment",
+               "internal_ontime_share", "months_since_last_loan"]
+_V2_BOOLEAN = ["income_verified", "collateral_appraised", "bureau_report_available", "internal_ever_default"]
+_V2_CATEGORICAL = ["collateral_type", "income_source_main", "income_confirmation_method", "client_relationship"]
+_V2_VALUES = {
+    "collateral_type": ["fara", "E", "F", "G", "H", "I", "J", "K"],
+    "income_source_main": ["salariu", "afacere", "pensie", "remitente", "chirie", "alte"],
+    "income_confirmation_method": ["neconfirmat", "CNAS", "SFS", "adeverinta", "extras_cont"],
+    "client_relationship": ["nou", "activ", "revenit"],
+}
+_V2 = {
+    "NUMERIC": _V1["NUMERIC"] + _V2_NUMERIC,
+    "BOOLEAN": _V1["BOOLEAN"] + _V2_BOOLEAN,
+    "CATEGORICAL": _V1["CATEGORICAL"] + _V2_CATEGORICAL,
+    "CATEGORY_VALUES": {**{k: list(v) for k, v in _V1["CATEGORY_VALUES"].items()},
+                        "ext_max_dpd_12m": ["0", "1-30", "31-60", "60+", "necunoscut"],
+                        "cb_person_default_on_file": ["N", "Y", "necunoscut"], **_V2_VALUES},
+    "MISSING_INDICATORS": _V1["MISSING_INDICATORS"] + [
+        "income_confirmed", "income_confirmed_ratio", "cb_person_cred_hist_length", "bureau_inquiries_6m",
+        "bureau_active_loans", "collateral_value_declared", "collateral_value_appraised", "ltv_appraised",
+        "collateral_coverage", "internal_ontime_share", "months_since_last_loan"],
+}
+FEATURE_SETS = {"v1": _V1, "v2": _V2}
+ACTIVE = {"name": "v1"}
+
+LABELS_RO.update({
+    "collateral_value_declared": "Valoarea gajului declarata de client",
+    "collateral_value_appraised": "Valoarea gajului evaluata",
+    "ltv_appraised": "LTV (suma / valoarea evaluata a gajului)",
+    "collateral_coverage": "Acoperirea cu gaj dupa reducere (RCG)",
+    "guarantor_income": "Venitul fidejusorului",
+    "income_sources_count": "Numarul surselor de venit",
+    "dossier_completeness": "Completitudinea dosarului",
+    "income_verified": "Venit confirmat documentar",
+    "collateral_appraised": "Gaj evaluat",
+    "bureau_report_available": "Raport de la biroul de credit",
+    "collateral_type": "Tipul gajului propus",
+    "income_source_main": "Sursa principala de venit",
+    "income_confirmation_method": "Metoda de confirmare a venitului",
+    "internal_loans_count": "Credite anterioare la noi",
+    "internal_active_loans": "Credite active la noi",
+    "internal_balance": "Soldul curent la noi",
+    "internal_monthly_payment": "Rate lunare la noi",
+    "internal_ontime_share": "Ponderea lunilor platite la timp la noi",
+    "months_since_last_loan": "Luni de la ultimul credit la noi",
+    "internal_ever_default": "Neplata anterioara la noi",
+    "client_relationship": "Relatia cu institutia",
+})
+VALUE_LABELS_RO.update({
+    "collateral_type": {"fara": "fara gaj", "E": "imobil locativ", "F": "imobil comercial", "G": "teren",
+                        "H": "bunuri personale", "I": "mijloc de transport", "J": "echipamente", "K": "depozit"},
+    "income_source_main": {"salariu": "salariu", "afacere": "afacere", "pensie": "pensie", "remitente": "remitente",
+                           "chirie": "chirie", "alte": "alte venituri"},
+    "income_confirmation_method": {"neconfirmat": "neconfirmat", "CNAS": "date CNAS", "SFS": "date SFS",
+                                   "adeverinta": "adeverinta de salariu", "extras_cont": "extras de cont"},
+    "client_relationship": {"nou": "client nou", "activ": "client activ (are credit deschis)",
+                            "revenit": "client revenit (credite inchise)"},
+})
+VALUE_LABELS_RO["ext_max_dpd_12m"]["necunoscut"] = "necunoscut (fara raport)"
+VALUE_LABELS_RO["cb_person_default_on_file"]["necunoscut"] = "necunoscut (fara raport)"
+
+
+def use(name: str) -> None:
+    """Activeaza setul de variabile al unei versiuni de model ("v1" sau "v2"), modificand listele pe loc."""
+    s = FEATURE_SETS[name]
+    NUMERIC[:], BOOLEAN[:], CATEGORICAL[:] = s["NUMERIC"], s["BOOLEAN"], s["CATEGORICAL"]
+    FEATURES[:] = s["NUMERIC"] + s["BOOLEAN"] + s["CATEGORICAL"]
+    MISSING_INDICATORS[:] = s["MISSING_INDICATORS"]
+    CATEGORY_VALUES.clear()
+    CATEGORY_VALUES.update({k: list(v) for k, v in s["CATEGORY_VALUES"].items()})
+    ACTIVE["name"] = name
+
+
+def set_for_features(features: list[str]) -> str:
+    """Numele setului care are exact lista de variabile data (salvata la antrenarea unei versiuni)."""
+    for name, s in FEATURE_SETS.items():
+        if s["NUMERIC"] + s["BOOLEAN"] + s["CATEGORICAL"] == list(features):
+            return name
+    raise ValueError("lista de variabile a modelului nu corespunde niciunui set cunoscut")
+
+
 def prepare(df: pd.DataFrame) -> pd.DataFrame:
-    """Aduce un cadru de date la forma standard: tipuri numerice, booleene 0/1, categorii text fara lipsa."""
+    """Aduce un cadru de date la forma standard: tipuri numerice, booleene 0/1, categorii text.
+
+    Numericele lipsa raman NaN. O categorie lipsa devine "necunoscut" daca setul activ are aceasta valoare,
+    "fara" pentru gaj si "neconfirmat" pentru metoda de confirmare; altfel ramane lipsa (cod -1).
+    """
     out = pd.DataFrame(index=df.index)
     for c in NUMERIC:
-        out[c] = pd.to_numeric(df[c], errors="coerce").astype("float64")
+        out[c] = pd.to_numeric(df[c], errors="coerce").astype("float64") if c in df else np.nan
     for c in BOOLEAN:
-        out[c] = df[c].astype("boolean").fillna(False).astype("int8")
+        out[c] = (df[c].astype("boolean").fillna(False) if c in df else pd.Series(False, index=df.index)).astype("int8")
+    fill = {"prev_max_dpd_internal": "nou", "collateral_type": "fara", "income_confirmation_method": "neconfirmat",
+            "client_relationship": "nou"}
     for c in CATEGORICAL:
-        s = df[c].astype("object")
-        if c == "prev_max_dpd_internal":
-            s = s.where(s.notna(), "nou")
+        s = df[c].astype("object") if c in df else pd.Series(None, index=df.index, dtype="object")
+        if c in fill:
+            s = s.where(s.notna(), fill[c])
+        elif "necunoscut" in CATEGORY_VALUES[c]:
+            s = s.where(s.notna(), "necunoscut")
         out[c] = pd.Categorical(s.astype(str), categories=CATEGORY_VALUES[c])
     return out
 

@@ -7,6 +7,7 @@ import * as models from "./pages/models.js";
 import * as risk from "./pages/risk.js";
 import * as ops from "./pages/ops.js";
 import * as team from "./pages/team.js";
+import * as forecast from "./pages/forecast.js";
 
 const allowed = (r) => !r.roles || r.roles.includes(state.user?.role);
 
@@ -17,6 +18,7 @@ const ROUTES = [
   { path: "examinare", label: "Coada manuala", page: ops.review, badge: "pending" },
   { group: "Portofoliu" },
   { path: "portofoliu", label: "Dashboard", page: portfolio.render },
+  { path: "prognoza", label: "Prognoza portofoliu", page: forecast.render },
   { path: "cautare", label: "Cautare si client 360", page: explore.render },
   { path: "asistent", label: "Asistent AI", page: ops.assistant },
   { group: "Risc si modele" },
@@ -57,7 +59,7 @@ function shell() {
   return h(`<div class="shell">
     <aside class="side"><div class="brand"><div class="brand-mark"><i></i></div><div><b>Credit Risk Studio</b><small>model ${esc(state.meta.model_version)}</small></div></div>
       <nav class="nav">${nav}</nav>
-      <div class="side-foot"><b>${esc(state.user.username)}</b> · ${esc(state.user.role)}<br><a href="#" id="logout" style="color:inherit">Iesire</a></div></aside>
+      <div class="side-foot"><b>${esc(state.user.username)}</b> · ${esc(state.user.role)}<br><a href="#" id="logout">Iesire</a></div></aside>
     <main class="main" id="main"></main></div>`);
 }
 
@@ -67,6 +69,8 @@ async function route() {
   const r = ROUTES.find((x) => x.path === path && allowed(x)) || ROUTES[1];
   if (exists && !allowed(exists)) toast(`Pagina „${exists.label}” nu este disponibila pentru rolul ${state.user.role}`);
   document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.path === r.path));
+  // pe telefon meniul e un sir orizontal: pagina activa ramane vizibila
+  if (matchMedia("(max-width: 760px)").matches) document.querySelector(".nav a.on")?.scrollIntoView({ block: "nearest", inline: "center" });
   disposeCharts();
   // Fiecare navigare primeste un container nou: o randare asincrona intarziata a paginii
   // anterioare scrie intr-un nod detasat si nu mai poate aparea pe pagina curenta.

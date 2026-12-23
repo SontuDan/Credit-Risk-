@@ -4,21 +4,24 @@ import { api, axis, C, chart, esc, fmt, gradeChip, h, loading, table } from "../
 const NAMES = { scorecard: "Scorecard (WoE + LR)", lightgbm: "LightGBM", xgboost: "XGBoost", catboost: "CatBoost", mlp: "Retea neuronala",
   ensemble: "Ansamblu (stacking)", incumbent: "Scorul actual al institutiei", oracle_true_pd: "Plafon teoretic (PD real)" };
 
+// AUC pe testul platformei (v2, cereri acordate 2025): crs-v3 pe setul propriu, crs-v2 masurat separat (auc_test_v2)
+const platAuc = (r) => r.auc_test_v2 ?? ((r.test_set || "").startsWith("v2") ? r.auc_test : null);
+
 function md(text) { // conversie minimala Markdown -> HTML pentru fisa modelului
   const lines = esc(text).split("\n"); let out = "", inTable = false;
   for (const l of lines) {
     if (l.startsWith("|")) {
       if (/^\|[-| ]+\|$/.test(l)) continue;
-      if (!inTable) { out += "<table>"; inTable = true; }
+      if (!inTable) { out += '<div class="table-wrap"><table>'; inTable = true; }   // tabelele late deruleaza in card
       out += "<tr>" + l.split("|").slice(1, -1).map((c) => `<td>${c.trim()}</td>`).join("") + "</tr>"; continue;
     }
-    if (inTable) { out += "</table>"; inTable = false; }
+    if (inTable) { out += "</table></div>"; inTable = false; }
     if (l.startsWith("# ")) out += `<h1>${l.slice(2)}</h1>`;
     else if (l.startsWith("## ")) out += `<h2>${l.slice(3)}</h2>`;
     else if (l.startsWith("- ")) out += `<div>• ${l.slice(2)}</div>`;
     else if (l.trim()) out += `<p style="margin:4px 0">${l.replace(/`([^`]+)`/g, "<code>$1</code>")}</p>`;
   }
-  return out + (inTable ? "</table>" : "");
+  return out + (inTable ? "</table></div>" : "");
 }
 
 export async function render(main) {
@@ -47,9 +50,12 @@ export async function render(main) {
       ${table([...m.registry.versions].reverse(), [{ k: "version", t: "Versiune", f: (v) => `<b class="mono">${esc(v)}</b>${v === m.active ? ' <span class="pill ok">activa</span>' : ""}` },
         { k: "role", t: "Rol", f: (v, r) => `<span class="pill ${v === "champion" ? "ok" : v === "challenger" ? "rev" : "mute"}">${esc(v)}</span>` +
           (r.artifacts_removed ? ` <span class="hint" title="${esc(r.note || "")}">artefacte sterse</span>` : "") },
-        { k: "auc_test", t: "AUC test 2025", r: 1, f: (v) => fmt.num(v, 4) },
-        { k: "auc_test", t: "Fata de activa", r: 1, f: (v) => { const a = m.registry.versions.find((x) => x.version === m.active)?.auc_test; const d = v - a;
-          return a == null || Math.abs(d) < 1e-9 ? "–" : `<span style="color:${d > 0 ? "var(--approve)" : "var(--decline)"}">${d > 0 ? "+" : ""}${fmt.num(d, 4)}</span>`; } },
+        { k: "test_set", t: "Setul de test propriu", f: (v) => esc(v || "v1, cereri acordate 2025") },
+        { k: "auc_test", t: "AUC pe setul propriu", r: 1, f: (v) => fmt.num(v, 4) },
+        // comparatia se face doar pe acelasi set: testul platformei (v2, 2025)
+        { k: "auc_test", t: "AUC pe testul platformei", r: 1, f: (v, r) => { const x = platAuc(r); return x == null ? "–" : fmt.num(x, 4); } },
+        { k: "auc_test", t: "Fata de activa", r: 1, f: (v, r) => { const a = platAuc(m.registry.versions.find((x) => x.version === m.active) || {}); const x = platAuc(r); const d = x - a;
+          return a == null || x == null || Math.abs(d) < 1e-9 ? "–" : `<span style="color:${d > 0 ? "var(--approve)" : "var(--decline)"}">${d > 0 ? "+" : ""}${fmt.num(d, 4)}</span>`; } },
         { k: "trained_at", t: "Antrenat", f: (v) => esc(String(v || "").replace("T", " ")) }])}</div>
     <div class="grid g2"><div class="sheet"><div class="sheet-head"><h2>Curbele ROC</h2></div><div class="chart tall" id="roc"></div></div>
       <div class="sheet"><div class="sheet-head"><h2>Calibrare</h2><span class="hint">PD prezis vs neplata observata, pe decile</span></div><div class="chart tall" id="cal"></div></div></div>

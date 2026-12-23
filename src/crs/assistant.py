@@ -15,7 +15,7 @@ from .ml.features import VALUE_LABELS_RO
 from .settings import LLM_TIMEOUT, OLLAMA_MODEL, OLLAMA_URL
 
 ALLOWED_TABLES = {"model_dataset", "applications", "clients", "loans", "performance", "events", "collateral", "scores",
-                  "analysts", "analyst_reviews"}
+                  "analysts", "analyst_reviews", "bureau_reports", "income_sources", "guarantors", "application_collateral"}
 FORBIDDEN = re.compile(r"\b(insert|update|delete|drop|create|alter|attach|detach|copy|export|import|install|load|"
                        r"pragma|call|set|reset|checkpoint|vacuum|use|summarize|describe|glob|getenv|query|query_table|"
                        r"read_\w+|\w+_scan|\w+_attach|parquet_\w+|duckdb_\w+|sniff_csv)\b", re.I)
@@ -23,7 +23,15 @@ FORBIDDEN = re.compile(r"\b(insert|update|delete|drop|create|alter|attach|detach
 SCHEMA_HINT = """Tabele DuckDB disponibile (doar citire):
 model_dataset(application_id, client_id, application_date, channel, product, loan_intent, loan_grade, loan_amnt,
   term_months, currency, person_age, person_income, income_confirmed, dsti, fraud_score, decision, refusal_reason,
-  region, locality_type, employment_type, gender, is_disbursed, target_default_12m, loan_id)
+  region, locality_type, employment_type, gender, is_disbursed, target_default_12m, loan_id,
+  income_verified, bureau_report_available, has_collateral, collateral_type, collateral_appraised, ltv_appraised,
+  collateral_coverage, has_guarantor, dossier_completeness, client_relationship)
+  (setul v2: client_relationship in ('nou','activ','revenit'); dossier_completeness intre 0 si 1)
+bureau_reports(application_id, report_date, available, inquiries_6m, active_loans, total_monthly_payment, max_dpd_12m,
+  default_on_file)
+income_sources(application_id, source_type, is_main, declared_annual, confirmed_annual, confirmation_method)
+guarantors(application_id, relation, guarantor_income, guarantor_age)
+application_collateral(application_id, collateral_type, collateral_label, declared_value, appraised_value, haircut)
 scores(application_id, pd_ensemble, score, grade, anomaly_score, anomaly_flag)
 loans(loan_id, application_id, client_id, disbursement_date, product, loan_amnt, term_months, interest_rate,
   default_12m, default_month, lgd_realized, status_end_window, main_collateral_type, ltv)
@@ -254,7 +262,7 @@ def explain_decision(result: dict) -> dict:
         if feature in VALUE_LABELS_RO and str(v) in VALUE_LABELS_RO[feature]:
             return VALUE_LABELS_RO[feature][str(v)]
         if v is None or (isinstance(v, float) and v != v):
-            return "nedeclarat"
+            return "necunoscut"
         if isinstance(v, bool):
             return "da" if v else "nu"
         if feature in ("dsti", "own_contribution_pct", "income_confirmed_ratio") and isinstance(v, (int, float)):
@@ -268,10 +276,13 @@ def explain_decision(result: dict) -> dict:
     up = ", ".join(f"{i['label']} ({val(i['value'], i.get('feature'))})" for i in r.get("increase", [])[:4]) or "niciun factor major"
     down = ", ".join(f"{i['label']} ({val(i['value'], i.get('feature'))})" for i in r.get("decrease", [])[:3]) or "niciun factor major"
     kos = [k["rule"] for k in result.get("knockouts", []) if k["failed"]]
+    docs = [f"{d['document']} ({d['condition']})" if d.get("condition") else d["document"]
+            for d in result.get("missing_documents", [])]
     template = (f"Decizie: {result['decision']}. Probabilitatea estimata de neplata este {result['pd'] * 100:.2f}% "
                 f"(scor {result['score']}, clasa {result['grade']}). "
                 + (f"Reguli de eliminare incalcate: {'; '.join(kos)}. " if kos else "")
-                + f"Factorii care cresc riscul: {up}. Factorii care reduc riscul: {down}.")
+                + f"Factorii care cresc riscul: {up}. Factorii care reduc riscul: {down}."
+                + (f" Documente necesare: {'; '.join(docs)}." if docs else ""))
     if not ollama_available():
         return {"mode": "sablon", "text": template}
     # modelul primeste valorile deja traduse (chirie, nu RENT), ca sa nu repete codurile interne in text
@@ -280,11 +291,12 @@ def explain_decision(result: dict) -> dict:
     facts = json.dumps({"decizie": result["decision"], "probabilitate_neplata": f"{result['pd'] * 100:.2f}%".replace(".", ","),
                         "scor": result["score"], "clasa": result["grade"], "reguli_incalcate": kos,
                         "factori_risc": [fact(i) for i in r.get("increase", [])[:5]],
-                        "factori_favorabili": [fact(i) for i in r.get("decrease", [])[:3]]},
+                        "factori_favorabili": [fact(i) for i in r.get("decrease", [])[:3]], "documente_necesare": docs},
                        ensure_ascii=False, default=str)
     try:
         text = _generate(f"Date: {facts}\nScrie pentru client o explicatie clara in limba romana (3-5 propozitii) "
-                         "a deciziei. Mentioneaza NUMAI factorii din listele factori_risc si factori_favorabili, "
+                         "a deciziei. Mentioneaza NUMAI factorii din listele factori_risc si factori_favorabili, iar daca exista "
+                         "documente_necesare, spune ce documente trebuie aduse si conditia lor; "
                          "cu denumirea lor; nu adauga alti factori, presupuneri sau cifre care nu sunt in date.",
                          "Esti ofiter de credit. Explici decizii conform GDPR art. 22.", 0.3, max_tokens=350)
     except (urllib.error.URLError, OSError, ValueError, KeyError):

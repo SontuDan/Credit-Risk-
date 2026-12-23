@@ -15,7 +15,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from .features import BOOLEAN, CATEGORICAL, FEATURES, NUMERIC
+from .features import BOOLEAN, CATEGORICAL, FEATURES, MISSING_INDICATORS, NUMERIC
 
 SEED = 42
 
@@ -29,9 +29,13 @@ class _Tunable:
 
 
 def _as_str_cats(X: pd.DataFrame) -> pd.DataFrame:
+    """Categoriile ca text, pentru CatBoost si scorecard. O categorie lipsa (camp necompletat intr-o cerere din
+    platforma, setul v2) devine textul "nan": pentru model este o valoare nevazuta la antrenare, deci fara informatie.
+    Datele de antrenare nu au categorii lipsa, asa ca antrenarea nu se schimba."""
     X = X.copy()
     for c in CATEGORICAL:
-        X[c] = X[c].astype(str)
+        s = X[c].astype(object)
+        X[c] = s.where(s.notna(), "nan").astype(str)
     return X
 
 
@@ -155,8 +159,11 @@ class MLPModel(_Tunable):
     explainable = False
     DEFAULTS = {"hidden": [256, 128, 64], "dropout": 0.2, "lr": 2e-3, "weight_decay": 1e-4,
                 "epochs": 20, "batch": 4096, "patience": 3}
-    LOG_COLS = ["loan_amnt", "person_income", "income_confirmed", "existing_debt_payment", "monthly_payment"]
-    MISSING_COLS = ["loan_int_rate", "person_emp_length"]
+    LOG_COLS = ["loan_amnt", "person_income", "income_confirmed", "existing_debt_payment", "monthly_payment",
+                "collateral_value_declared", "collateral_value_appraised", "guarantor_income",
+                "internal_balance", "internal_monthly_payment"]
+    # indicatorii de lipsa vin din setul de variabile activ (v1: dobanda si vechimea, ca in crs-v1/crs-v2)
+    MISSING_COLS = MISSING_INDICATORS
 
     # --- preprocesare
     def _fit_prep(self, X):

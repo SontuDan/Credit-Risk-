@@ -44,7 +44,9 @@ def cursor() -> duckdb.DuckDBPyConnection:
 
 # Tabelele pe care le poate citi asistentul AI (SQL generat de un model de limbaj, deci nesigur).
 SANDBOX_TABLES = ["model_dataset", "applications", "clients", "loans", "performance", "events", "collateral",
-                  "analysts", "analyst_reviews"]
+                  "analysts", "analyst_reviews",
+                  # setul v2: dosarul (birou, surse de venit, fidejusori, garantii propuse); lipsesc in v1 si se sar
+                  "bureau_reports", "income_sources", "guarantors", "application_collateral"]
 
 
 @lru_cache(maxsize=1)
@@ -245,18 +247,47 @@ def client360(client_id: str) -> dict | None:
 REFERENCE_DATE = "2026-12-31"   # ultima luna observata a portofoliului; "azi" pentru o cerere noua
 
 
-def client_profile(client_id: str, ref: str = REFERENCE_DATE) -> dict:
+def _internal_history(loans: pd.DataFrame, active: pd.DataFrame, ids: list, ref: str) -> dict:
+    """Istoricul intern la data de referinta, cu aceleasi definitii ca in generatorul v2 (tabelul internal_exposure):
+    soldul si ratele creditelor active, ponderea lunilor fara intarziere, lunile de la ultimul credit."""
+    if not ids:
+        return {"client_relationship": "nou", "internal_loans_count": 0, "internal_active_loans": 0,
+                "internal_balance": 0.0, "internal_monthly_payment": 0.0, "internal_ever_default": False}
+    act_ids = active["loan_id"].tolist()
+    perf = q("""SELECT AVG(CASE WHEN dpd = 0 THEN 1.0 ELSE 0.0 END) ontime FROM performance
+                WHERE list_contains(?, loan_id) AND snapshot_date <= CAST(? AS DATE)""", [ids, ref]).iloc[0]
+    bal = q("""SELECT SUM(balance) b FROM (SELECT loan_id, arg_max(balance, mob) balance FROM performance
+               WHERE list_contains(?, loan_id) AND snapshot_date <= CAST(? AS DATE) GROUP BY loan_id)""",
+            [act_ids, ref]).iloc[0]["b"] if act_ids else 0.0
+    last = pd.Timestamp(loans["disbursement_date"].max())
+    r = pd.Timestamp(ref)
+    return {
+        "client_relationship": "activ" if act_ids else "revenit",
+        "internal_loans_count": len(ids), "internal_active_loans": len(act_ids),
+        "internal_balance": round(float(bal or 0.0), 2),
+        "internal_monthly_payment": round(float(active["monthly_payment"].sum()), 2) if act_ids else 0.0,
+        "internal_ontime_share": None if pd.isna(perf["ontime"]) else round(float(perf["ontime"]), 4),
+        "months_since_last_loan": (r.year - last.year) * 12 + r.month - last.month,
+        "internal_ever_default": bool(loans["default_12m"].fillna(False).astype(bool).any()),
+    }
+
+
+def client_profile(client_id: str, ref: str = REFERENCE_DATE, partial: bool = False) -> dict:
     """Statutul unui client la data de referinta si istoricul intern, pentru completarea automata a cererii.
 
     Statut: "nou" (nicio cerere la noi), "cunoscut" (cereri, dar niciun credit acordat), "fost" (credite, toate
     inchise) sau "activ" (cel putin un credit in curs). Granularitate: un rezultat = un client.
+    partial=True (model pe setul v2) adauga istoricul intern detaliat (sold, rate, plata la timp, relatia).
     """
     cid = client_id.strip().upper()
     cl = q("SELECT * FROM clients WHERE client_id = ?", [cid])
     if cl.empty:
+        prefill = {"prev_applications_internal": 0, "prev_max_dpd_internal": "nou", "refusals_12m": 0,
+                   "restructured_24m": False, "ever_stage23": False}
+        if partial:
+            prefill.update(_internal_history(pd.DataFrame(), pd.DataFrame(), [], ref))
         return {"client_id": cid, "found": False, "status": "nou",
-                "status_label": "Client nou: nu are cereri sau credite la noi", "prefill": {"prev_applications_internal": 0,
-                "prev_max_dpd_internal": "nou", "refusals_12m": 0, "restructured_24m": False, "ever_stage23": False}}
+                "status_label": "Client nou: nu are cereri sau credite la noi", "prefill": prefill}
     c = records(cl)[0]
     apps = q("""SELECT COUNT(*) n, SUM(CASE WHEN decision = 'Refuzat' THEN 1 ELSE 0 END) refuzate,
                        SUM(CASE WHEN decision = 'Refuzat' AND application_date > CAST(? AS DATE) - INTERVAL 365 DAY
@@ -295,7 +326,10 @@ def client_profile(client_id: str, ref: str = REFERENCE_DATE) -> dict:
         "prev_max_dpd_internal": dpd_bucket, "refusals_12m": int(apps["refuzuri_12m"] or 0),
         "restructured_24m": restr > 0, "ever_stage23": stage23,
     }
-    if not active.empty:   # ratele creditelor active la noi intra in platile lunare existente
+    if partial:
+        # setul v2: istoricul intern separat; motorul aduna ratele interne la datoriile externe
+        prefill.update(_internal_history(loans, active, ids, ref))
+    elif not active.empty:   # setul v1: ratele creditelor active la noi intra in platile lunare existente
         prefill["existing_debt_payment"] = round(float(active["monthly_payment"].sum()), 2)
     return {
         "client_id": cid, "found": True, "status": status, "status_label": label, "reference_date": ref,

@@ -1,0 +1,674 @@
+{
+  "generated_at": "2026-12-23T00:10:28",
+  "base_version": "crs-v3",
+  "data": "data\\synthetic\\v2\\model_dataset.parquet",
+  "extra_files": 4,
+  "sample": 0,
+  "rows": {
+    "train": 1444394,
+    "valid_a": 291677,
+    "valid_b": 312925,
+    "test": 134817
+  },
+  "blocks": {
+    "cerere": [
+      "loan_amnt",
+      "term_months",
+      "loan_int_rate",
+      "monthly_payment",
+      "loan_percent_income",
+      "own_contribution_pct",
+      "product",
+      "loan_intent",
+      "loan_grade",
+      "channel",
+      "currency",
+      "interest_type",
+      "flag_online_application",
+      "flag_holiday_application"
+    ],
+    "capacitate": [
+      "person_age",
+      "person_income",
+      "income_confirmed",
+      "income_confirmed_ratio",
+      "person_emp_length",
+      "employment_type",
+      "dsti",
+      "existing_debt_payment",
+      "monthly_payment",
+      "loan_percent_income",
+      "dependents_under18",
+      "dependents_over18",
+      "marital_status",
+      "person_home_ownership",
+      "region",
+      "locality_type",
+      "is_resident",
+      "income_verified",
+      "income_source_main",
+      "income_confirmation_method",
+      "income_sources_count"
+    ],
+    "birou": [
+      "cb_person_cred_hist_length",
+      "bureau_inquiries_6m",
+      "bureau_active_loans",
+      "cb_person_default_on_file",
+      "ext_max_dpd_12m",
+      "bureau_report_available",
+      "existing_debt_payment"
+    ],
+    "intern": [
+      "prev_applications_internal",
+      "refusals_12m",
+      "prev_max_dpd_internal",
+      "restructured_24m",
+      "ever_stage23",
+      "flag_recent_refusal",
+      "internal_loans_count",
+      "internal_active_loans",
+      "internal_balance",
+      "internal_monthly_payment",
+      "internal_ontime_share",
+      "months_since_last_loan",
+      "internal_ever_default",
+      "client_relationship"
+    ],
+    "gaj": [
+      "has_collateral",
+      "has_guarantor",
+      "collateral_type",
+      "collateral_value_declared",
+      "collateral_value_appraised",
+      "ltv_appraised",
+      "collateral_coverage",
+      "collateral_appraised",
+      "guarantor_income",
+      "loan_amnt",
+      "dossier_completeness"
+    ],
+    "frauda": [
+      "fraud_score",
+      "flag_shared_phone",
+      "flag_shared_guarantor",
+      "flag_multi_approvals_3d",
+      "flag_partner_complaints",
+      "channel",
+      "flag_online_application"
+    ]
+  },
+  "uncovered_features": [],
+  "context": [
+    "bureau_report_available",
+    "income_verified",
+    "collateral_appraised",
+    "has_collateral",
+    "client_relationship",
+    "dossier_completeness",
+    "product"
+  ],
+  "expert_trees": {
+    "cerere": 643,
+    "capacitate": 567,
+    "birou": 102,
+    "intern": 14,
+    "gaj": 62,
+    "frauda": 5
+  },
+  "expert_seconds": {
+    "cerere": 18.0,
+    "capacitate": 17.4,
+    "birou": 4.5,
+    "intern": 2.2,
+    "gaj": 4.0,
+    "frauda": 2.1
+  },
+  "level0_test": {
+    "scorecard": {
+      "n": 134817,
+      "default_rate": 0.04881,
+      "auc": 0.76343,
+      "gini": 0.52686,
+      "ks": 0.38722,
+      "brier": 0.043861,
+      "mean_pd": 0.05249
+    },
+    "lightgbm": {
+      "n": 134817,
+      "default_rate": 0.04881,
+      "auc": 0.82811,
+      "gini": 0.65622,
+      "ks": 0.48508,
+      "brier": 0.038362,
+      "mean_pd": 0.05197
+    },
+    "xgboost": {
+      "n": 134817,
+      "default_rate": 0.04881,
+      "auc": 0.82868,
+      "gini": 0.65736,
+      "ks": 0.48644,
+      "brier": 0.038415,
+      "mean_pd": 0.05178
+    },
+    "catboost": {
+      "n": 134817,
+      "default_rate": 0.04881,
+      "auc": 0.82581,
+      "gini": 0.65161,
+      "ks": 0.47862,
+      "brier": 0.038423,
+      "mean_pd": 0.05195
+    },
+    "mlp": {
+      "n": 134817,
+      "default_rate": 0.04881,
+      "auc": 0.80603,
+      "gini": 0.61205,
+      "ks": 0.44506,
+      "brier": 0.039743,
+      "mean_pd": 0.05142
+    },
+    "expert_cerere": {
+      "n": 134817,
+      "default_rate": 0.04881,
+      "auc": 0.74309,
+      "gini": 0.48619,
+      "ks": 0.34654,
+      "brier": 0.043118,
+      "mean_pd": 0.05209
+    },
+    "expert_capacitate": {
+      "n": 134817,
+      "default_rate": 0.04881,
+      "auc": 0.69494,
+      "gini": 0.38989,
+      "ks": 0.27525,
+      "brier": 0.044336,
+      "mean_pd": 0.05239
+    },
+    "expert_birou": {
+      "n": 134817,
+      "default_rate": 0.04881,
+      "auc": 0.61882,
+      "gini": 0.23764,
+      "ks": 0.1719,
+      "brier": 0.045931,
+      "mean_pd": 0.05097
+    },
+    "expert_intern": {
+      "n": 134817,
+      "default_rate": 0.04881,
+      "auc": 0.56202,
+      "gini": 0.12405,
+      "ks": 0.07453,
+      "brier": 0.046325,
+      "mean_pd": 0.05154
+    },
+    "expert_gaj": {
+      "n": 134817,
+      "default_rate": 0.04881,
+      "auc": 0.56765,
+      "gini": 0.1353,
+      "ks": 0.09554,
+      "brier": 0.0463,
+      "mean_pd": 0.05185
+    },
+    "expert_frauda": {
+      "n": 134817,
+      "default_rate": 0.04881,
+      "auc": 0.56157,
+      "gini": 0.12315,
+      "ks": 0.09212,
+      "brier": 0.046092,
+      "mean_pd": 0.05199
+    }
+  },
+  "stacking_extins_weights": {
+    "scorecard": 0.0,
+    "lightgbm": 0.3858,
+    "xgboost": 0.3169,
+    "catboost": 0.3709,
+    "mlp": 0.0,
+    "expert_cerere": 0.0,
+    "expert_capacitate": 0.0,
+    "expert_birou": 0.0,
+    "expert_intern": 0.0,
+    "expert_gaj": 0.0,
+    "expert_frauda": 0.0407
+  },
+  "meta_gbm_trees": 202,
+  "meta_gbm_gain": {
+    "z_lightgbm": 0.4609,
+    "z_xgboost": 0.4236,
+    "z_catboost": 0.1089,
+    "z_expert_frauda": 0.0017,
+    "z_expert_capacitate": 0.0017,
+    "product": 0.0013,
+    "z_mlp": 0.0005,
+    "z_expert_gaj": 0.0004,
+    "dossier_completeness": 0.0002,
+    "z_expert_birou": 0.0002,
+    "z_expert_intern": 0.0001,
+    "z_expert_cerere": 0.0001,
+    "client_relationship": 0.0001,
+    "collateral_appraised": 0.0001,
+    "has_collateral": 0.0001,
+    "income_verified": 0.0,
+    "bureau_report_available": 0.0,
+    "z_scorecard": 0.0
+  },
+  "overall_test": {
+    "stacking_baza": {
+      "n": 134817,
+      "default_rate": 0.04881,
+      "auc": 0.82937,
+      "gini": 0.65874,
+      "ks": 0.48831,
+      "brier": 0.038208,
+      "mean_pd": 0.0472
+    },
+    "stacking_extins": {
+      "n": 134817,
+      "default_rate": 0.04881,
+      "auc": 0.82938,
+      "gini": 0.65875,
+      "ks": 0.48845,
+      "brier": 0.038207,
+      "mean_pd": 0.0472
+    },
+    "meta_gbm": {
+      "n": 134817,
+      "default_rate": 0.04881,
+      "auc": 0.82938,
+      "gini": 0.65876,
+      "ks": 0.48822,
+      "brier": 0.038219,
+      "mean_pd": 0.04714
+    },
+    "plafon_teoretic": {
+      "n": 134817,
+      "default_rate": 0.04881,
+      "auc": 0.86647,
+      "gini": 0.73293,
+      "ks": 0.55396,
+      "brier": 0.033963,
+      "mean_pd": 0.0487
+    }
+  },
+  "segments_test": {
+    "client_relationship": {
+      "title": "Relatia cu clientul",
+      "rows": [
+        {
+          "value": "activ",
+          "stacking_baza": {
+            "n": 16391,
+            "default_rate": 0.0302,
+            "auc": 0.79352,
+            "gini": 0.58704,
+            "ks": 0.43419,
+            "brier": 0.02621,
+            "mean_pd": 0.03083
+          },
+          "stacking_extins": {
+            "n": 16391,
+            "default_rate": 0.0302,
+            "auc": 0.79351,
+            "gini": 0.58702,
+            "ks": 0.43425,
+            "brier": 0.026205,
+            "mean_pd": 0.03085
+          },
+          "meta_gbm": {
+            "n": 16391,
+            "default_rate": 0.0302,
+            "auc": 0.79463,
+            "gini": 0.58926,
+            "ks": 0.4359,
+            "brier": 0.026183,
+            "mean_pd": 0.03103
+          },
+          "plafon_teoretic": {
+            "n": 16391,
+            "default_rate": 0.0302,
+            "auc": 0.84971,
+            "gini": 0.69942,
+            "ks": 0.5191,
+            "brier": 0.022566,
+            "mean_pd": 0.03249
+          }
+        },
+        {
+          "value": "nou",
+          "stacking_baza": {
+            "n": 107957,
+            "default_rate": 0.0533,
+            "auc": 0.83044,
+            "gini": 0.66088,
+            "ks": 0.48641,
+            "brier": 0.041082,
+            "mean_pd": 0.05135
+          },
+          "stacking_extins": {
+            "n": 107957,
+            "default_rate": 0.0533,
+            "auc": 0.83045,
+            "gini": 0.6609,
+            "ks": 0.48653,
+            "brier": 0.041082,
+            "mean_pd": 0.05135
+          },
+          "meta_gbm": {
+            "n": 107957,
+            "default_rate": 0.0533,
+            "auc": 0.83041,
+            "gini": 0.66082,
+            "ks": 0.48544,
+            "brier": 0.041099,
+            "mean_pd": 0.05124
+          },
+          "plafon_teoretic": {
+            "n": 107957,
+            "default_rate": 0.0533,
+            "auc": 0.86584,
+            "gini": 0.73168,
+            "ks": 0.55253,
+            "brier": 0.036726,
+            "mean_pd": 0.05293
+          }
+        },
+        {
+          "value": "revenit",
+          "stacking_baza": {
+            "n": 10469,
+            "default_rate": 0.03171,
+            "auc": 0.81641,
+            "gini": 0.63283,
+            "ks": 0.48008,
+            "brier": 0.027353,
+            "mean_pd": 0.02997
+          },
+          "stacking_extins": {
+            "n": 10469,
+            "default_rate": 0.03171,
+            "auc": 0.81643,
+            "gini": 0.63287,
+            "ks": 0.48077,
+            "brier": 0.027352,
+            "mean_pd": 0.03001
+          },
+          "meta_gbm": {
+            "n": 10469,
+            "default_rate": 0.03171,
+            "auc": 0.81547,
+            "gini": 0.63094,
+            "ks": 0.47599,
+            "brier": 0.027359,
+            "mean_pd": 0.03005
+          },
+          "plafon_teoretic": {
+            "n": 10469,
+            "default_rate": 0.03171,
+            "auc": 0.86291,
+            "gini": 0.72583,
+            "ks": 0.56173,
+            "brier": 0.023322,
+            "mean_pd": 0.03056
+          }
+        }
+      ]
+    },
+    "income_verified": {
+      "title": "Venit confirmat la decizie",
+      "rows": [
+        {
+          "value": "False",
+          "stacking_baza": {
+            "n": 18183,
+            "default_rate": 0.05489,
+            "auc": 0.82448,
+            "gini": 0.64895,
+            "ks": 0.49471,
+            "brier": 0.043081,
+            "mean_pd": 0.05437
+          },
+          "stacking_extins": {
+            "n": 18183,
+            "default_rate": 0.05489,
+            "auc": 0.8245,
+            "gini": 0.64901,
+            "ks": 0.49501,
+            "brier": 0.043069,
+            "mean_pd": 0.05438
+          },
+          "meta_gbm": {
+            "n": 18183,
+            "default_rate": 0.05489,
+            "auc": 0.82509,
+            "gini": 0.65019,
+            "ks": 0.49616,
+            "brier": 0.043051,
+            "mean_pd": 0.05403
+          },
+          "plafon_teoretic": {
+            "n": 18183,
+            "default_rate": 0.05489,
+            "auc": 0.85874,
+            "gini": 0.71748,
+            "ks": 0.54671,
+            "brier": 0.038165,
+            "mean_pd": 0.05671
+          }
+        },
+        {
+          "value": "True",
+          "stacking_baza": {
+            "n": 116634,
+            "default_rate": 0.04787,
+            "auc": 0.82998,
+            "gini": 0.65996,
+            "ks": 0.48854,
+            "brier": 0.037448,
+            "mean_pd": 0.04608
+          },
+          "stacking_extins": {
+            "n": 116634,
+            "default_rate": 0.04787,
+            "auc": 0.82998,
+            "gini": 0.65997,
+            "ks": 0.4887,
+            "brier": 0.03745,
+            "mean_pd": 0.04608
+          },
+          "meta_gbm": {
+            "n": 116634,
+            "default_rate": 0.04787,
+            "auc": 0.82987,
+            "gini": 0.65974,
+            "ks": 0.48861,
+            "brier": 0.037466,
+            "mean_pd": 0.04606
+          },
+          "plafon_teoretic": {
+            "n": 116634,
+            "default_rate": 0.04787,
+            "auc": 0.86756,
+            "gini": 0.73513,
+            "ks": 0.55442,
+            "brier": 0.033308,
+            "mean_pd": 0.04746
+          }
+        }
+      ]
+    },
+    "collateral_appraised": {
+      "title": "Gaj evaluat la decizie (doar cererile cu gaj)",
+      "rows": [
+        {
+          "value": "False",
+          "stacking_baza": {
+            "n": 13107,
+            "default_rate": 0.03792,
+            "auc": 0.86614,
+            "gini": 0.73227,
+            "ks": 0.55767,
+            "brier": 0.028652,
+            "mean_pd": 0.03641
+          },
+          "stacking_extins": {
+            "n": 13107,
+            "default_rate": 0.03792,
+            "auc": 0.86613,
+            "gini": 0.73226,
+            "ks": 0.55775,
+            "brier": 0.028654,
+            "mean_pd": 0.0364
+          },
+          "meta_gbm": {
+            "n": 13107,
+            "default_rate": 0.03792,
+            "auc": 0.86589,
+            "gini": 0.73179,
+            "ks": 0.56099,
+            "brier": 0.028657,
+            "mean_pd": 0.03619
+          },
+          "plafon_teoretic": {
+            "n": 13107,
+            "default_rate": 0.03792,
+            "auc": 0.90444,
+            "gini": 0.80887,
+            "ks": 0.63463,
+            "brier": 0.024788,
+            "mean_pd": 0.03742
+          }
+        },
+        {
+          "value": "True",
+          "stacking_baza": {
+            "n": 16323,
+            "default_rate": 0.04252,
+            "auc": 0.85896,
+            "gini": 0.71792,
+            "ks": 0.54436,
+            "brier": 0.03174,
+            "mean_pd": 0.04012
+          },
+          "stacking_extins": {
+            "n": 16323,
+            "default_rate": 0.04252,
+            "auc": 0.859,
+            "gini": 0.718,
+            "ks": 0.54404,
+            "brier": 0.031738,
+            "mean_pd": 0.04012
+          },
+          "meta_gbm": {
+            "n": 16323,
+            "default_rate": 0.04252,
+            "auc": 0.85971,
+            "gini": 0.71941,
+            "ks": 0.54471,
+            "brier": 0.031775,
+            "mean_pd": 0.04066
+          },
+          "plafon_teoretic": {
+            "n": 16323,
+            "default_rate": 0.04252,
+            "auc": 0.89366,
+            "gini": 0.78732,
+            "ks": 0.6042,
+            "brier": 0.027464,
+            "mean_pd": 0.04121
+          }
+        }
+      ]
+    },
+    "bureau_report_available": {
+      "title": "Raport de birou disponibil",
+      "rows": [
+        {
+          "value": "False",
+          "stacking_baza": {
+            "n": 4274,
+            "default_rate": 0.05171,
+            "auc": 0.80497,
+            "gini": 0.60993,
+            "ks": 0.44816,
+            "brier": 0.042974,
+            "mean_pd": 0.05026
+          },
+          "stacking_extins": {
+            "n": 4274,
+            "default_rate": 0.05171,
+            "auc": 0.80493,
+            "gini": 0.60986,
+            "ks": 0.44816,
+            "brier": 0.042971,
+            "mean_pd": 0.05025
+          },
+          "meta_gbm": {
+            "n": 4274,
+            "default_rate": 0.05171,
+            "auc": 0.806,
+            "gini": 0.612,
+            "ks": 0.45639,
+            "brier": 0.042963,
+            "mean_pd": 0.04987
+          },
+          "plafon_teoretic": {
+            "n": 4274,
+            "default_rate": 0.05171,
+            "auc": 0.85407,
+            "gini": 0.70814,
+            "ks": 0.57087,
+            "brier": 0.038359,
+            "mean_pd": 0.05126
+          }
+        },
+        {
+          "value": "True",
+          "stacking_baza": {
+            "n": 130543,
+            "default_rate": 0.04872,
+            "auc": 0.83014,
+            "gini": 0.66029,
+            "ks": 0.4904,
+            "brier": 0.038052,
+            "mean_pd": 0.0471
+          },
+          "stacking_extins": {
+            "n": 130543,
+            "default_rate": 0.04872,
+            "auc": 0.83015,
+            "gini": 0.66031,
+            "ks": 0.49054,
+            "brier": 0.038051,
+            "mean_pd": 0.0471
+          },
+          "meta_gbm": {
+            "n": 130543,
+            "default_rate": 0.04872,
+            "auc": 0.83012,
+            "gini": 0.66025,
+            "ks": 0.48972,
+            "brier": 0.038064,
+            "mean_pd": 0.04705
+          },
+          "plafon_teoretic": {
+            "n": 130543,
+            "default_rate": 0.04872,
+            "auc": 0.86687,
+            "gini": 0.73374,
+            "ks": 0.55371,
+            "brier": 0.033819,
+            "mean_pd": 0.04862
+          }
+        }
+      ]
+    }
+  },
+  "total_seconds": 88.6
+}

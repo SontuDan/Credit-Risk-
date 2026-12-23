@@ -28,48 +28,53 @@ Pe Linux, aceiași pași se fac cu `python3.14 -m venv .venv`, iar calea interpr
 
 ## 3. Datele
 
-Setul sintetic `data/synthetic/v1` (1 mil. de cereri, aproximativ 180 MB în format Parquet) se obține din setul public Kaggle „credit_risk_dataset” (licența CC0), aflat în `data/raw/credit_risk_dataset.arff`. Generarea este deterministă: aceeași versiune a codului produce exact aceleași fișiere.
+Platforma folosește setul sintetic `data/synthetic/v2` (1 mil. de cereri cu dosarul de la depunere: venit declarat și confirmat, raportul biroului de credit, garanții evaluate sau neevaluate, fidejusori, istoricul intern al clientului). El se obține din setul public Kaggle „credit_risk_dataset” (licența CC0), aflat în `data/raw/credit_risk_dataset.arff`. Generarea este deterministă: aceeași versiune a codului produce exact aceleași fișiere. Structura setului este descrisă în `docs/DICTIONAR_DATE_v2.md`, iar logica lui în `docs/PLAN_DATE_V2.md`.
 
 ```powershell
-.\.venv\Scripts\python.exe src\synth\generate.py
-.\.venv\Scripts\python.exe src\synth\validate.py --version v1   # trebuie să afișeze ALL GATES PASS
+.\.venv\Scripts\python.exe src\synth\generate_v2.py
+.\.venv\Scripts\python.exe src\synth\validate_v2.py --version v2   # 14 porti PASS; raportul in reports\validare_v2.md
+.\.venv\Scripts\python.exe src\synth\export_csv.py                 # optional: copii CSV in data\synthetic\v2\csv
 ```
+
+Setul vechi `data/synthetic/v1` (dosare complete) se generează cu `src\synth\generate.py` și se validează cu `src\synth\validate.py --version v1`. El nu mai este necesar pentru platformă; servește doar la reproducerea rezultatelor versiunilor retrase crs-v1 și crs-v2.
 
 ## 4. Antrenarea modelelor și scorarea portofoliului
 
-Modelul activ al platformei este **crs-v2**. Fișierele lui se află deja în `artifacts\models\crs-v2` (sunt incluse în depozit), deci pentru a folosi platforma nu trebuie reantrenat nimic: este suficientă scorarea portofoliului, care produce fișierul `artifacts\models\scores_crs-v2.parquet` (circa 36 MB, neinclus în depozit).
+Modelul activ al platformei este **crs-v3**. Fișierele lui se află deja în `artifacts\models\crs-v3` (sunt incluse în depozit), deci pentru a folosi platforma nu trebuie reantrenat nimic: este suficientă scorarea portofoliului, care produce fișierul `artifacts\models\scores_crs-v3.parquet` (neinclus în depozit).
 
 ```powershell
-.\.venv\Scripts\python.exe src\crs\ml\score_all.py   # circa 1 minut; scrie artifacts\models\scores_crs-v2.parquet
+.\.venv\Scripts\python.exe src\crs\ml\score_all.py   # circa 1 minut; scrie artifacts\models\scores_crs-v3.parquet
 ```
 
-Reantrenarea completă a versiunii crs-v2 folosește hiperparametrii din `artifacts\models\tuned_params.json` și, la antrenare, patru seturi suplimentare generate cu același proces și alte semințe (43–46); testul rămâne anul 2025 din setul v1. Antrenarea durează circa o oră:
+Reantrenarea completă a versiunii crs-v3 folosește hiperparametrii din `artifacts\models\tuned_params.json`, setul de variabile v2 și, la antrenare, patru seturi v2 suplimentare generate cu același proces și alte semințe (43–46); testul rămâne anul 2025 din setul v2. Antrenarea durează circa o oră:
 
 ```powershell
-foreach ($s in 43..46) { $env:SYNTH_SEED = "$s"; $env:SYNTH_VERSION = "_extra_s$s"; .\.venv\Scripts\python.exe src\synth\generate.py }
-Remove-Item Env:SYNTH_SEED, Env:SYNTH_VERSION
-$env:CRS_VERSION = "crs-v2"; $env:CRS_PARAMS = "artifacts\models\tuned_params.json"
-$env:CRS_EXTRA_DATA = "data\synthetic\_extra_s43\model_dataset.parquet;data\synthetic\_extra_s44\model_dataset.parquet;data\synthetic\_extra_s45\model_dataset.parquet;data\synthetic\_extra_s46\model_dataset.parquet"
-.\.venv\Scripts\python.exe src\crs\ml\train.py       # scrie artifacts\models\crs-v2 si o activeaza in registry.json
+# ambele variabile de versiune sunt necesare: configul v1, importat de v2, refuza o samanta diferita de 42 fara SYNTH_VERSION
+foreach ($s in 43..46) { $env:SYNTH_SEED = "$s"; $env:SYNTH_V2_VERSION = "_extra_v2_s$s"; $env:SYNTH_VERSION = "_extra_s$s"; .\.venv\Scripts\python.exe src\synth\generate_v2.py }
+Remove-Item Env:SYNTH_SEED, Env:SYNTH_V2_VERSION, Env:SYNTH_VERSION
+$env:CRS_VERSION = "crs-v3"; $env:CRS_PARAMS = "artifacts\models\tuned_params.json"
+$env:CRS_DATA = "data\synthetic\v2\model_dataset.parquet"; $env:CRS_FEATURE_SET = "v2"
+$env:CRS_EXTRA_DATA = (43..46 | ForEach-Object { "data\synthetic\_extra_v2_s$_\model_dataset.parquet" }) -join ";"
+.\.venv\Scripts\python.exe src\crs\ml\train.py       # scrie artifacts\models\crs-v3 si o activeaza in registry.json
 ```
 
-Prima versiune, crs-v1 (AUC 0,8276 pe test), a fost retrasă; artefactele ei au fost șterse, iar metricile ei rămân în `reports\diagnostic_modele.md` și în `artifacts\models\registry.json`.
+Comparația cu versiunea anterioară pe același test v2 se reface cu `src\crs\ml\compare_versions.py` (raportul `reports\comparatie_crs-v2_crs-v3.md`), iar pipeline-ul multi-model cu `src\crs\ml\multimodel.py` (raportul `reports\multimodel_crs-v3.md`). Diagnosticul de supra-învățare pentru crs-v3 se rulează cu `$env:CRS_DATA = "data\synthetic\v2\model_dataset.parquet"` înainte de `src\crs\ml\diagnose.py` și se scrie în `reports\diagnostic_modele_v2.md`.
 
-Jurnalul sintetic al analiștilor (pagina „Performanța analiștilor”) și fișierele de exemplu pentru evaluarea în lot se obțin după scorare:
+Versiunile crs-v1 (AUC 0,8276) și crs-v2 (AUC 0,8333 pe testul v1, 0,8264 pe testul v2) sunt retrase. Artefactele crs-v2 rămân în `artifacts\models\crs-v2` pentru comparație, iar metricile ambelor rămân în `reports\diagnostic_modele.md` și în `artifacts\models\registry.json`.
+
+Jurnalul sintetic al analiștilor (pagina „Performanța analiștilor”), fișierele de exemplu pentru evaluarea în lot și prognoza portofoliului se obțin după scorare:
 
 ```powershell
-.\.venv\Scripts\python.exe src\synth\analysts.py        # data\synthetic\v1\analysts.parquet si analyst_reviews.parquet
+.\.venv\Scripts\python.exe src\synth\analysts.py        # data\synthetic\v2\analysts.parquet si analyst_reviews.parquet
 .\.venv\Scripts\python.exe scripts\make_examples.py     # exemple\loturi\01...05_*.csv
+.\.venv\Scripts\python.exe src\crs\forecast.py          # artifacts\models\forecast_portfolio.json si reports\prognoza_portofoliu.md
 ```
 
-Fine-tuning-ul hiperparametrilor și curba de învățare (decizia dacă setul de date trebuie mărit) se rulează cu `src\crs\ml\tune.py`; rezultatul se află în `reports\tuning\tuning_report.md`. O versiune nouă a modelului (de exemplu crs-v3) se antrenează ca „challenger”, fără a o înlocui pe cea activă:
+Prognoza folosește bibliotecile din `requirements-analiza.txt` (statsmodels, prophet), care se instalează separat: `.\.venv\Scripts\python.exe -m pip install -r requirements-analiza.txt`. Platforma citește doar rezultatul salvat, deci imaginea Docker nu are nevoie de ele.
 
-```powershell
-$env:CRS_VERSION = "crs-v3"; $env:CRS_PARAMS = "artifacts\models\tuned_params.json"; $env:CRS_ACTIVATE = "0"
-.\.venv\Scripts\python.exe src\crs\ml\train.py
-```
+Fine-tuning-ul hiperparametrilor și curba de învățare se rulează cu `src\crs\ml\tune.py`; rezultatul se află în `reports\tuning\tuning_report.md`. O versiune nouă a modelului (de exemplu crs-v4) se antrenează ca „challenger”, fără a o înlocui pe cea activă, adăugând `$env:CRS_ACTIVATE = "0"` la comenzile de mai sus.
 
-Scriptul `scripts\rebuild.ps1` rulează în ordine pașii 3 și 4 (inclusiv seturile suplimentare și antrenarea crs-v2), jurnalul analiștilor, fișierele de exemplu și apoi testele; la final șterge seturile suplimentare (opțiunea `-KeepExtra` le păstrează). El cere confirmare, deoarece suprascrie `data\synthetic\v1` și `artifacts\models\crs-v2`.
+Scriptul `scripts\rebuild.ps1` rulează în ordine pașii 3 și 4 (inclusiv seturile suplimentare și antrenarea crs-v3), jurnalul analiștilor, fișierele de exemplu și apoi testele; la final șterge seturile suplimentare (opțiunea `-KeepExtra` le păstrează). El cere confirmare, deoarece suprascrie `data\synthetic\v2` și `artifacts\models\crs-v3`.
 
 Pentru o verificare rapidă se poate antrena o versiune redusă: `$env:CRS_SAMPLE = "50000"` înainte de `train.py` produce versiunea `crs-smoke`, fără a o modifica pe cea activă.
 
@@ -152,17 +157,20 @@ Dacă modelul nu răspunde în 60 de secunde (variabila `CRS_LLM_TIMEOUT`), asis
 
 Documentația interactivă (OpenAPI) se află la `http://127.0.0.1:8000/docs`. Autentificarea se face fie cu un jeton de sesiune (`Authorization: Bearer <token>`), fie cu o cheie API pentru sisteme externe (`X-API-Key: <cheie>`), creată de administrator.
 
-Exemplu în PowerShell: evaluarea unei cereri. Câmpurile lipsă primesc valori implicite, vizibile în `GET /api/v1/meta`.
+Exemplu în PowerShell: evaluarea unei cereri. Cu modelul crs-v3 sunt obligatorii doar produsul, suma, termenul, vârsta și venitul declarat (lista `required` din `GET /api/v1/meta`); celelalte câmpuri pot lipsi. Când lipsesc informații importante, răspunsul are `preliminary: true`, decizia poate fi „Aprobat conditionat”, iar `missing_documents` arată documentele necesare (de exemplu venitul minim care trebuie confirmat sau valoarea minimă a evaluării gajului).
 
 ```powershell
 $s = Invoke-RestMethod -Method Post http://127.0.0.1:8000/api/v1/auth/login `
      -ContentType 'application/json' -Body '{"username":"analist","password":"Analist#2026"}'
 $cerere = '{"application":{"person_age":35,"person_income":60000,"income_confirmed":55000,
-            "product":"Consum","loan_amnt":8000,"term_months":24,"loan_intent":"PERSONAL"}}'
+            "product":"Consum","loan_amnt":8000,"term_months":24,"loan_intent":"PERSONAL",
+            "employment_type":"salariat","person_home_ownership":"RENT","loan_grade":"B"}}'
 $r = Invoke-RestMethod -Method Post http://127.0.0.1:8000/api/v1/score -ContentType 'application/json' `
      -Headers @{ Authorization = "Bearer $($s.token)" } -Body $cerere
-$r.decision; $r.pd; $r.score; $r.grade      # Aprobat  0,013  612  B
+$r.decision; $r.pd; $r.score; $r.grade      # Aprobat  0,0205  599  C
 ```
+
+Fără `employment_type`, `person_home_ownership` și `loan_grade`, aceeași cerere primește „Aprobat conditionat” (PD 0,019), iar `missing_documents` cere completarea datelor clientului; valorile folosite între timp apar în `assumptions`.
 
 Răspunsul conține și regulile de eliminare (`knockouts`), motivele deciziei (`reasons`), opinia fiecărui model (`components`), prețul ajustat la risc (`pricing`) și alternativele care ar schimba decizia (`alternatives`). Fiecare evaluare se înregistrează în jurnalul de audit (`decision_id`).
 

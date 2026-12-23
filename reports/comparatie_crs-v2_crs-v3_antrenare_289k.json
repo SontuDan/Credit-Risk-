@@ -1,0 +1,367 @@
+{
+  "generated_at": "2026-12-22T22:52:23",
+  "data": "data\\synthetic\\v2\\model_dataset.parquet",
+  "test": "cererile acordate in 2025",
+  "versions": [
+    "crs-v2",
+    "crs-v3"
+  ],
+  "overall": {
+    "plafon_teoretic": {
+      "n": 134817,
+      "default_rate": 0.04881,
+      "auc": 0.86647,
+      "gini": 0.73293,
+      "ks": 0.55396,
+      "brier": 0.033963,
+      "mean_pd": 0.0487,
+      "accuracy_05": 0.96097
+    },
+    "crs-v2": {
+      "n": 134817,
+      "default_rate": 0.04881,
+      "auc": 0.82644,
+      "gini": 0.65289,
+      "ks": 0.48088,
+      "brier": 0.03843,
+      "mean_pd": 0.05169,
+      "accuracy_05": 0.9563
+    },
+    "crs-v3": {
+      "n": 134817,
+      "default_rate": 0.04881,
+      "auc": 0.82139,
+      "gini": 0.64278,
+      "ks": 0.4697,
+      "brier": 0.03876,
+      "mean_pd": 0.04765,
+      "accuracy_05": 0.9561
+    }
+  },
+  "segments": {
+    "client_relationship": {
+      "title": "Relatia cu clientul",
+      "rows": [
+        {
+          "value": "activ",
+          "plafon_teoretic": {
+            "n": 16391,
+            "default_rate": 0.0302,
+            "auc": 0.84971,
+            "gini": 0.69942,
+            "ks": 0.5191,
+            "brier": 0.022566,
+            "mean_pd": 0.03249,
+            "accuracy_05": 0.97554
+          },
+          "crs-v2": {
+            "n": 16391,
+            "default_rate": 0.0302,
+            "auc": 0.79034,
+            "gini": 0.58067,
+            "ks": 0.42452,
+            "brier": 0.026372,
+            "mean_pd": 0.03358,
+            "accuracy_05": 0.97145
+          },
+          "crs-v3": {
+            "n": 16391,
+            "default_rate": 0.0302,
+            "auc": 0.79023,
+            "gini": 0.58045,
+            "ks": 0.42334,
+            "brier": 0.026642,
+            "mean_pd": 0.02884,
+            "accuracy_05": 0.97126
+          }
+        },
+        {
+          "value": "nou",
+          "plafon_teoretic": {
+            "n": 107957,
+            "default_rate": 0.0533,
+            "auc": 0.86584,
+            "gini": 0.73168,
+            "ks": 0.55253,
+            "brier": 0.036726,
+            "mean_pd": 0.05293,
+            "accuracy_05": 0.95748
+          },
+          "crs-v2": {
+            "n": 107957,
+            "default_rate": 0.0533,
+            "auc": 0.82761,
+            "gini": 0.65522,
+            "ks": 0.48279,
+            "brier": 0.041324,
+            "mean_pd": 0.05639,
+            "accuracy_05": 0.95267
+          },
+          "crs-v3": {
+            "n": 107957,
+            "default_rate": 0.0533,
+            "auc": 0.8225,
+            "gini": 0.645,
+            "ks": 0.46972,
+            "brier": 0.041654,
+            "mean_pd": 0.05255,
+            "accuracy_05": 0.95253
+          }
+        },
+        {
+          "value": "revenit",
+          "plafon_teoretic": {
+            "n": 10469,
+            "default_rate": 0.03171,
+            "auc": 0.86291,
+            "gini": 0.72583,
+            "ks": 0.56173,
+            "brier": 0.023322,
+            "mean_pd": 0.03056,
+            "accuracy_05": 0.97411
+          },
+          "crs-v2": {
+            "n": 10469,
+            "default_rate": 0.03171,
+            "auc": 0.81267,
+            "gini": 0.62533,
+            "ks": 0.47461,
+            "brier": 0.027461,
+            "mean_pd": 0.03151,
+            "accuracy_05": 0.97001
+          },
+          "crs-v3": {
+            "n": 10469,
+            "default_rate": 0.03171,
+            "auc": 0.80389,
+            "gini": 0.60777,
+            "ks": 0.46974,
+            "brier": 0.027897,
+            "mean_pd": 0.02653,
+            "accuracy_05": 0.96924
+          }
+        }
+      ]
+    },
+    "income_verified": {
+      "title": "Venit confirmat la decizie",
+      "rows": [
+        {
+          "value": "False",
+          "plafon_teoretic": {
+            "n": 18183,
+            "default_rate": 0.05489,
+            "auc": 0.85874,
+            "gini": 0.71748,
+            "ks": 0.54671,
+            "brier": 0.038165,
+            "mean_pd": 0.05671,
+            "accuracy_05": 0.956
+          },
+          "crs-v2": {
+            "n": 18183,
+            "default_rate": 0.05489,
+            "auc": 0.81471,
+            "gini": 0.62943,
+            "ks": 0.47006,
+            "brier": 0.044609,
+            "mean_pd": 0.07774,
+            "accuracy_05": 0.94979
+          },
+          "crs-v3": {
+            "n": 18183,
+            "default_rate": 0.05489,
+            "auc": 0.81509,
+            "gini": 0.63017,
+            "ks": 0.46884,
+            "brier": 0.04369,
+            "mean_pd": 0.05585,
+            "accuracy_05": 0.95039
+          }
+        },
+        {
+          "value": "True",
+          "plafon_teoretic": {
+            "n": 116634,
+            "default_rate": 0.04787,
+            "auc": 0.86756,
+            "gini": 0.73513,
+            "ks": 0.55442,
+            "brier": 0.033308,
+            "mean_pd": 0.04746,
+            "accuracy_05": 0.96174
+          },
+          "crs-v2": {
+            "n": 116634,
+            "default_rate": 0.04787,
+            "auc": 0.83003,
+            "gini": 0.66007,
+            "ks": 0.48531,
+            "brier": 0.037466,
+            "mean_pd": 0.04763,
+            "accuracy_05": 0.95731
+          },
+          "crs-v3": {
+            "n": 116634,
+            "default_rate": 0.04787,
+            "auc": 0.82223,
+            "gini": 0.64446,
+            "ks": 0.4699,
+            "brier": 0.037992,
+            "mean_pd": 0.04637,
+            "accuracy_05": 0.95699
+          }
+        }
+      ]
+    },
+    "collateral_appraised": {
+      "title": "Gaj evaluat la decizie (doar cererile cu gaj)",
+      "rows": [
+        {
+          "value": "False",
+          "plafon_teoretic": {
+            "n": 13107,
+            "default_rate": 0.03792,
+            "auc": 0.90444,
+            "gini": 0.80887,
+            "ks": 0.63463,
+            "brier": 0.024788,
+            "mean_pd": 0.03742,
+            "accuracy_05": 0.97131
+          },
+          "crs-v2": {
+            "n": 13107,
+            "default_rate": 0.03792,
+            "auc": 0.86803,
+            "gini": 0.73607,
+            "ks": 0.5645,
+            "brier": 0.028487,
+            "mean_pd": 0.04052,
+            "accuracy_05": 0.96757
+          },
+          "crs-v3": {
+            "n": 13107,
+            "default_rate": 0.03792,
+            "auc": 0.85924,
+            "gini": 0.71848,
+            "ks": 0.55116,
+            "brier": 0.029336,
+            "mean_pd": 0.03899,
+            "accuracy_05": 0.96628
+          }
+        },
+        {
+          "value": "True",
+          "plafon_teoretic": {
+            "n": 16323,
+            "default_rate": 0.04252,
+            "auc": 0.89366,
+            "gini": 0.78732,
+            "ks": 0.6042,
+            "brier": 0.027464,
+            "mean_pd": 0.04121,
+            "accuracy_05": 0.96845
+          },
+          "crs-v2": {
+            "n": 16323,
+            "default_rate": 0.04252,
+            "auc": 0.8556,
+            "gini": 0.7112,
+            "ks": 0.53623,
+            "brier": 0.031921,
+            "mean_pd": 0.04358,
+            "accuracy_05": 0.9633
+          },
+          "crs-v3": {
+            "n": 16323,
+            "default_rate": 0.04252,
+            "auc": 0.85498,
+            "gini": 0.70995,
+            "ks": 0.54102,
+            "brier": 0.03247,
+            "mean_pd": 0.03967,
+            "accuracy_05": 0.96251
+          }
+        }
+      ]
+    },
+    "bureau_report_available": {
+      "title": "Raport de birou disponibil",
+      "rows": [
+        {
+          "value": "False",
+          "plafon_teoretic": {
+            "n": 4274,
+            "default_rate": 0.05171,
+            "auc": 0.85407,
+            "gini": 0.70814,
+            "ks": 0.57087,
+            "brier": 0.038359,
+            "mean_pd": 0.05126,
+            "accuracy_05": 0.95555
+          },
+          "crs-v2": {
+            "n": 4274,
+            "default_rate": 0.05171,
+            "auc": 0.80134,
+            "gini": 0.60267,
+            "ks": 0.4469,
+            "brier": 0.043075,
+            "mean_pd": 0.05272,
+            "accuracy_05": 0.9518
+          },
+          "crs-v3": {
+            "n": 4274,
+            "default_rate": 0.05171,
+            "auc": 0.79518,
+            "gini": 0.59037,
+            "ks": 0.42661,
+            "brier": 0.043518,
+            "mean_pd": 0.05052,
+            "accuracy_05": 0.9518
+          }
+        },
+        {
+          "value": "True",
+          "plafon_teoretic": {
+            "n": 130543,
+            "default_rate": 0.04872,
+            "auc": 0.86687,
+            "gini": 0.73374,
+            "ks": 0.55371,
+            "brier": 0.033819,
+            "mean_pd": 0.04862,
+            "accuracy_05": 0.96115
+          },
+          "crs-v2": {
+            "n": 130543,
+            "default_rate": 0.04872,
+            "auc": 0.82729,
+            "gini": 0.65458,
+            "ks": 0.48228,
+            "brier": 0.038278,
+            "mean_pd": 0.05165,
+            "accuracy_05": 0.95644
+          },
+          "crs-v3": {
+            "n": 130543,
+            "default_rate": 0.04872,
+            "auc": 0.82221,
+            "gini": 0.64441,
+            "ks": 0.47191,
+            "brier": 0.038605,
+            "mean_pd": 0.04755,
+            "accuracy_05": 0.95624
+          }
+        }
+      ]
+    }
+  },
+  "filled_unknown_categories": {
+    "crs-v2": {
+      "cb_person_default_on_file": 4274,
+      "ext_max_dpd_12m": 4274
+    },
+    "crs-v3": {}
+  }
+}

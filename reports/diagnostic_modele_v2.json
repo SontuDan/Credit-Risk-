@@ -1,0 +1,123 @@
+{
+  "generat": "2026-12-23T20:23:09",
+  "versiuni": {
+    "crs-v3": {
+      "auc": {
+        "scorecard": {
+          "train": 0.76483,
+          "valid_a": 0.76455,
+          "valid_b": 0.76553,
+          "test": 0.76343,
+          "diferenta_antrenare_test": 0.0014
+        },
+        "lightgbm": {
+          "train": 0.84281,
+          "valid_a": 0.83031,
+          "valid_b": 0.83253,
+          "test": 0.82811,
+          "diferenta_antrenare_test": 0.0147
+        },
+        "xgboost": {
+          "train": 0.84727,
+          "valid_a": 0.83003,
+          "valid_b": 0.83259,
+          "test": 0.82868,
+          "diferenta_antrenare_test": 0.01859
+        },
+        "catboost": {
+          "train": 0.8351,
+          "valid_a": 0.82906,
+          "valid_b": 0.83177,
+          "test": 0.82581,
+          "diferenta_antrenare_test": 0.00929
+        },
+        "mlp": {
+          "train": 0.82068,
+          "valid_a": 0.81227,
+          "valid_b": 0.80915,
+          "test": 0.80603,
+          "diferenta_antrenare_test": 0.01465
+        },
+        "ensemble": {
+          "train": 0.84287,
+          "valid_a": 0.83109,
+          "valid_b": 0.83379,
+          "test": 0.82937,
+          "diferenta_antrenare_test": 0.0135
+        },
+        "oracol_credit": {
+          "train": 0.82396,
+          "valid_a": 0.82854,
+          "valid_b": 0.83044,
+          "test": 0.82396,
+          "diferenta_antrenare_test": 0.0
+        },
+        "oracol_complet": {
+          "train": 0.86183,
+          "valid_a": 0.86382,
+          "valid_b": 0.87133,
+          "test": 0.86647,
+          "diferenta_antrenare_test": -0.00464
+        }
+      },
+      "test": {
+        "auc": 0.82937,
+        "gini": 0.65874,
+        "ks": 0.48831,
+        "pr_auc": 0.3464,
+        "brier": 0.038208,
+        "logloss": 0.150338,
+        "mean_pd": 0.0472,
+        "default_rate": 0.04881,
+        "n": 134817
+      },
+      "calibrare_test": {
+        "predicted": [
+          0.00123,
+          0.00395,
+          0.0081,
+          0.01353,
+          0.01978,
+          0.02758,
+          0.03794,
+          0.05291,
+          0.07914,
+          0.22779
+        ],
+        "observed": [
+          0.00163,
+          0.00438,
+          0.00749,
+          0.01424,
+          0.02107,
+          0.02796,
+          0.03872,
+          0.05734,
+          0.08211,
+          0.2332
+        ]
+      },
+      "acuratete_test": {
+        "acuratete_model_prag_0_5": 0.95652,
+        "acuratete_trivial_toti_platesc": 0.95119,
+        "acuratete_oracol_credit_prag_0_5": 0.95654,
+        "acuratete_oracol_complet_prag_0_5": 0.96097,
+        "acuratete_plafon_bayes_complet": 0.96129,
+        "auc_oracol_credit": 0.82396,
+        "auc_oracol_complet": 0.86647
+      },
+      "verdict": {
+        "scorecard": "sub-invatare (departe de plafon); fara supra-invatare",
+        "lightgbm": "peste riscul de credit (prinde si o parte din frauda); supra-invatare usoara",
+        "xgboost": "peste riscul de credit (prinde si o parte din frauda); supra-invatare usoara",
+        "catboost": "la nivelul riscului de credit; fara supra-invatare",
+        "mlp": "aproape de plafon; supra-invatare usoara",
+        "ensemble": "peste riscul de credit (prinde si o parte din frauda); supra-invatare usoara",
+        "oracol_credit": "referinta",
+        "oracol_complet": "referinta"
+      }
+    }
+  },
+  "date_noi": null,
+  "set_date": "v2"
+}

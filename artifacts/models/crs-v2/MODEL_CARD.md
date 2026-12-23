@@ -11,7 +11,7 @@ un astfel de sistem este cu risc ridicat; decizia finala in zona gri apartine un
 ## Date
 
 Set sintetic v1 calibrat pe Kaggle credit_risk_dataset; fisier `data\synthetic\v1\model_dataset.parquet`, SHA-256 `6b2076f2ee8892f3...`.
-Randuri: {'train': 1566059, 'valid_a': 315442, 'valid_b': 337788, 'test': 145340}. Impartire pe perioade: antrenare 2021-2023, validare 2024, test 2025.
+Randuri: antrenare 1.566.059; validare A 315.442; validare B 337.788; test 145.340. Impartire pe perioade: antrenare 2021-2023, validare 2024, test 2025.
 Antrenarea si validarea folosesc in plus 4 seturi generate cu acelasi proces si alte seminte (cate 1 milion de cereri fiecare); testul ramane anul 2025 din setul v1, ca la versiunile anterioare.
 Genul nu este folosit ca predictor; este folosit doar la analiza echitatii.
 
@@ -19,32 +19,32 @@ Genul nu este folosit ca predictor; este folosit doar la analiza echitatii.
 
 Cinci modele de baza (scorecard WoE + regresie logistica, LightGBM, XGBoost, CatBoost, retea neuronala MLP
 cu embedding), combinate prin stacking cu un meta-model logistic antrenat pe validarea B.
-Ponderi: {'scorecard': 0.0, 'lightgbm': 0.393108, 'xgboost': 0.292982, 'catboost': 0.325924, 'mlp': 0.047084}.
+Ponderi in ansamblu: Scorecard (WoE + LR) 0,000, LightGBM 0,393, XGBoost 0,293, CatBoost 0,326, Retea neuronala (MLP) 0,047.
 
 ## Performanta pe test (2025)
 
 | Model | AUC | Gini | KS | PR-AUC | Brier |
 |---|---|---|---|---|---|
-| scorecard | 0.76821 | 0.53642 | 0.39627 | 0.17038 | 0.045701 |
-| lightgbm | 0.83302 | 0.66603 | 0.49392 | 0.36104 | 0.039668 |
-| xgboost | 0.83249 | 0.66497 | 0.49187 | 0.35881 | 0.03976 |
-| catboost | 0.83097 | 0.66195 | 0.4895 | 0.36053 | 0.039623 |
-| mlp | 0.81563 | 0.63126 | 0.45966 | 0.33026 | 0.040703 |
-| ensemble | 0.83328 | 0.66657 | 0.4936 | 0.36332 | 0.039546 |
-| incumbent | 0.70667 | 0.41334 | 0.29834 | 0.12248 | 0.047969 |
-| oracle_true_pd | 0.82747 | 0.65494 | 0.49233 | 0.37017 | 0.039388 |
+| Scorecard (WoE + LR) | 0,7682 | 0,5364 | 0,3963 | 0,1704 | 0,0457 |
+| LightGBM | 0,8330 | 0,6660 | 0,4939 | 0,3610 | 0,0397 |
+| XGBoost | 0,8325 | 0,6650 | 0,4919 | 0,3588 | 0,0398 |
+| CatBoost | 0,8310 | 0,6620 | 0,4895 | 0,3605 | 0,0396 |
+| Retea neuronala (MLP) | 0,8156 | 0,6313 | 0,4597 | 0,3303 | 0,0407 |
+| Ansamblu (stacking) | 0,8333 | 0,6666 | 0,4936 | 0,3633 | 0,0395 |
+| Scorul actual al institutiei | 0,7067 | 0,4133 | 0,2983 | 0,1225 | 0,0480 |
+| Plafon teoretic (PD real) | 0,8275 | 0,6549 | 0,4923 | 0,3702 | 0,0394 |
 
 ## Decizie si impact economic
 
-Prag de aprobare (maximizeaza profitul pe validarea B): PD <= 0.06037;
-zona de examinare manuala pana la PD <= 0.09055.
-Pe test: rata de aprobare 0.7724, neplata la aprobati 0.02096
-(fata de 0.05129 pe tot portofoliul acordat).
+Prag de aprobare (maximizeaza profitul pe validarea B): PD sub 6,04%;
+zona de examinare manuala pana la PD 9,05%.
+Pe test: rata de aprobare 77,2%, neplata la aprobati 2,10%
+(fata de 5,13% pe tot portofoliul acordat).
 
 ## Echitate (test)
 
-- gender: raportul ratelor de aprobare (disparate impact) = 0.9972
-- age_band: raportul ratelor de aprobare (disparate impact) = 0.9517
+- gen: raportul ratelor de aprobare (disparate impact) = 0,997 (pragul regulii 4/5 este 0,8)
+- grupa de varsta: raportul ratelor de aprobare (disparate impact) = 0,952 (pragul regulii 4/5 este 0,8)
 
 ## Limite
 

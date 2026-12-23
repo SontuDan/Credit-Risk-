@@ -22,7 +22,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import analysts, assistant, data, monitor, scenarios, store
-from .engine import CATEGORY_VALUES, DEFAULTS, PRODUCT_TERMS, get_engine
+from .engine import CATEGORY_VALUES, DEFAULTS, INTERNAL_FIELDS, PRODUCT_TERMS, get_engine
 from .ml.features import LABELS_RO
 from .settings import MODELS_DIR, POLICY, WEB_DIR
 
@@ -140,7 +140,8 @@ def health():
 @app.get("/api/v1/meta", tags=["general"])
 def meta(user: Client):
     eng = get_engine()
-    return {"categories": CATEGORY_VALUES, "defaults": DEFAULTS, "product_terms": PRODUCT_TERMS,
+    return {"categories": CATEGORY_VALUES, "defaults": eng.defaults, "required": eng.required,
+            "feature_set": eng.feature_set, "product_terms": PRODUCT_TERMS,
             "labels": LABELS_RO, "policy": POLICY, "thresholds": {"approve_below": eng.approve_below,
                                                                     "refer_below": eng.refer_below},
             "model_version": eng.version, "user": {k: v for k, v in user.items() if k != "token"}}
@@ -148,16 +149,32 @@ def meta(user: Client):
 
 # --------------------------------------------------------------------------- scorare
 class ScoreIn(BaseModel):
-    application: dict[str, Any] = Field(description="Campurile cererii; cele lipsa primesc valori implicite.")
+    application: dict[str, Any] = Field(description=(
+        "Campurile cererii. Model pe setul v1 (crs-v2): campurile lipsa primesc valori implicite. Model pe setul v2 "
+        "(crs-v3): obligatorii doar product, loan_amnt, term_months, person_age, person_income; celelalte pot lipsi "
+        "si raman necunoscute, iar decizia poate fi 'Aprobat conditionat' cu lista missing_documents."))
     reference: str | None = Field(None, description="Referinta externa a cererii (optional)")
     explain_text: bool = False
+
+
+def with_client_history(app: dict) -> dict:
+    """Model pe setul v2: daca cererea are client_id, dar nu are istoricul intern, acesta se ia din baza de date
+    (acelasi profil ca butonul „Cod fiscal” din formular). Campurile trimise in cerere au prioritate."""
+    cid = app.get("client_id") if isinstance(app, dict) else None
+    if not get_engine().partial or not isinstance(cid, str) or any(k in app for k in INTERNAL_FIELDS):
+        return app
+    cid = cid.strip()
+    if not (3 <= len(cid) <= 20) or not cid.replace("-", "").isalnum():
+        return app
+    prof = data.client_profile(cid, partial=True)
+    return {**prof["prefill"], **app} if prof["found"] else app
 
 
 @app.post("/api/v1/score", tags=["scorare"])
 def score(body: ScoreIn, user: Client):
     t0 = time.perf_counter()
     try:
-        res = get_engine().score(body.application)
+        res = get_engine().score(with_client_history(body.application))
     except ValueError as e:
         raise HTTPException(422, str(e)) from e
     res["decision_id"] = store.log_decision(user["username"], "api" if user["role"] == "api" else "ui",
@@ -178,7 +195,7 @@ def scenarios_list(user: Client):
 def whatif(body: ScoreIn, user: Client):
     """Ca /score, dar fara jurnalizare si fara alternative (pentru simulatorul interactiv)."""
     try:
-        res = get_engine().score(body.application, explain=True, alternatives=False)
+        res = get_engine().score(with_client_history(body.application), explain=True, alternatives=False)
     except ValueError as e:
         raise HTTPException(422, str(e)) from e
     return res
@@ -187,7 +204,7 @@ def whatif(body: ScoreIn, user: Client):
 @app.post("/api/v1/explain", tags=["scorare"])
 def explain(body: ScoreIn, user: Client):
     try:
-        res = get_engine().score(body.application, alternatives=False)
+        res = get_engine().score(with_client_history(body.application), alternatives=False)
     except ValueError as e:
         raise HTTPException(422, str(e)) from e
     return assistant.explain_decision(res)
@@ -217,7 +234,7 @@ def read_batch_csv(raw: bytes) -> tuple[pd.DataFrame, list[str]]:
     except Exception as e:
         raise HTTPException(400, f"CSV invalid: {str(e).splitlines()[0]}") from e
     df.columns = [str(c).strip() for c in df.columns]
-    known = set(DEFAULTS) | {"application_id", "reference", "loan_int_rate", "income_confirmed", "flag_recent_refusal"}
+    known = get_engine().accepted_fields | {"application_id", "reference"}
     unknown = [c for c in df.columns if c not in known]
     missing = [c for c in BATCH_REQUIRED if c not in df.columns]
     if missing:
@@ -269,9 +286,16 @@ async def batch(file: UploadFile, user: Client, fmt: str = Query("csv", pattern=
 
 @app.get("/api/v1/batch/template", tags=["scorare"])
 def batch_template(user: Client):
-    cols = [k for k in DEFAULTS if k != "is_blacklisted"]
+    eng = get_engine()
+    if eng.partial:
+        # obligatoriile completate cu un exemplu; restul coloanelor goale (necunoscute) se pot completa la nevoie
+        example = {"product": "Consum", "loan_amnt": 8000, "term_months": 24, "person_age": 30, "person_income": 55000}
+        rest = sorted(eng.accepted_fields - set(example) - {"is_blacklisted", "existing_debt_payment"})
+        row = {**example, **{k: eng.defaults.get(k, "") for k in rest}}
+    else:
+        row = {k: DEFAULTS[k] for k in DEFAULTS if k != "is_blacklisted"}
     buf = io.StringIO()
-    pd.DataFrame([{k: DEFAULTS[k] for k in cols}]).to_csv(buf, index=False)
+    pd.DataFrame([row]).to_csv(buf, index=False)
     return StreamingResponse(iter([buf.getvalue()]), media_type="text/csv",
                              headers={"Content-Disposition": "attachment; filename=sablon_cereri.csv"})
 
@@ -334,11 +358,22 @@ def portfolio_rollrate(user: User, f: F):
     return data.rollrate(f)
 
 
+@app.get("/api/v1/portfolio/forecast", tags=["portofoliu"])
+def portfolio_forecast(user: User):
+    """Prognoza lunara a portofoliului (naiv sezonier, ETS, SARIMA, Prophet), calculata offline de src/crs/forecast.py."""
+    p = MODELS_DIR / "forecast_portfolio.json"
+    if not p.exists():
+        raise HTTPException(404, "Prognoza nu a fost calculata inca. Rulati: python src/crs/forecast.py")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
 # --------------------------------------------------------------------------- cautare si client 360
 @app.get("/api/v1/search", tags=["cautare"])
 def search(user: User, f: F, q: str | None = None, decision: str | None = None, grade: str | None = None,
            pd_min: float | None = Query(None, ge=0, le=1), pd_max: float | None = Query(None, ge=0, le=1),
            limit: int = Query(100, ge=1, le=1000)):
+    if pd_min is not None and pd_max is not None and pd_min > pd_max:
+        raise HTTPException(400, "PD minim nu poate fi mai mare decat PD maxim")
     return data.search(q, f, decision, grade, pd_min, pd_max, limit)
 
 
@@ -356,7 +391,7 @@ def client_profile(client_id: str, user: User):
     cid = client_id.strip()
     if not (3 <= len(cid) <= 20) or not cid.replace("-", "").isalnum():
         raise HTTPException(400, "Codul fiscal contine caractere nepermise")
-    return data.client_profile(cid)
+    return data.client_profile(cid, partial=get_engine().partial)
 
 
 @app.get("/api/v1/applications/{app_id}", tags=["cautare"])

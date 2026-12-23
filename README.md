@@ -8,28 +8,30 @@ Platforma combină cinci modele într-un ansamblu, explică fiecare decizie și 
 
 | Zonă | Funcții |
 |---|---|
-| Decizie | Evaluarea unei cereri: reguli de eliminare, probabilitate de neplată, scor 300–850, clasă A–G, preț ajustat la risc, motivele deciziei (SHAP), alternative care schimbă decizia, simulator „ce-ar fi dacă”, 12 scenarii de demonstrație. Evaluare în lot din CSV, cu tablou al lotului și tratarea rândurilor invalide (exemple în `exemple/loturi`). Coada de examinare manuală pentru zona gri. |
-| Portofoliu | Indicatori (neplată, PAR30, pierdere așteptată), evoluție lunară, stadii IFRS 9, analiză pe segmente, vintage, matrice de migrare, căutare și fișa clientului (client 360). |
+| Decizie | Evaluarea unei cereri: reguli de eliminare, probabilitate de neplată, scor 300–850, clasă A–G, preț ajustat la risc, motivele deciziei (SHAP), alternative care schimbă decizia, simulator „ce-ar fi dacă”, 16 scenarii de demonstrație (inclusiv dosare incomplete, gaj neevaluat și client revenit). Evaluare în lot din CSV, cu tablou al lotului și tratarea rândurilor invalide (exemple în `exemple/loturi`). Coada de examinare manuală pentru zona gri. |
+| Portofoliu | Indicatori (neplată, PAR30, pierdere așteptată), evoluție lunară, prognoza portofoliului (naiv, ETS, SARIMA, Prophet), stadii IFRS 9, analiză pe segmente, vintage, matrice de migrare, căutare și fișa clientului (client 360). |
 | Modele | Comparația celor cinci modele pe testul out-of-time, curbe ROC, calibrare, curba de profit, importanța variabilelor, echitate pe gen și vârstă, fișa modelului. |
 | Risc | Stabilitatea populației (PSI) pe variabile și pe scor, test de stres macroeconomic, coada antifraudă (Isolation Forest), reject inference. |
-| Control | Performanța analiștilor (volum, severitate, puterea de separare, viteză, abaterea de la model; jurnal sintetic de 72.920 de examinări și activitatea reală din platformă), jurnal de audit pentru fiecare decizie, roluri (administrator, analist, ofițer, API), chei API, asistent AI local (opțional). |
+| Control | Performanța analiștilor (volum, severitate, puterea de separare, viteză, abaterea de la model; jurnal sintetic de 76.468 de examinări făcute de 12 analiști și activitatea reală din platformă), jurnal de audit pentru fiecare decizie, roluri (administrator, analist, ofițer, API), chei API, asistent AI local (opțional). |
 
-## Rezultate – modelul activ crs-v2 (set de test 2025, 145.340 de credite acordate)
+## Rezultate – modelul activ crs-v3 (set de test 2025, 134.817 credite acordate, setul de date v2)
 
 | Model | AUC | Gini | KS |
 |---|---|---|---|
-| Scorecard (WoE + regresie logistică) | 0,7682 | 0,536 | 0,396 |
-| LightGBM | 0,8330 | 0,666 | 0,494 |
-| XGBoost | 0,8325 | 0,665 | 0,492 |
-| CatBoost | 0,8310 | 0,662 | 0,490 |
-| Rețea neuronală (MLP cu embedding) | 0,8156 | 0,631 | 0,460 |
-| **Ansamblu crs-v2 (stacking cu ponderi nenegative)** | **0,8333** | **0,667** | **0,494** |
-| Scorul actual al instituției (referință) | 0,7067 | 0,413 | 0,298 |
-| Plafonul de credit (probabilitatea reală de neplată, referință) | 0,8275 | 0,655 | 0,492 |
+| Scorecard (WoE + regresie logistică) | 0,7634 | 0,527 | 0,387 |
+| LightGBM | 0,8281 | 0,656 | 0,485 |
+| XGBoost | 0,8287 | 0,657 | 0,486 |
+| CatBoost | 0,8258 | 0,652 | 0,479 |
+| Rețea neuronală (MLP cu embedding) | 0,8060 | 0,612 | 0,445 |
+| **Ansamblu crs-v3 (stacking cu ponderi nenegative)** | **0,8294** | **0,659** | **0,488** |
+| Scorul actual al instituției (referință) | 0,7068 | 0,414 | 0,299 |
+| Plafonul teoretic (riscul real și frauda cunoscute, referință) | 0,8665 | 0,733 | 0,554 |
 
-La pragul ales prin maximizarea profitului (PD ≤ 6,04%; zona de examinare manuală până la 9,06%), ansamblul aprobă 77,2% din cereri, cu o rată de neplată de 2,10% la cele aprobate. Pe tot portofoliul acordat, rata este de 5,13%.
+Setul de date v2 reproduce dosarul real de la depunere: venitul poate fi doar declarat, raportul biroului de credit poate lipsi, gajul poate fi neevaluat, iar clientul poate fi nou, activ sau revenit. Din acest motiv cifrele nu se compară direct cu versiunea anterioară, crs-v2 (AUC 0,8333 pe testul setului v1, cu dosare complete). Pe același test v2, crs-v3 are AUC 0,8294, față de 0,8264 la crs-v2, și este mai bun pe aproape toate segmentele ([reports/comparatie_crs-v2_crs-v3.md](reports/comparatie_crs-v2_crs-v3.md)). Un pipeline multi-model (experți pe blocuri de informație și meta-model) și combinarea crs-v2 cu crs-v3 nu au adus un câștig semnificativ, deci platforma folosește ansamblul crs-v3 ([reports/multimodel_crs-v3.md](reports/multimodel_crs-v3.md)).
 
-Acuratețea ansamblului pe test este 95,48% și se raportează față de plafonul teoretic, nu față de 100%: modelul trivial „toți plătesc” are 94,87%, iar un oracol care ar cunoaște riscul real și frauda are 95,92%. Diferența de AUC dintre antrenare și test este 0,004, deci modelul nu supra-învață; pe un set nou, generat cu altă sămânță, AUC este 0,828. Detaliile se află în [reports/diagnostic_modele.md](reports/diagnostic_modele.md) și în `artifacts/models/crs-v2/MODEL_CARD.md`. Prima versiune, crs-v1 (AUC 0,8276), a fost retrasă.
+La pragul ales prin maximizarea profitului (PD ≤ 6,10%; zona de examinare manuală până la 9,15%), ansamblul aprobă 79,1% din cereri, cu o rată de neplată de 2,10% la cele aprobate. Pe tot portofoliul acordat, rata este de 4,88%. Când modelul aprobă, dar dosarul este incomplet (venit neconfirmat, gaj neevaluat), decizia devine „Aprobat condiționat”, cu lista exactă a documentelor care trebuie aduse; un refuz clar rămâne refuz.
+
+Acuratețea ansamblului pe test este 95,65% și se raportează față de plafonul teoretic, nu față de 100%: modelul trivial „toți plătesc” are 95,12%, iar plafonul teoretic are 96,10%. Diferența de AUC dintre antrenare și test este 0,0135 (0,843 față de 0,829), o supra-învățare ușoară, mai mare decât la crs-v2 (0,004 pe setul v1); pe validarea din 2024, AUC este 0,834, iar calibrarea pe decile urmează rata observată. Detaliile se află în `artifacts/models/crs-v3/MODEL_CARD.md` și în [reports/diagnostic_modele_v2.md](reports/diagnostic_modele_v2.md). Versiunile crs-v1 și crs-v2 sunt retrase și rămân în registrul versiunilor.
 
 ## Arhitectura
 
@@ -43,14 +45,14 @@ web/ (HTML + JS, fără compilare, ECharts)  ->  FastAPI /api/v1  ->  motorul de
 
 | Director | Conținut |
 |---|---|
-| `src/synth` | Generatorul setului sintetic de 1 mil. de cereri, calibrat pe setul Kaggle, și validarea lui (G1–G9) |
+| `src/synth` | Generatoarele seturilor sintetice v1 și v2 (1 mil. de cereri fiecare, calibrate pe setul Kaggle) și validarea lor |
 | `src/crs/ml` | Variabile, modele, ansamblu, metrici, antrenare, scorarea portofoliului |
 | `src/crs` | API, motorul de decizie, analize, monitorizare, asistent, stocare |
 | `web` | Interfața |
 | `tests` | Teste API (pytest) și testul de interfață (Playwright) |
 | `docs` | Ghidul de utilizare cu imagini, structura proiectului, metodologia datelor, dicționarul de date, instalarea |
 | `exemple/loturi` | Cinci fișiere CSV pentru evaluarea în lot |
-| `artifacts/models` | Modelul activ crs-v2 (cele cinci modele, ponderile ansamblului, metricile, fișa modelului) și registrul versiunilor |
+| `artifacts/models` | Modelul activ crs-v3 (cele cinci modele, ponderile ansamblului, metricile, fișa modelului) și registrul versiunilor |
 | `reports` | Diagnosticul modelelor, fine-tuning și curba de învățare, compararea modelelor AI locale, validarea datelor, rapoartele QA |
 
 Datele (`data/`) nu sunt incluse în depozit: se regenerează determinist cu `scripts\rebuild.ps1`, din setul public Kaggle.
@@ -63,7 +65,7 @@ docker compose down            # oprirea, la final
 .\scripts\start.ps1            # varianta fără Docker
 ```
 
-Înainte de prima pornire trebuie generate datele și scorurile (`data/` și `scores_crs-v2.parquet` nu sunt în depozit); pașii se află în [docs/INSTALARE.md](docs/INSTALARE.md).
+Înainte de prima pornire trebuie generate datele și scorurile (`data/` și `scores_crs-v3.parquet` nu sunt în depozit); pașii se află în [docs/INSTALARE.md](docs/INSTALARE.md).
 
 Ghidul pas cu pas, cu imagini, se află în [docs/GHID_UTILIZARE.md](docs/GHID_UTILIZARE.md) (și ca pagină autonomă, `docs/GHID_UTILIZARE.html`). Ce conține fiecare folder și fișier, unde este modelul și cum ia decizia se află în [docs/STRUCTURA_PROIECT.md](docs/STRUCTURA_PROIECT.md). Instalarea completă, Docker, asistentul AI și exemplele de API se află în [docs/INSTALARE.md](docs/INSTALARE.md).
 

@@ -17,15 +17,25 @@ export async function render(main) {
     <div class="sheet" id="res">${loading()}</div></div>`));
   const form = main.querySelector("#sf");
   const run = async () => {
-    const res = main.querySelector("#res"); res.innerHTML = loading();
+    const res = main.querySelector("#res");
+    const p = Object.fromEntries(new FormData(form));
+    if (p.pd_min !== "" && p.pd_max !== "" && Number(p.pd_min) > Number(p.pd_max)) {
+      res.innerHTML = errorBox(new Error("PD minim nu poate fi mai mare decat PD maxim.")); return;
+    }
+    // un ID cautat precis nu trebuie ascuns de filtrul de data implicit
+    const byId = Boolean(p.q?.trim());
+    if (byId) delete p.date_from;
+    res.innerHTML = loading();
     try {
-      const rows = await api(`/search${qs({ ...Object.fromEntries(new FormData(form)), limit: 200 })}`);
-      res.innerHTML = `<div class="sheet-head"><h2>Rezultate</h2><span class="hint">${rows.length} randuri (maxim 200) · clic pentru dosarul clientului</span></div>` +
+      const rows = await api(`/search${qs({ ...p, limit: 200 })}`);
+      const empty = byId ? "Niciun rezultat pentru acest ID. Verificati prefixul (A = cerere, C = client, L = credit) si celelalte filtre."
+        : "Niciun rezultat. Filtrul „De la” limiteaza cautarea la cererile de dupa data aleasa; stergeti data sau largiti filtrele.";
+      res.innerHTML = `<div class="sheet-head"><h2>Rezultate</h2><span class="hint">${rows.length} randuri (maxim 200)${byId ? " · cautarea dupa ID ignora data" : ""} · clic pentru dosarul clientului</span></div>` +
         table(rows, [{ k: "application_id", t: "Cerere", f: (v) => `<span class="mono">${esc(v)}</span>` }, { k: "client_id", t: "Client", f: (v) => `<span class="mono">${esc(v)}</span>` },
           { k: "application_date", t: "Data", f: fmt.date }, { k: "product", t: "Produs" }, { k: "loan_amnt", t: "Suma", r: 1, f: fmt.money },
           { k: "decision", t: "Decizie", f: decisionPill }, { k: "grade", t: "Clasa", f: gradeChip }, { k: "pd_ensemble", t: "PD", r: 1, f: (v) => fmt.pct(v, 2) },
           { k: "target_default_12m", t: "Neplata reala", f: (v) => v == null ? "–" : v ? '<span class="pill no">Da</span>' : '<span class="pill ok">Nu</span>' }],
-          { onRow: true, empty: "Niciun rezultat." });
+          { onRow: true, empty });
       bindRows(res, rows, (r) => openClient(r.client_id));
     } catch (e) { res.innerHTML = errorBox(e); }
   };

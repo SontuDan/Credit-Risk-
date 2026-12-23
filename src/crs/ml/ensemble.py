@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from . import features as F
 from .features import FEATURES, prepare
 from .models import BASE_MODELS, load_model
 
@@ -63,11 +64,14 @@ class Ensemble:
     def save_meta(self, d: Path) -> None:
         (d / "ensemble.json").write_text(json.dumps({
             "version": self.version, "intercept": self.intercept, "weights": self.weights,
-            "mlp_ref": self.mlp_ref, "features": FEATURES}, indent=2), encoding="utf-8")
+            "mlp_ref": self.mlp_ref, "features": FEATURES, "feature_set": F.ACTIVE["name"]}, indent=2),
+            encoding="utf-8")
 
     @classmethod
     def load(cls, d: Path) -> "Ensemble":
         meta = json.loads((d / "ensemble.json").read_text(encoding="utf-8"))
+        # fiecare versiune isi pastreaza lista de variabile; crs-v1/crs-v2 nu au "feature_set" si sunt setul v1
+        F.use(meta.get("feature_set") or F.set_for_features(meta["features"]))
         models = {c.name: load_model(c, d) for c in BASE_MODELS}
         return cls(models, meta["intercept"], meta["weights"], meta["mlp_ref"], meta["version"])
 

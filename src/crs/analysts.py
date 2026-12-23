@@ -1,4 +1,4 @@
-"""Performanta analistilor: jurnalul istoric (sintetic, din data/synthetic/v1) si activitatea reala din platforma.
+"""Performanta analistilor: jurnalul istoric (sintetic, din data/synthetic/v2; CRS_DATA_DIR) si activitatea reala din platforma.
 
 Granularitatea sursei istorice: un rand din analyst_reviews = o examinare manuala a unei cereri.
 Indicatorii se calculeaza pe analist (si pe luna pentru evolutie). Rata de neplata se masoara doar la

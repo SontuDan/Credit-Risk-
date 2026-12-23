@@ -1,151 +1,151 @@
-reference,channel,product,loan_intent,loan_grade,currency,interest_type,loan_amnt,term_months,loan_int_rate,person_age,person_income,income_confirmed,person_emp_length,person_home_ownership,cb_person_default_on_file,cb_person_cred_hist_length,bureau_inquiries_6m,bureau_active_loans,existing_debt_payment,ext_max_dpd_12m,prev_applications_internal,prev_max_dpd_internal,restructured_24m,ever_stage23,refusals_12m,has_collateral,has_guarantor,own_contribution_pct,dependents_under18,dependents_over18,is_resident,marital_status,region,locality_type,employment_type,flag_shared_phone,flag_shared_guarantor,flag_multi_approvals_3d,flag_partner_complaints,flag_holiday_application
-MIX-001,filiala,Consum,EDUCATION,A,MDL,fix,3800.0,36,7.5,42,100800.0,90700.0,12,MORTGAGE,N,12,0,0,150.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-002,filiala,HIL,HOMEIMPROVEMENT,A,MDL,fix,45600.0,24,8.0,34,104900.0,104900.0,8,RENT,N,9,2,0,0.0,0,0,nou,False,False,0,True,False,0.25,1,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-003,filiala,Auto,PERSONAL,A,MDL,fix,12800.0,60,8.5,36,104800.0,78600.0,10,OWN,N,10,2,0,0.0,0,0,nou,False,False,0,True,False,0.3,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-004,filiala,Consum,MEDICAL,A,MDL,fix,4200.0,48,9.0,66,52000.0,52000.0,0,OWN,N,20,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,vaduv,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-005,filiala,Refinantare,DEBTCONSOLIDATION,A,MDL,fix,10000.0,60,9.5,44,88300.0,66200.0,15,MORTGAGE,N,14,0,2,300.0,0,2,0,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-006,online,Online Cash,EDUCATION,B,MDL,fix,12400.0,3,11.5,26,47100.0,42400.0,1,RENT,N,1,1,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-007,filiala,Business,VENTURE,C,MDL,fix,12400.0,24,12.0,35,92900.0,92900.0,5,RENT,N,6,1,1,200.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-008,online,Online Cash,MEDICAL,D,MDL,fix,7200.0,3,16.5,24,23900.0,23900.0,1,RENT,Y,2,0,2,250.0,1-30,0,nou,False,False,1,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-009,filiala,Consum,PERSONAL,A,MDL,fix,17600.0,36,9.0,44,61700.0,61700.0,10,RENT,N,10,0,0,1800.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-010,online,Online Cash,PERSONAL,A,MDL,fix,1300.0,12,,26,48700.0,43800.0,4,RENT,N,4,1,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,True,True,True,False,True
-MIX-011,filiala,Consum,PERSONAL,A,MDL,fix,3400.0,12,7.5,44,69500.0,69500.0,12,RENT,N,12,0,0,0.0,60+,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-012,filiala,Consum,PERSONAL,A,MDL,fix,4200.0,12,9.0,69,38100.0,34300.0,4,OWN,N,25,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-013,filiala,Consum,EDUCATION,A,MDL,fix,8500.0,36,7.5,38,98500.0,98500.0,12,MORTGAGE,N,12,0,0,150.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-014,filiala,HIL,HOMEIMPROVEMENT,A,MDL,fix,17000.0,84,8.0,37,156600.0,140900.0,8,RENT,N,9,0,0,0.0,0,0,nou,False,False,0,True,False,0.25,1,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-015,filiala,Auto,PERSONAL,A,MDL,fix,16600.0,48,8.5,34,75000.0,67500.0,10,OWN,N,10,0,0,0.0,0,0,nou,False,False,0,True,False,0.3,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-016,filiala,Consum,MEDICAL,A,MDL,fix,3900.0,48,9.0,60,50200.0,50200.0,0,OWN,N,20,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,vaduv,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-017,filiala,Refinantare,DEBTCONSOLIDATION,A,MDL,fix,7600.0,24,9.5,49,74900.0,74900.0,15,MORTGAGE,N,14,0,2,300.0,0,2,0,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-018,online,Online Cash,EDUCATION,B,MDL,fix,8800.0,9,11.5,26,33100.0,24800.0,1,RENT,N,1,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-019,filiala,Business,VENTURE,C,MDL,fix,12100.0,12,12.0,34,68800.0,51600.0,5,RENT,N,6,1,1,200.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-020,online,Online Cash,MEDICAL,D,MDL,fix,5900.0,12,16.5,26,33200.0,24900.0,1,RENT,Y,2,1,2,250.0,1-30,0,nou,False,False,1,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-021,filiala,Consum,PERSONAL,A,MDL,fix,23800.0,24,9.0,39,48000.0,43200.0,10,RENT,N,10,2,0,1800.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-022,online,Online Cash,PERSONAL,A,MDL,fix,2200.0,12,,30,48800.0,36600.0,4,RENT,N,4,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,True,True,True,False,True
-MIX-023,filiala,Consum,PERSONAL,A,MDL,fix,4600.0,36,7.5,37,91200.0,68400.0,12,RENT,N,12,1,0,0.0,60+,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-024,filiala,Consum,PERSONAL,A,MDL,fix,5200.0,36,9.0,65,37800.0,28400.0,4,OWN,N,25,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-025,filiala,Consum,EDUCATION,A,MDL,fix,3300.0,18,7.5,41,74900.0,56200.0,12,MORTGAGE,N,12,0,0,150.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-026,filiala,HIL,HOMEIMPROVEMENT,A,MDL,fix,36200.0,24,8.0,30,132500.0,119200.0,8,RENT,N,9,0,0,0.0,0,0,nou,False,False,0,True,False,0.25,1,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-027,filiala,Auto,PERSONAL,A,MDL,fix,11200.0,24,8.5,35,120500.0,108400.0,10,OWN,N,10,3,0,0.0,0,0,nou,False,False,0,True,False,0.3,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-028,filiala,Consum,MEDICAL,A,MDL,fix,1700.0,36,9.0,66,60700.0,60700.0,0,OWN,N,20,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,vaduv,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-029,filiala,Refinantare,DEBTCONSOLIDATION,A,MDL,fix,9100.0,48,9.5,48,62400.0,62400.0,15,MORTGAGE,N,14,2,2,300.0,0,2,0,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-030,online,Online Cash,EDUCATION,B,MDL,fix,12300.0,3,11.5,18,31500.0,28400.0,1,RENT,N,1,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-031,filiala,Business,VENTURE,C,MDL,fix,22000.0,48,12.0,37,63000.0,56700.0,5,RENT,N,6,0,1,200.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-032,online,Online Cash,MEDICAL,D,MDL,fix,5700.0,9,16.5,27,26600.0,23900.0,1,RENT,Y,2,0,2,250.0,1-30,0,nou,False,False,1,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-033,filiala,Consum,PERSONAL,A,MDL,fix,27600.0,24,9.0,40,59400.0,53500.0,10,RENT,N,10,1,0,1800.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-034,online,Online Cash,PERSONAL,A,MDL,fix,3900.0,6,,31,46000.0,41400.0,4,RENT,N,4,1,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,True,True,True,False,True
-MIX-035,filiala,Consum,PERSONAL,A,MDL,fix,4000.0,18,7.5,44,120900.0,90700.0,12,RENT,N,12,2,0,0.0,60+,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-036,filiala,Consum,PERSONAL,A,MDL,fix,6000.0,36,9.0,67,46900.0,42200.0,4,OWN,N,25,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-037,filiala,Consum,EDUCATION,A,MDL,fix,4000.0,36,7.5,43,126100.0,126100.0,12,MORTGAGE,N,12,1,0,150.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-038,filiala,HIL,HOMEIMPROVEMENT,A,MDL,fix,29800.0,24,8.0,32,153400.0,138100.0,8,RENT,N,9,2,0,0.0,0,0,nou,False,False,0,True,False,0.25,1,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-039,filiala,Auto,PERSONAL,A,MDL,fix,16600.0,48,8.5,41,94300.0,94300.0,10,OWN,N,10,1,0,0.0,0,0,nou,False,False,0,True,False,0.3,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-040,filiala,Consum,MEDICAL,A,MDL,fix,1800.0,24,9.0,58,54400.0,54400.0,0,OWN,N,20,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,vaduv,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-041,filiala,Refinantare,DEBTCONSOLIDATION,A,MDL,fix,12900.0,12,9.5,46,67700.0,50800.0,15,MORTGAGE,N,14,1,2,300.0,0,2,0,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-042,online,Online Cash,EDUCATION,B,MDL,fix,5800.0,12,11.5,20,38100.0,38100.0,1,RENT,N,1,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-043,filiala,Business,VENTURE,C,MDL,fix,10800.0,12,12.0,36,52300.0,39200.0,5,RENT,N,6,0,1,200.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-044,online,Online Cash,MEDICAL,D,MDL,fix,7600.0,3,16.5,27,30100.0,22600.0,1,RENT,Y,2,0,2,250.0,1-30,0,nou,False,False,1,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-045,filiala,Consum,PERSONAL,A,MDL,fix,14600.0,12,9.0,40,72000.0,54000.0,10,RENT,N,10,0,0,1800.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-046,online,Online Cash,PERSONAL,A,MDL,fix,3600.0,6,,32,74200.0,74200.0,4,RENT,N,4,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,True,True,True,False,True
-MIX-047,filiala,Consum,PERSONAL,A,MDL,fix,7900.0,48,7.5,37,132400.0,99300.0,12,RENT,N,12,0,0,0.0,60+,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-048,filiala,Consum,PERSONAL,A,MDL,fix,5300.0,12,9.0,69,37500.0,37500.0,4,OWN,N,25,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-049,filiala,Consum,EDUCATION,A,MDL,fix,5500.0,48,7.5,42,116900.0,105200.0,12,MORTGAGE,N,12,0,0,150.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-050,filiala,HIL,HOMEIMPROVEMENT,A,MDL,fix,29900.0,84,8.0,30,183700.0,183700.0,8,RENT,N,9,0,0,0.0,0,0,nou,False,False,0,True,False,0.25,1,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-051,filiala,Auto,PERSONAL,A,MDL,fix,17700.0,60,8.5,37,121500.0,121500.0,10,OWN,N,10,0,0,0.0,0,0,nou,False,False,0,True,False,0.3,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-052,filiala,Consum,MEDICAL,A,MDL,fix,2000.0,12,9.0,65,52900.0,47600.0,0,OWN,N,20,3,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,vaduv,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-053,filiala,Refinantare,DEBTCONSOLIDATION,A,MDL,fix,5700.0,48,9.5,48,113200.0,113200.0,15,MORTGAGE,N,14,1,2,300.0,0,2,0,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-054,online,Online Cash,EDUCATION,B,MDL,fix,8200.0,6,11.5,22,29800.0,22400.0,1,RENT,N,1,1,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-055,filiala,Business,VENTURE,C,MDL,fix,26500.0,48,12.0,36,73600.0,73600.0,5,RENT,N,6,0,1,200.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-056,online,Online Cash,MEDICAL,D,MDL,fix,5000.0,12,16.5,20,22700.0,17000.0,1,RENT,Y,2,1,2,250.0,1-30,0,nou,False,False,1,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-057,filiala,Consum,PERSONAL,A,MDL,fix,13700.0,24,9.0,39,67000.0,60300.0,10,RENT,N,10,0,0,1800.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-058,online,Online Cash,PERSONAL,A,MDL,fix,2300.0,9,,27,66500.0,66500.0,4,RENT,N,4,4,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,True,True,True,False,True
-MIX-059,filiala,Consum,PERSONAL,A,MDL,fix,6500.0,24,7.5,40,93900.0,84500.0,12,RENT,N,12,1,0,0.0,60+,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-060,filiala,Consum,PERSONAL,A,MDL,fix,2700.0,36,9.0,65,51300.0,51300.0,4,OWN,N,25,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-061,filiala,Consum,EDUCATION,A,MDL,fix,5400.0,36,7.5,38,111500.0,111500.0,12,MORTGAGE,N,12,1,0,150.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-062,filiala,HIL,HOMEIMPROVEMENT,A,MDL,fix,43600.0,60,8.0,36,138800.0,138800.0,8,RENT,N,9,0,0,0.0,0,0,nou,False,False,0,True,False,0.25,1,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-063,filiala,Auto,PERSONAL,A,MDL,fix,6400.0,24,8.5,36,100700.0,100700.0,10,OWN,N,10,0,0,0.0,0,0,nou,False,False,0,True,False,0.3,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-064,filiala,Consum,MEDICAL,A,MDL,fix,2700.0,24,9.0,63,44900.0,44900.0,0,OWN,N,20,1,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,vaduv,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-065,filiala,Refinantare,DEBTCONSOLIDATION,A,MDL,fix,6300.0,24,9.5,41,93900.0,84500.0,15,MORTGAGE,N,14,0,2,300.0,0,2,0,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-066,online,Online Cash,EDUCATION,B,MDL,fix,8300.0,9,11.5,24,26500.0,26500.0,1,RENT,N,1,2,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-067,filiala,Business,VENTURE,C,MDL,fix,18700.0,12,12.0,35,81200.0,81200.0,5,RENT,N,6,5,1,200.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-068,online,Online Cash,MEDICAL,D,MDL,fix,2500.0,6,16.5,26,23500.0,23500.0,1,RENT,Y,2,1,2,250.0,1-30,0,nou,False,False,1,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-069,filiala,Consum,PERSONAL,A,MDL,fix,21300.0,12,9.0,36,74000.0,66600.0,10,RENT,N,10,0,0,1800.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-070,online,Online Cash,PERSONAL,A,MDL,fix,1900.0,9,,28,72300.0,65100.0,4,RENT,N,4,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,True,True,True,False,True
-MIX-071,filiala,Consum,PERSONAL,A,MDL,fix,4900.0,36,7.5,39,122800.0,122800.0,12,RENT,N,12,0,0,0.0,60+,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-072,filiala,Consum,PERSONAL,A,MDL,fix,2600.0,12,9.0,71,63400.0,63400.0,4,OWN,N,25,1,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-073,filiala,Consum,EDUCATION,A,MDL,fix,5000.0,48,7.5,39,106500.0,106500.0,12,MORTGAGE,N,12,0,0,150.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-074,filiala,HIL,HOMEIMPROVEMENT,A,MDL,fix,27800.0,36,8.0,31,100500.0,100500.0,8,RENT,N,9,1,0,0.0,0,0,nou,False,False,0,True,False,0.25,1,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-075,filiala,Auto,PERSONAL,A,MDL,fix,9600.0,60,8.5,41,105800.0,95200.0,10,OWN,N,10,0,0,0.0,0,0,nou,False,False,0,True,False,0.3,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-076,filiala,Consum,MEDICAL,A,MDL,fix,3900.0,36,9.0,63,60200.0,60200.0,0,OWN,N,20,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,vaduv,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-077,filiala,Refinantare,DEBTCONSOLIDATION,A,MDL,fix,6300.0,24,9.5,47,104600.0,104600.0,15,MORTGAGE,N,14,1,2,300.0,0,2,0,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-078,online,Online Cash,EDUCATION,B,MDL,fix,5800.0,9,11.5,20,47600.0,35700.0,1,RENT,N,1,1,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-079,filiala,Business,VENTURE,C,MDL,fix,19400.0,24,12.0,37,65800.0,49400.0,5,RENT,N,6,3,1,200.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-080,online,Online Cash,MEDICAL,D,MDL,fix,4400.0,6,16.5,24,37800.0,37800.0,1,RENT,Y,2,1,2,250.0,1-30,0,nou,False,False,1,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-081,filiala,Consum,PERSONAL,A,MDL,fix,19900.0,24,9.0,43,63700.0,57300.0,10,RENT,N,10,0,0,1800.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-082,online,Online Cash,PERSONAL,A,MDL,fix,2900.0,3,,27,68400.0,51300.0,4,RENT,N,4,2,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,True,True,True,False,True
-MIX-083,filiala,Consum,PERSONAL,A,MDL,fix,4200.0,24,7.5,39,102500.0,76900.0,12,RENT,N,12,1,0,0.0,60+,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-084,filiala,Consum,PERSONAL,A,MDL,fix,4300.0,18,9.0,67,52600.0,47300.0,4,OWN,N,25,1,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-085,filiala,Consum,EDUCATION,A,MDL,fix,6100.0,48,7.5,39,84600.0,63400.0,12,MORTGAGE,N,12,0,0,150.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-086,filiala,HIL,HOMEIMPROVEMENT,A,MDL,fix,43700.0,84,8.0,32,156300.0,117200.0,8,RENT,N,9,0,0,0.0,0,0,nou,False,False,0,True,False,0.25,1,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-087,filiala,Auto,PERSONAL,A,MDL,fix,18400.0,60,8.5,39,111700.0,100500.0,10,OWN,N,10,1,0,0.0,0,0,nou,False,False,0,True,False,0.3,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-088,filiala,Consum,MEDICAL,A,MDL,fix,3600.0,12,9.0,64,41300.0,37200.0,0,OWN,N,20,1,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,vaduv,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-089,filiala,Refinantare,DEBTCONSOLIDATION,A,MDL,fix,13500.0,48,9.5,48,75200.0,75200.0,15,MORTGAGE,N,14,2,2,300.0,0,2,0,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-090,online,Online Cash,EDUCATION,B,MDL,fix,6100.0,6,11.5,21,31000.0,23200.0,1,RENT,N,1,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-091,filiala,Business,VENTURE,C,MDL,fix,14000.0,24,12.0,40,49900.0,49900.0,5,RENT,N,6,1,1,200.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-092,online,Online Cash,MEDICAL,D,MDL,fix,6300.0,6,16.5,22,35400.0,35400.0,1,RENT,Y,2,1,2,250.0,1-30,0,nou,False,False,1,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-093,filiala,Consum,PERSONAL,A,MDL,fix,16300.0,24,9.0,38,51400.0,38600.0,10,RENT,N,10,1,0,1800.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-094,online,Online Cash,PERSONAL,A,MDL,fix,2100.0,3,,26,76900.0,76900.0,4,RENT,N,4,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,True,True,True,False,True
-MIX-095,filiala,Consum,PERSONAL,A,MDL,fix,3400.0,18,7.5,42,125400.0,112900.0,12,RENT,N,12,1,0,0.0,60+,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-096,filiala,Consum,PERSONAL,A,MDL,fix,7600.0,24,9.0,71,43500.0,39200.0,4,OWN,N,25,2,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-097,filiala,Consum,EDUCATION,A,MDL,fix,6100.0,48,7.5,39,70300.0,70300.0,12,MORTGAGE,N,12,2,0,150.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-098,filiala,HIL,HOMEIMPROVEMENT,A,MDL,fix,44800.0,84,8.0,37,130500.0,97900.0,8,RENT,N,9,0,0,0.0,0,0,nou,False,False,0,True,False,0.25,1,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-099,filiala,Auto,PERSONAL,A,MDL,fix,8100.0,36,8.5,39,96400.0,96400.0,10,OWN,N,10,1,0,0.0,0,0,nou,False,False,0,True,False,0.3,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-100,filiala,Consum,MEDICAL,A,MDL,fix,3600.0,36,9.0,63,64600.0,58100.0,0,OWN,N,20,2,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,vaduv,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-101,filiala,Refinantare,DEBTCONSOLIDATION,A,MDL,fix,5900.0,12,9.5,44,112800.0,112800.0,15,MORTGAGE,N,14,0,2,300.0,0,2,0,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-102,online,Online Cash,EDUCATION,B,MDL,fix,10700.0,9,11.5,26,46500.0,34900.0,1,RENT,N,1,2,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-103,filiala,Business,VENTURE,C,MDL,fix,12900.0,12,12.0,40,76000.0,76000.0,5,RENT,N,6,0,1,200.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-104,online,Online Cash,MEDICAL,D,MDL,fix,3000.0,6,16.5,25,28400.0,25600.0,1,RENT,Y,2,1,2,250.0,1-30,0,nou,False,False,1,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-105,filiala,Consum,PERSONAL,A,MDL,fix,16000.0,36,9.0,38,79000.0,59200.0,10,RENT,N,10,0,0,1800.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-106,online,Online Cash,PERSONAL,A,MDL,fix,3800.0,6,,32,48700.0,48700.0,4,RENT,N,4,1,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,True,True,True,False,True
-MIX-107,filiala,Consum,PERSONAL,A,MDL,fix,8600.0,12,7.5,44,70300.0,70300.0,12,RENT,N,12,0,0,0.0,60+,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-108,filiala,Consum,PERSONAL,A,MDL,fix,6600.0,48,9.0,70,69600.0,69600.0,4,OWN,N,25,3,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-109,filiala,Consum,EDUCATION,A,MDL,fix,4000.0,36,7.5,40,124300.0,111900.0,12,MORTGAGE,N,12,1,0,150.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-110,filiala,HIL,HOMEIMPROVEMENT,A,MDL,fix,15600.0,48,8.0,31,123900.0,123900.0,8,RENT,N,9,4,0,0.0,0,0,nou,False,False,0,True,False,0.25,1,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-111,filiala,Auto,PERSONAL,A,MDL,fix,15700.0,48,8.5,34,100000.0,100000.0,10,OWN,N,10,1,0,0.0,0,0,nou,False,False,0,True,False,0.3,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-112,filiala,Consum,MEDICAL,A,MDL,fix,4100.0,12,9.0,66,49200.0,49200.0,0,OWN,N,20,1,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,vaduv,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-113,filiala,Refinantare,DEBTCONSOLIDATION,A,MDL,fix,5200.0,48,9.5,43,75000.0,56200.0,15,MORTGAGE,N,14,1,2,300.0,0,2,0,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-114,online,Online Cash,EDUCATION,B,MDL,fix,8900.0,12,11.5,24,40500.0,40500.0,1,RENT,N,1,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-115,filiala,Business,VENTURE,C,MDL,fix,12300.0,24,12.0,33,58400.0,52600.0,5,RENT,N,6,0,1,200.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-116,online,Online Cash,MEDICAL,D,MDL,fix,3500.0,6,16.5,22,24000.0,24000.0,1,RENT,Y,2,1,2,250.0,1-30,0,nou,False,False,1,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-117,filiala,Consum,PERSONAL,A,MDL,fix,13700.0,36,9.0,38,46000.0,46000.0,10,RENT,N,10,1,0,1800.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-118,online,Online Cash,PERSONAL,A,MDL,fix,3200.0,3,,31,50500.0,50500.0,4,RENT,N,4,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,True,True,True,False,True
-MIX-119,filiala,Consum,PERSONAL,A,MDL,fix,5900.0,12,7.5,43,91600.0,68700.0,12,RENT,N,12,0,0,0.0,60+,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-120,filiala,Consum,PERSONAL,A,MDL,fix,6300.0,24,9.0,64,54900.0,54900.0,4,OWN,N,25,1,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-121,filiala,Consum,EDUCATION,A,MDL,fix,4300.0,12,7.5,42,105200.0,94700.0,12,MORTGAGE,N,12,2,0,150.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-122,filiala,HIL,HOMEIMPROVEMENT,A,MDL,fix,38000.0,60,8.0,35,111000.0,83200.0,8,RENT,N,9,0,0,0.0,0,0,nou,False,False,0,True,False,0.25,1,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-123,filiala,Auto,PERSONAL,A,MDL,fix,10700.0,48,8.5,34,72800.0,72800.0,10,OWN,N,10,2,0,0.0,0,0,nou,False,False,0,True,False,0.3,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-124,filiala,Consum,MEDICAL,A,MDL,fix,2900.0,36,9.0,60,39500.0,29600.0,0,OWN,N,20,3,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,vaduv,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-125,filiala,Refinantare,DEBTCONSOLIDATION,A,MDL,fix,11400.0,60,9.5,45,67000.0,50200.0,15,MORTGAGE,N,14,1,2,300.0,0,2,0,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-126,online,Online Cash,EDUCATION,B,MDL,fix,7900.0,9,11.5,20,34000.0,34000.0,1,RENT,N,1,1,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-127,filiala,Business,VENTURE,C,MDL,fix,13100.0,24,12.0,39,62800.0,62800.0,5,RENT,N,6,0,1,200.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-128,online,Online Cash,MEDICAL,D,MDL,fix,7000.0,3,16.5,27,36700.0,27500.0,1,RENT,Y,2,0,2,250.0,1-30,0,nou,False,False,1,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-129,filiala,Consum,PERSONAL,A,MDL,fix,25300.0,12,9.0,44,54900.0,49400.0,10,RENT,N,10,2,0,1800.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-130,online,Online Cash,PERSONAL,A,MDL,fix,3600.0,3,,26,55800.0,55800.0,4,RENT,N,4,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,True,True,True,False,True
-MIX-131,filiala,Consum,PERSONAL,A,MDL,fix,6000.0,18,7.5,39,109700.0,82300.0,12,RENT,N,12,0,0,0.0,60+,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-132,filiala,Consum,PERSONAL,A,MDL,fix,7200.0,18,9.0,71,36200.0,27200.0,4,OWN,N,25,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-133,filiala,Consum,EDUCATION,A,MDL,fix,6000.0,18,7.5,40,90800.0,81700.0,12,MORTGAGE,N,12,1,0,150.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-134,filiala,HIL,HOMEIMPROVEMENT,A,MDL,fix,27900.0,48,8.0,32,177200.0,132900.0,8,RENT,N,9,2,0,0.0,0,0,nou,False,False,0,True,False,0.25,1,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-135,filiala,Auto,PERSONAL,A,MDL,fix,11700.0,60,8.5,42,79600.0,71600.0,10,OWN,N,10,1,0,0.0,0,0,nou,False,False,0,True,False,0.3,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-136,filiala,Consum,MEDICAL,A,MDL,fix,2900.0,18,9.0,65,63300.0,47500.0,0,OWN,N,20,1,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,vaduv,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-137,filiala,Refinantare,DEBTCONSOLIDATION,A,MDL,fix,6700.0,12,9.5,41,81800.0,73600.0,15,MORTGAGE,N,14,1,2,300.0,0,2,0,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-138,online,Online Cash,EDUCATION,B,MDL,fix,7500.0,3,11.5,18,44600.0,40100.0,1,RENT,N,1,1,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-139,filiala,Business,VENTURE,C,MDL,fix,23700.0,48,12.0,40,55000.0,41200.0,5,RENT,N,6,1,1,200.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-140,online,Online Cash,MEDICAL,D,MDL,fix,5500.0,3,16.5,19,27300.0,24600.0,1,RENT,Y,2,0,2,250.0,1-30,0,nou,False,False,1,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,independent,False,False,False,False,False
-MIX-141,filiala,Consum,PERSONAL,A,MDL,fix,11000.0,24,9.0,38,49200.0,49200.0,10,RENT,N,10,1,0,1800.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-142,online,Online Cash,PERSONAL,A,MDL,fix,3500.0,6,,27,46000.0,41400.0,4,RENT,N,4,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,True,True,True,False,True
-MIX-143,filiala,Consum,PERSONAL,A,MDL,fix,5800.0,36,7.5,37,72500.0,65200.0,12,RENT,N,12,0,0,0.0,60+,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-144,filiala,Consum,PERSONAL,A,MDL,fix,6700.0,36,9.0,70,44900.0,44900.0,4,OWN,N,25,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-145,filiala,Consum,EDUCATION,A,MDL,fix,4900.0,48,7.5,37,98900.0,89000.0,12,MORTGAGE,N,12,2,0,150.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-146,filiala,HIL,HOMEIMPROVEMENT,A,MDL,fix,41400.0,48,8.0,34,153800.0,153800.0,8,RENT,N,9,0,0,0.0,0,0,nou,False,False,0,True,False,0.25,1,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-147,filiala,Auto,PERSONAL,A,MDL,fix,17600.0,24,8.5,38,80500.0,60400.0,10,OWN,N,10,3,0,0.0,0,0,nou,False,False,0,True,False,0.3,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-148,filiala,Consum,MEDICAL,A,MDL,fix,3700.0,24,9.0,62,53000.0,47700.0,0,OWN,N,20,1,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,vaduv,Chisinau,urban,pensionar,False,False,False,False,False
-MIX-149,filiala,Refinantare,DEBTCONSOLIDATION,A,MDL,fix,7800.0,60,9.5,41,97700.0,97700.0,15,MORTGAGE,N,14,1,2,300.0,0,2,0,False,False,0,False,False,0.0,0,0,True,casatorit,Chisinau,urban,salariat,False,False,False,False,False
-MIX-150,online,Online Cash,EDUCATION,B,MDL,fix,10100.0,3,11.5,24,42100.0,42100.0,1,RENT,N,1,0,0,0.0,0,0,nou,False,False,0,False,False,0.0,0,0,True,necasatorit,Chisinau,urban,salariat,False,False,False,False,False
+reference,product,loan_amnt,term_months,person_age,person_income,bureau_active_loans,bureau_inquiries_6m,bureau_report_available,cb_person_cred_hist_length,cb_person_default_on_file,channel,client_relationship,collateral_appraised,collateral_type,collateral_value_appraised,collateral_value_declared,currency,dependents_over18,dependents_under18,employment_type,ever_stage23,ext_max_dpd_12m,external_debt_payment,flag_holiday_application,flag_multi_approvals_3d,flag_partner_complaints,flag_recent_refusal,flag_shared_guarantor,flag_shared_phone,guarantor_income,has_collateral,has_guarantor,income_confirmation_method,income_confirmed,income_source_main,income_sources_count,income_verified,interest_type,internal_active_loans,internal_balance,internal_ever_default,internal_loans_count,internal_monthly_payment,internal_ontime_share,is_resident,loan_grade,loan_int_rate,loan_intent,locality_type,marital_status,months_since_last_loan,own_contribution_pct,person_emp_length,person_home_ownership,prev_applications_internal,prev_max_dpd_internal,refusals_12m,region,restructured_24m
+MIX-001,Consum,3800.0,36,42,100800.0,,0,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,90700.0,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-002,HIL,45600.0,24,34,104900.0,,2,,9.0,,,,,E,75400.0,62000.0,,,1.0,salariat,,,,,,,,,,,True,,,104900.0,,,,,,,,,,,,A,8.0,HOMEIMPROVEMENT,,casatorit,,0.25,8.0,RENT,,,,,
+MIX-003,Auto,14700.0,36,35,80300.0,,1,,10.0,,,,,I,20200.0,18500.0,,,,salariat,,,,,,,,,,,True,,,,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-004,Consum,3300.0,18,59,66600.0,,1,,20.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,50000.0,,,,,,,,,,,,A,9.0,MEDICAL,,vaduv,,,0.0,OWN,,,,,
+MIX-005,Refinantare,8000.0,36,43,94700.0,2.0,1,,14.0,,,,,,,,,,,salariat,,,300.0,,,,,,,,,,,71000.0,,,,,,,,,,,,A,9.5,DEBTCONSOLIDATION,,casatorit,,,15.0,MORTGAGE,2.0,0,,,
+MIX-006,Online Cash,9100.0,3,18,32200.0,,1,,1.0,,online,,,,,,,,,salariat,,,,,,,,,,,,,,,,,,,,,,,,,,B,11.5,EDUCATION,,,,,1.0,RENT,,,,,
+MIX-007,Business,13900.0,36,33,82000.0,1.0,0,,6.0,,,,,,,,,,,independent,,,200.0,,,,,,,,,,,82000.0,,,,,,,,,,,,C,12.0,VENTURE,,casatorit,,,5.0,RENT,,,,,
+MIX-008,Online Cash,2600.0,6,22,23500.0,2.0,1,,2.0,Y,online,,,,,,,,,independent,,1-30,250.0,,,,,,,,,,,,,,,,,,,,,,,D,16.5,MEDICAL,,,,,1.0,RENT,,,1.0,,
+MIX-009,Consum,7600.0,18,37,90000.0,,2,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-010,Auto,6700.0,60,35,65100.0,,1,,10.0,,,,,I,,19000.0,,,,salariat,,,,,,,,,,,,,,65100.0,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-011,Consum,5100.0,24,38,73200.0,,1,,12.0,,,revenit,,,,,,,,salariat,,,150.0,,,,,,,,,,,54900.0,,,,,0.0,0.0,False,2.0,0.0,1.0,,A,7.5,EDUCATION,,casatorit,8.0,,12.0,OWN,2.0,0,,,
+MIX-012,Auto,7700.0,24,42,109600.0,,0,,10.0,,,,,I,12000.0,16000.0,,,,salariat,,,,,,,,,,,,,,109600.0,,,,,,,,,,,,A,8.5,PERSONAL,,,,0.3,10.0,,,,,,
+MIX-013,Consum,29700.0,24,43,43100.0,,0,,10.0,,,,,,,,,,,salariat,,,1800.0,,,,,,,,,,,38800.0,,,,,,,,,,,,A,9.0,,,,,,10.0,,,,,,
+MIX-014,Online Cash,1300.0,9,34,54300.0,,1,,,,online,,,,,,,,,,,,,True,True,,,True,True,,,,,54300.0,,,,,,,,,,,,A,,,,,,,,,,,,,
+MIX-015,Consum,4400.0,24,39,88400.0,,1,,12.0,,,,,,,,,,,salariat,,60+,,,,,,,,,,,,79600.0,,,,,,,,,,,,A,7.5,,,,,,12.0,,,,,,
+MIX-016,Consum,4900.0,36,71,46000.0,,0,,25.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,,,,,,,,,,,,,A,9.0,,,,,,,OWN,,,,,
+MIX-017,Consum,3400.0,12,39,94400.0,,1,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-018,HIL,36800.0,60,37,165800.0,,1,,9.0,,,,,E,56600.0,62000.0,,,1.0,salariat,,,,,,,,,,,True,,,,,,,,,,,,,,,A,8.0,HOMEIMPROVEMENT,,casatorit,,0.25,8.0,RENT,,,,,
+MIX-019,Auto,7900.0,48,41,90900.0,,1,,10.0,,,,,I,14500.0,18500.0,,,,salariat,,,,,,,,,,,True,,,81800.0,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-020,Consum,2000.0,12,59,67200.0,,0,,20.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,,,,,,,,,,,,,A,9.0,MEDICAL,,vaduv,,,0.0,OWN,,,,,
+MIX-021,Refinantare,8000.0,24,48,63100.0,2.0,0,,14.0,,,,,,,,,,,salariat,,,300.0,,,,,,,,,,,47300.0,,,,,,,,,,,,A,9.5,DEBTCONSOLIDATION,,casatorit,,,15.0,MORTGAGE,2.0,0,,,
+MIX-022,Online Cash,9400.0,9,20,27200.0,,0,,1.0,,online,,,,,,,,,salariat,,,,,,,,,,,,,,20400.0,,,,,,,,,,,,B,11.5,EDUCATION,,,,,1.0,RENT,,,,,
+MIX-023,Business,11400.0,24,36,54600.0,1.0,0,,6.0,,,,,,,,,,,independent,,,200.0,,,,,,,,,,,,,,,,,,,,,,,C,12.0,VENTURE,,casatorit,,,5.0,RENT,,,,,
+MIX-024,Online Cash,5800.0,3,19,26500.0,2.0,0,,2.0,Y,online,,,,,,,,,independent,,1-30,250.0,,,,,,,,,,,19900.0,,,,,,,,,,,,D,16.5,MEDICAL,,,,,1.0,RENT,,,1.0,,
+MIX-025,Consum,5600.0,12,38,128500.0,,3,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,115600.0,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-026,Auto,6900.0,48,42,113800.0,,0,,10.0,,,,,I,,19000.0,,,,salariat,,,,,,,,,,,,,,113800.0,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-027,Consum,6100.0,36,44,70500.0,,2,,12.0,,,revenit,,,,,,,,salariat,,,150.0,,,,,,,,,,,70500.0,,,,,0.0,0.0,False,2.0,0.0,1.0,,A,7.5,EDUCATION,,casatorit,8.0,,12.0,OWN,2.0,0,,,
+MIX-028,Auto,16400.0,24,34,78700.0,,0,,10.0,,,,,I,27400.0,16000.0,,,,salariat,,,,,,,,,,,,,,59000.0,,,,,,,,,,,,A,8.5,PERSONAL,,,,0.3,10.0,,,,,,
+MIX-029,Consum,16300.0,12,41,67400.0,,1,,10.0,,,,,,,,,,,salariat,,,1800.0,,,,,,,,,,,50600.0,,,,,,,,,,,,A,9.0,,,,,,10.0,,,,,,
+MIX-030,Online Cash,3300.0,12,27,54200.0,,0,,,,online,,,,,,,,,,,,,True,True,,,True,True,,,,,54200.0,,,,,,,,,,,,A,,,,,,,,,,,,,
+MIX-031,Consum,6700.0,24,41,112400.0,,1,,12.0,,,,,,,,,,,salariat,,60+,,,,,,,,,,,,84300.0,,,,,,,,,,,,A,7.5,,,,,,12.0,,,,,,
+MIX-032,Consum,4300.0,12,69,54200.0,,0,,25.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,54200.0,,,,,,,,,,,,A,9.0,,,,,,,OWN,,,,,
+MIX-033,Consum,8300.0,36,42,119900.0,,1,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,119900.0,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-034,HIL,36300.0,60,34,131300.0,,0,,9.0,,,,,E,78700.0,62000.0,,,1.0,salariat,,,,,,,,,,,True,,,,,,,,,,,,,,,A,8.0,HOMEIMPROVEMENT,,casatorit,,0.25,8.0,RENT,,,,,
+MIX-035,Auto,17600.0,48,40,106500.0,,1,,10.0,,,,,I,28100.0,18500.0,,,,salariat,,,,,,,,,,,True,,,79900.0,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-036,Consum,1700.0,48,65,52300.0,,2,,20.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,47100.0,,,,,,,,,,,,A,9.0,MEDICAL,,vaduv,,,0.0,OWN,,,,,
+MIX-037,Refinantare,13200.0,60,48,65900.0,2.0,0,,14.0,,,,,,,,,,,salariat,,,300.0,,,,,,,,,,,59300.0,,,,,,,,,,,,A,9.5,DEBTCONSOLIDATION,,casatorit,,,15.0,MORTGAGE,2.0,0,,,
+MIX-038,Online Cash,10600.0,6,21,36700.0,,1,,1.0,,online,,,,,,,,,salariat,,,,,,,,,,,,,,36700.0,,,,,,,,,,,,B,11.5,EDUCATION,,,,,1.0,RENT,,,,,
+MIX-039,Business,24800.0,12,36,69300.0,1.0,0,,6.0,,,,,,,,,,,independent,,,200.0,,,,,,,,,,,69300.0,,,,,,,,,,,,C,12.0,VENTURE,,casatorit,,,5.0,RENT,,,,,
+MIX-040,Online Cash,5100.0,3,22,36500.0,2.0,0,,2.0,Y,online,,,,,,,,,independent,,1-30,250.0,,,,,,,,,,,32800.0,,,,,,,,,,,,D,16.5,MEDICAL,,,,,1.0,RENT,,,1.0,,
+MIX-041,Consum,3400.0,24,45,98100.0,,2,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,98100.0,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-042,Auto,11500.0,48,41,76100.0,,1,,10.0,,,,,I,,19000.0,,,,salariat,,,,,,,,,,,,,,76100.0,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-043,Consum,4700.0,36,43,125500.0,,0,,12.0,,,revenit,,,,,,,,salariat,,,150.0,,,,,,,,,,,125500.0,,,,,0.0,0.0,False,2.0,0.0,1.0,,A,7.5,EDUCATION,,casatorit,8.0,,12.0,OWN,2.0,0,,,
+MIX-044,Auto,15700.0,24,41,124200.0,,0,,10.0,,,,,I,28800.0,16000.0,,,,salariat,,,,,,,,,,,,,,111800.0,,,,,,,,,,,,A,8.5,PERSONAL,,,,0.3,10.0,,,,,,
+MIX-045,Consum,21200.0,18,36,45000.0,,0,,10.0,,,,,,,,,,,salariat,,,1800.0,,,,,,,,,,,33800.0,,,,,,,,,,,,A,9.0,,,,,,10.0,,,,,,
+MIX-046,Online Cash,3300.0,3,33,67600.0,,0,,,,online,,,,,,,,,,,,,True,True,,,True,True,,,,,67600.0,,,,,,,,,,,,A,,,,,,,,,,,,,
+MIX-047,Consum,6000.0,12,45,126000.0,,2,,12.0,,,,,,,,,,,salariat,,60+,,,,,,,,,,,,126000.0,,,,,,,,,,,,A,7.5,,,,,,12.0,,,,,,
+MIX-048,Consum,6600.0,12,63,47800.0,,1,,25.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,47800.0,,,,,,,,,,,,A,9.0,,,,,,,OWN,,,,,
+MIX-049,Consum,7400.0,24,45,121600.0,,0,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,109400.0,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-050,HIL,44800.0,84,36,183300.0,,1,,9.0,,,,,E,81600.0,62000.0,,,1.0,salariat,,,,,,,,,,,True,,,165000.0,,,,,,,,,,,,A,8.0,HOMEIMPROVEMENT,,casatorit,,0.25,8.0,RENT,,,,,
+MIX-051,Auto,8400.0,24,40,81400.0,,1,,10.0,,,,,I,14500.0,18500.0,,,,salariat,,,,,,,,,,,True,,,81400.0,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-052,Consum,4700.0,24,60,39200.0,,0,,20.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,39200.0,,,,,,,,,,,,A,9.0,MEDICAL,,vaduv,,,0.0,OWN,,,,,
+MIX-053,Refinantare,13800.0,36,43,88600.0,2.0,1,,14.0,,,,,,,,,,,salariat,,,300.0,,,,,,,,,,,79700.0,,,,,,,,,,,,A,9.5,DEBTCONSOLIDATION,,casatorit,,,15.0,MORTGAGE,2.0,0,,,
+MIX-054,Online Cash,5800.0,6,22,26000.0,,1,,1.0,,online,,,,,,,,,salariat,,,,,,,,,,,,,,26000.0,,,,,,,,,,,,B,11.5,EDUCATION,,,,,1.0,RENT,,,,,
+MIX-055,Business,31300.0,60,40,93700.0,1.0,1,,6.0,,,,,,,,,,,independent,,,200.0,,,,,,,,,,,93700.0,,,,,,,,,,,,C,12.0,VENTURE,,casatorit,,,5.0,RENT,,,,,
+MIX-056,Online Cash,4500.0,3,24,27400.0,2.0,1,,2.0,Y,online,,,,,,,,,independent,,1-30,250.0,,,,,,,,,,,20600.0,,,,,,,,,,,,D,16.5,MEDICAL,,,,,1.0,RENT,,,1.0,,
+MIX-057,Consum,3200.0,24,43,98500.0,,0,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,98500.0,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-058,Auto,14700.0,24,39,73300.0,,1,,10.0,,,,,I,,19000.0,,,,salariat,,,,,,,,,,,,,,66000.0,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-059,Consum,8700.0,18,44,95100.0,,0,,12.0,,,revenit,,,,,,,,salariat,,,150.0,,,,,,,,,,,71300.0,,,,,0.0,0.0,False,2.0,0.0,1.0,,A,7.5,EDUCATION,,casatorit,8.0,,12.0,OWN,2.0,0,,,
+MIX-060,Auto,13900.0,24,35,77300.0,,0,,10.0,,,,,I,25300.0,16000.0,,,,salariat,,,,,,,,,,,,,,77300.0,,,,,,,,,,,,A,8.5,PERSONAL,,,,0.3,10.0,,,,,,
+MIX-061,Consum,17400.0,18,43,65700.0,,0,,10.0,,,,,,,,,,,salariat,,,1800.0,,,,,,,,,,,59100.0,,,,,,,,,,,,A,9.0,,,,,,10.0,,,,,,
+MIX-062,Online Cash,2800.0,6,29,42100.0,,0,,,,online,,,,,,,,,,,,,True,True,,,True,True,,,,,42100.0,,,,,,,,,,,,A,,,,,,,,,,,,,
+MIX-063,Consum,5600.0,18,41,70600.0,,2,,12.0,,,,,,,,,,,salariat,,60+,,,,,,,,,,,,53000.0,,,,,,,,,,,,A,7.5,,,,,,12.0,,,,,,
+MIX-064,Consum,6100.0,18,63,50500.0,,5,,25.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,37900.0,,,,,,,,,,,,A,9.0,,,,,,,OWN,,,,,
+MIX-065,Consum,3100.0,48,40,80500.0,,0,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-066,HIL,31900.0,24,36,172600.0,,1,,9.0,,,,,E,63900.0,62000.0,,,1.0,salariat,,,,,,,,,,,True,,,129400.0,,,,,,,,,,,,A,8.0,HOMEIMPROVEMENT,,casatorit,,0.25,8.0,RENT,,,,,
+MIX-067,Auto,15500.0,24,37,106000.0,,1,,10.0,,,,,I,37600.0,18500.0,,,,salariat,,,,,,,,,,,True,,,95400.0,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-068,Consum,2300.0,48,60,34300.0,,0,,20.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,34300.0,,,,,,,,,,,,A,9.0,MEDICAL,,vaduv,,,0.0,OWN,,,,,
+MIX-069,Refinantare,14100.0,24,43,72200.0,2.0,0,,14.0,,,,,,,,,,,salariat,,,300.0,,,,,,,,,,,54200.0,,,,,,,,,,,,A,9.5,DEBTCONSOLIDATION,,casatorit,,,15.0,MORTGAGE,2.0,0,,,
+MIX-070,Online Cash,8300.0,6,24,27800.0,,0,,1.0,,online,,,,,,,,,salariat,,,,,,,,,,,,,,25000.0,,,,,,,,,,,,B,11.5,EDUCATION,,,,,1.0,RENT,,,,,
+MIX-071,Business,15700.0,24,34,93600.0,1.0,2,,6.0,,,,,,,,,,,independent,,,200.0,,,,,,,,,,,84200.0,,,,,,,,,,,,C,12.0,VENTURE,,casatorit,,,5.0,RENT,,,,,
+MIX-072,Online Cash,4400.0,12,23,33600.0,2.0,1,,2.0,Y,online,,,,,,,,,independent,,1-30,250.0,,,,,,,,,,,33600.0,,,,,,,,,,,,D,16.5,MEDICAL,,,,,1.0,RENT,,,1.0,,
+MIX-073,Consum,4200.0,18,43,118100.0,,1,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,118100.0,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-074,Auto,7800.0,48,36,119100.0,,1,,10.0,,,,,I,,19000.0,,,,salariat,,,,,,,,,,,,,,,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-075,Consum,5500.0,18,42,90300.0,,3,,12.0,,,revenit,,,,,,,,salariat,,,150.0,,,,,,,,,,,,,,,,0.0,0.0,False,2.0,0.0,1.0,,A,7.5,EDUCATION,,casatorit,8.0,,12.0,OWN,2.0,0,,,
+MIX-076,Auto,10900.0,36,39,121400.0,,1,,10.0,,,,,I,18800.0,16000.0,,,,salariat,,,,,,,,,,,,,,109300.0,,,,,,,,,,,,A,8.5,PERSONAL,,,,0.3,10.0,,,,,,
+MIX-077,Consum,21400.0,24,43,76000.0,,1,,10.0,,,,,,,,,,,salariat,,,1800.0,,,,,,,,,,,68400.0,,,,,,,,,,,,A,9.0,,,,,,10.0,,,,,,
+MIX-078,Online Cash,1700.0,9,33,77000.0,,1,,,,online,,,,,,,,,,,,,True,True,,,True,True,,,,,77000.0,,,,,,,,,,,,A,,,,,,,,,,,,,
+MIX-079,Consum,6500.0,36,42,88900.0,,1,,12.0,,,,,,,,,,,salariat,,60+,,,,,,,,,,,,80000.0,,,,,,,,,,,,A,7.5,,,,,,12.0,,,,,,
+MIX-080,Consum,5300.0,48,71,48000.0,,1,,25.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,36000.0,,,,,,,,,,,,A,9.0,,,,,,,OWN,,,,,
+MIX-081,Consum,4700.0,18,45,84300.0,,3,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-082,HIL,46100.0,48,36,173700.0,,2,,9.0,,,,,E,70500.0,62000.0,,,1.0,salariat,,,,,,,,,,,True,,,173700.0,,,,,,,,,,,,A,8.0,HOMEIMPROVEMENT,,casatorit,,0.25,8.0,RENT,,,,,
+MIX-083,Auto,9000.0,24,40,64300.0,,1,,10.0,,,,,I,12400.0,18500.0,,,,salariat,,,,,,,,,,,True,,,64300.0,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-084,Consum,4800.0,48,61,63800.0,,0,,20.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,57400.0,,,,,,,,,,,,A,9.0,MEDICAL,,vaduv,,,0.0,OWN,,,,,
+MIX-085,Refinantare,6100.0,12,44,73100.0,2.0,0,,14.0,,,,,,,,,,,salariat,,,300.0,,,,,,,,,,,73100.0,,,,,,,,,,,,A,9.5,DEBTCONSOLIDATION,,casatorit,,,15.0,MORTGAGE,2.0,0,,,
+MIX-086,Online Cash,4700.0,6,21,48700.0,,1,,1.0,,online,,,,,,,,,salariat,,,,,,,,,,,,,,48700.0,,,,,,,,,,,,B,11.5,EDUCATION,,,,,1.0,RENT,,,,,
+MIX-087,Business,27700.0,24,35,88500.0,1.0,0,,6.0,,,,,,,,,,,independent,,,200.0,,,,,,,,,,,79600.0,,,,,,,,,,,,C,12.0,VENTURE,,casatorit,,,5.0,RENT,,,,,
+MIX-088,Online Cash,3900.0,6,26,24000.0,2.0,0,,2.0,Y,online,,,,,,,,,independent,,1-30,250.0,,,,,,,,,,,21600.0,,,,,,,,,,,,D,16.5,MEDICAL,,,,,1.0,RENT,,,1.0,,
+MIX-089,Consum,6800.0,24,39,89600.0,,0,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,67200.0,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-090,Auto,6100.0,60,35,66600.0,,2,,10.0,,,,,I,,19000.0,,,,salariat,,,,,,,,,,,,,,,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-091,Consum,4400.0,48,39,129000.0,,2,,12.0,,,revenit,,,,,,,,salariat,,,150.0,,,,,,,,,,,129000.0,,,,,0.0,0.0,False,2.0,0.0,1.0,,A,7.5,EDUCATION,,casatorit,8.0,,12.0,OWN,2.0,0,,,
+MIX-092,Auto,12300.0,36,36,65900.0,,3,,10.0,,,,,I,16200.0,16000.0,,,,salariat,,,,,,,,,,,,,,59300.0,,,,,,,,,,,,A,8.5,PERSONAL,,,,0.3,10.0,,,,,,
+MIX-093,Consum,17300.0,48,40,83200.0,,1,,10.0,,,,,,,,,,,salariat,,,1800.0,,,,,,,,,,,83200.0,,,,,,,,,,,,A,9.0,,,,,,10.0,,,,,,
+MIX-094,Online Cash,3200.0,3,34,70200.0,,2,,,,online,,,,,,,,,,,,,True,True,,,True,True,,,,,70200.0,,,,,,,,,,,,A,,,,,,,,,,,,,
+MIX-095,Consum,9400.0,18,44,101600.0,,1,,12.0,,,,,,,,,,,salariat,,60+,,,,,,,,,,,,,,,,,,,,,,,,A,7.5,,,,,,12.0,,,,,,
+MIX-096,Consum,7300.0,36,63,46200.0,,2,,25.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,46200.0,,,,,,,,,,,,A,9.0,,,,,,,OWN,,,,,
+MIX-097,Consum,9400.0,36,37,73100.0,,2,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,73100.0,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-098,HIL,18600.0,48,36,141900.0,,1,,9.0,,,,,E,36500.0,62000.0,,,1.0,salariat,,,,,,,,,,,True,,,127700.0,,,,,,,,,,,,A,8.0,HOMEIMPROVEMENT,,casatorit,,0.25,8.0,RENT,,,,,
+MIX-099,Auto,17600.0,60,34,81200.0,,1,,10.0,,,,,I,34400.0,18500.0,,,,salariat,,,,,,,,,,,True,,,60900.0,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-100,Consum,4600.0,48,59,45300.0,,0,,20.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,45300.0,,,,,,,,,,,,A,9.0,MEDICAL,,vaduv,,,0.0,OWN,,,,,
+MIX-101,Refinantare,13300.0,12,42,73600.0,2.0,5,,14.0,,,,,,,,,,,salariat,,,300.0,,,,,,,,,,,,,,,,,,,,,,,A,9.5,DEBTCONSOLIDATION,,casatorit,,,15.0,MORTGAGE,2.0,0,,,
+MIX-102,Online Cash,5900.0,6,24,46600.0,,0,,1.0,,online,,,,,,,,,salariat,,,,,,,,,,,,,,35000.0,,,,,,,,,,,,B,11.5,EDUCATION,,,,,1.0,RENT,,,,,
+MIX-103,Business,22100.0,24,32,50700.0,1.0,1,,6.0,,,,,,,,,,,independent,,,200.0,,,,,,,,,,,50700.0,,,,,,,,,,,,C,12.0,VENTURE,,casatorit,,,5.0,RENT,,,,,
+MIX-104,Online Cash,7500.0,12,19,35600.0,2.0,2,,2.0,Y,online,,,,,,,,,independent,,1-30,250.0,,,,,,,,,,,35600.0,,,,,,,,,,,,D,16.5,MEDICAL,,,,,1.0,RENT,,,1.0,,
+MIX-105,Consum,3500.0,12,43,71400.0,,1,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,64300.0,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-106,Auto,6100.0,36,34,98400.0,,0,,10.0,,,,,I,,19000.0,,,,salariat,,,,,,,,,,,,,,98400.0,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-107,Consum,4700.0,18,40,87800.0,,0,,12.0,,,revenit,,,,,,,,salariat,,,150.0,,,,,,,,,,,65800.0,,,,,0.0,0.0,False,2.0,0.0,1.0,,A,7.5,EDUCATION,,casatorit,8.0,,12.0,OWN,2.0,0,,,
+MIX-108,Auto,11900.0,60,40,101200.0,,0,,10.0,,,,,I,27600.0,16000.0,,,,salariat,,,,,,,,,,,,,,75900.0,,,,,,,,,,,,A,8.5,PERSONAL,,,,0.3,10.0,,,,,,
+MIX-109,Consum,14200.0,48,37,51300.0,,0,,10.0,,,,,,,,,,,salariat,,,1800.0,,,,,,,,,,,51300.0,,,,,,,,,,,,A,9.0,,,,,,10.0,,,,,,
+MIX-110,Online Cash,1900.0,9,31,62100.0,,0,,,,online,,,,,,,,,,,,,True,True,,,True,True,,,,,62100.0,,,,,,,,,,,,A,,,,,,,,,,,,,
+MIX-111,Consum,4100.0,36,39,73600.0,,1,,12.0,,,,,,,,,,,salariat,,60+,,,,,,,,,,,,66200.0,,,,,,,,,,,,A,7.5,,,,,,12.0,,,,,,
+MIX-112,Consum,6400.0,12,68,42100.0,,0,,25.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,42100.0,,,,,,,,,,,,A,9.0,,,,,,,OWN,,,,,
+MIX-113,Consum,5900.0,12,43,91600.0,,0,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-114,HIL,37600.0,48,31,153700.0,,1,,9.0,,,,,E,78600.0,62000.0,,,1.0,salariat,,,,,,,,,,,True,,,153700.0,,,,,,,,,,,,A,8.0,HOMEIMPROVEMENT,,casatorit,,0.25,8.0,RENT,,,,,
+MIX-115,Auto,13500.0,36,42,98600.0,,1,,10.0,,,,,I,19900.0,18500.0,,,,salariat,,,,,,,,,,,True,,,98600.0,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-116,Consum,1900.0,18,62,53800.0,,0,,20.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,,,,,,,,,,,,,A,9.0,MEDICAL,,vaduv,,,0.0,OWN,,,,,
+MIX-117,Refinantare,6000.0,48,48,60000.0,2.0,1,,14.0,,,,,,,,,,,salariat,,,300.0,,,,,,,,,,,45000.0,,,,,,,,,,,,A,9.5,DEBTCONSOLIDATION,,casatorit,,,15.0,MORTGAGE,2.0,0,,,
+MIX-118,Online Cash,8600.0,9,20,29600.0,,3,,1.0,,online,,,,,,,,,salariat,,,,,,,,,,,,,,22200.0,,,,,,,,,,,,B,11.5,EDUCATION,,,,,1.0,RENT,,,,,
+MIX-119,Business,26700.0,60,36,55200.0,1.0,1,,6.0,,,,,,,,,,,independent,,,200.0,,,,,,,,,,,41400.0,,,,,,,,,,,,C,12.0,VENTURE,,casatorit,,,5.0,RENT,,,,,
+MIX-120,Online Cash,4200.0,9,21,26500.0,2.0,1,,2.0,Y,online,,,,,,,,,independent,,1-30,250.0,,,,,,,,,,,26500.0,,,,,,,,,,,,D,16.5,MEDICAL,,,,,1.0,RENT,,,1.0,,
+MIX-121,Consum,3700.0,18,44,86200.0,,0,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,86200.0,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-122,Auto,17500.0,24,42,118000.0,,0,,10.0,,,,,I,,19000.0,,,,salariat,,,,,,,,,,,,,,,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-123,Consum,7600.0,12,45,87800.0,,2,,12.0,,,revenit,,,,,,,,salariat,,,150.0,,,,,,,,,,,65800.0,,,,,0.0,0.0,False,2.0,0.0,1.0,,A,7.5,EDUCATION,,casatorit,8.0,,12.0,OWN,2.0,0,,,
+MIX-124,Auto,17400.0,24,34,83700.0,,0,,10.0,,,,,I,30000.0,16000.0,,,,salariat,,,,,,,,,,,,,,83700.0,,,,,,,,,,,,A,8.5,PERSONAL,,,,0.3,10.0,,,,,,
+MIX-125,Consum,23900.0,24,43,53400.0,,1,,10.0,,,,,,,,,,,salariat,,,1800.0,,,,,,,,,,,53400.0,,,,,,,,,,,,A,9.0,,,,,,10.0,,,,,,
+MIX-126,Online Cash,2000.0,6,29,48700.0,,0,,,,online,,,,,,,,,,,,,True,True,,,True,True,,,,,48700.0,,,,,,,,,,,,A,,,,,,,,,,,,,
+MIX-127,Consum,5600.0,18,42,124400.0,,0,,12.0,,,,,,,,,,,salariat,,60+,,,,,,,,,,,,112000.0,,,,,,,,,,,,A,7.5,,,,,,12.0,,,,,,
+MIX-128,Consum,6900.0,36,63,52600.0,,2,,25.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,39400.0,,,,,,,,,,,,A,9.0,,,,,,,OWN,,,,,
+MIX-129,Consum,4700.0,48,43,128500.0,,0,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-130,HIL,29400.0,36,37,184600.0,,1,,9.0,,,,,E,60300.0,62000.0,,,1.0,salariat,,,,,,,,,,,True,,,138400.0,,,,,,,,,,,,A,8.0,HOMEIMPROVEMENT,,casatorit,,0.25,8.0,RENT,,,,,
+MIX-131,Auto,11000.0,24,40,67800.0,,0,,10.0,,,,,I,21100.0,18500.0,,,,salariat,,,,,,,,,,,True,,,67800.0,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-132,Consum,4000.0,24,63,40300.0,,2,,20.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,30200.0,,,,,,,,,,,,A,9.0,MEDICAL,,vaduv,,,0.0,OWN,,,,,
+MIX-133,Refinantare,13500.0,48,46,103900.0,2.0,1,,14.0,,,,,,,,,,,salariat,,,300.0,,,,,,,,,,,93500.0,,,,,,,,,,,,A,9.5,DEBTCONSOLIDATION,,casatorit,,,15.0,MORTGAGE,2.0,0,,,
+MIX-134,Online Cash,5700.0,3,25,28300.0,,0,,1.0,,online,,,,,,,,,salariat,,,,,,,,,,,,,,28300.0,,,,,,,,,,,,B,11.5,EDUCATION,,,,,1.0,RENT,,,,,
+MIX-135,Business,16200.0,12,37,80100.0,1.0,1,,6.0,,,,,,,,,,,independent,,,200.0,,,,,,,,,,,72100.0,,,,,,,,,,,,C,12.0,VENTURE,,casatorit,,,5.0,RENT,,,,,
+MIX-136,Online Cash,4500.0,6,20,21200.0,2.0,0,,2.0,Y,online,,,,,,,,,independent,,1-30,250.0,,,,,,,,,,,19100.0,,,,,,,,,,,,D,16.5,MEDICAL,,,,,1.0,RENT,,,1.0,,
+MIX-137,Consum,3400.0,36,40,74200.0,,0,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,66800.0,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-138,Auto,15800.0,36,41,77700.0,,1,,10.0,,,,,I,,19000.0,,,,salariat,,,,,,,,,,,,,,58300.0,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-139,Consum,6000.0,18,44,106400.0,,2,,12.0,,,revenit,,,,,,,,salariat,,,150.0,,,,,,,,,,,,,,,,0.0,0.0,False,2.0,0.0,1.0,,A,7.5,EDUCATION,,casatorit,8.0,,12.0,OWN,2.0,0,,,
+MIX-140,Auto,6700.0,36,36,118400.0,,1,,10.0,,,,,I,8800.0,16000.0,,,,salariat,,,,,,,,,,,,,,118400.0,,,,,,,,,,,,A,8.5,PERSONAL,,,,0.3,10.0,,,,,,
+MIX-141,Consum,23200.0,18,38,83600.0,,1,,10.0,,,,,,,,,,,salariat,,,1800.0,,,,,,,,,,,83600.0,,,,,,,,,,,,A,9.0,,,,,,10.0,,,,,,
+MIX-142,Online Cash,3000.0,6,29,65100.0,,1,,,,online,,,,,,,,,,,,,True,True,,,True,True,,,,,48800.0,,,,,,,,,,,,A,,,,,,,,,,,,,
+MIX-143,Consum,6200.0,12,38,97600.0,,1,,12.0,,,,,,,,,,,salariat,,60+,,,,,,,,,,,,73200.0,,,,,,,,,,,,A,7.5,,,,,,12.0,,,,,,
+MIX-144,Consum,4100.0,24,64,37200.0,,0,,25.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,33500.0,,,,,,,,,,,,A,9.0,,,,,,,OWN,,,,,
+MIX-145,Consum,4500.0,48,41,97300.0,,1,,12.0,,,,,,,,,,,salariat,,,150.0,,,,,,,,,,,73000.0,,,,,,,,,,,,A,7.5,EDUCATION,,casatorit,,,12.0,MORTGAGE,,,,,
+MIX-146,HIL,35100.0,48,34,119800.0,,0,,9.0,,,,,E,66500.0,62000.0,,,1.0,salariat,,,,,,,,,,,True,,,119800.0,,,,,,,,,,,,A,8.0,HOMEIMPROVEMENT,,casatorit,,0.25,8.0,RENT,,,,,
+MIX-147,Auto,12300.0,48,39,99900.0,,0,,10.0,,,,,I,28200.0,18500.0,,,,salariat,,,,,,,,,,,True,,,74900.0,,,,,,,,,,,,A,8.5,PERSONAL,,casatorit,,0.3,10.0,OWN,,,,,
+MIX-148,Consum,2300.0,36,63,44600.0,,0,,20.0,,,,,,,,,,,pensionar,,,,,,,,,,,,,,33400.0,,,,,,,,,,,,A,9.0,MEDICAL,,vaduv,,,0.0,OWN,,,,,
+MIX-149,Refinantare,7600.0,24,46,65400.0,2.0,1,,14.0,,,,,,,,,,,salariat,,,300.0,,,,,,,,,,,49000.0,,,,,,,,,,,,A,9.5,DEBTCONSOLIDATION,,casatorit,,,15.0,MORTGAGE,2.0,0,,,
+MIX-150,Online Cash,10700.0,6,22,29200.0,,1,,1.0,,online,,,,,,,,,salariat,,,,,,,,,,,,,,29200.0,,,,,,,,,,,,B,11.5,EDUCATION,,,,,1.0,RENT,,,,,

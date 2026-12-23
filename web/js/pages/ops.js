@@ -1,5 +1,6 @@
 ﻿// Operatiuni: evaluare in lot, coada manuala, asistent AI, audit, administrare.
 import { api, axis, bindRows, C, chart, decisionPill, esc, errorBox, factValue, fmt, gradeChip, h, loading, state, table, toast } from "../core.js";
+import { openClient } from "./explore.js";
 
 const DEC_ORDER = ["Aprobat", "Examinare manuala", "Refuzat", "Eroare date"];
 const DEC_COLOR = { "Aprobat": C.approve, "Examinare manuala": C.review, "Refuzat": C.decline, "Eroare date": C.ink3 };
@@ -9,7 +10,7 @@ export async function batch(main) {
   main.append(h(`<div class="stack"><div class="pagehead"><div><h1>Evaluare in lot</h1>
       <p>Incarcati un CSV cu cereri (maximum 50.000 de randuri); primiti PD, scor, clasa si decizie pentru fiecare, plus tabloul lotului.</p></div>
       <button class="btn" id="tpl">Descarca sablonul CSV</button></div>
-    <form class="sheet drop" id="bf"><input type="file" name="file" id="file" accept=".csv,text/csv" required>
+    <form class="sheet drop" id="bf" novalidate><input type="file" name="file" id="file" accept=".csv,text/csv" required>
       <label for="file" class="drop-zone"><b>Alegeti fisierul CSV</b> sau trageti-l aici<small id="fname">exemple gata facute: folderul exemple\\loturi din proiect</small></label>
       <button class="btn primary">Scoreaza lotul</button></form>
     <div id="out"></div></div>`));
@@ -25,7 +26,10 @@ export async function batch(main) {
   form.addEventListener("drop", (e) => { e.preventDefault(); if (e.dataTransfer.files.length) { file.files = e.dataTransfer.files; file.dispatchEvent(new Event("change")); } });
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const out = main.querySelector("#out"); out.innerHTML = loading("Se scoreaza lotul...");
+    const out = main.querySelector("#out");
+    // campul de fisier este ascuns vizual, deci mesajul standard al browserului nu se vede: afisam unul propriu
+    if (!file.files.length) { out.innerHTML = errorBox(new Error("Alegeti intai un fisier CSV (butonul „Alegeti fisierul CSV” sau trageti fisierul in zona punctata).")); form.querySelector(".drop-zone").focus?.(); return; }
+    out.innerHTML = loading("Se scoreaza lotul...");
     try {
       const r = await api("/batch?fmt=json", { method: "POST", form: new FormData(form) });
       showBatch(out, r, file.files[0]?.name || "lot.csv");
@@ -51,7 +55,7 @@ function showBatch(out, r, name) {
       <div class="sheet"><div class="sheet-head"><h2>Clase de risc</h2></div><div class="chart short" id="b-grade"></div></div>
       <div class="sheet"><div class="sheet-head"><h2>Distributia PD</h2><span class="hint">intervale ale riglei de risc</span></div><div class="chart short" id="b-hist"></div></div></div>
     <div class="sheet"><div class="sheet-head"><h2>Rezultat · ${esc(name)}</h2>
-      <div class="row"><div class="seg" id="b-f"><button class="on" data-f="">Toate</button>${DEC_ORDER.filter((d) => cnt(d)).map((d) => `<button data-f="${d}">${d} (${cnt(d)})</button>`).join("")}</div>
+      <div class="row wrap"><div class="seg" id="b-f"><button class="on" data-f="">Toate</button>${DEC_ORDER.filter((d) => cnt(d)).map((d) => `<button data-f="${d}">${d} (${cnt(d)})</button>`).join("")}</div>
       <a class="btn primary small" href="${csvUrl}" download="rezultat_${esc(name.replace(/\.csv$/i, ""))}.csv">Descarca CSV complet</a></div></div>
       <div id="b-tbl"></div>${n > r.rows.length ? `<div class="empty">Se afiseaza primele ${r.rows.length} randuri din ${fmt.int(n)}; fisierul descarcat le contine pe toate.</div>` : ""}</div></div>`;
   const decs = DEC_ORDER.filter((d) => cnt(d));
@@ -69,7 +73,9 @@ function showBatch(out, r, name) {
     series: [{ type: "bar", barWidth: "70%", data: r.pd_hist.map((b) => b.n), itemStyle: { color: C.ink, borderRadius: [3, 3, 0, 0] } }] });
   const base = ["decision", "pd", "score", "grade", "knockout", "error"];
   const lead = ["scenariu", "application_id", "reference", "product", "loan_amnt", "term_months", "person_income"].filter((k) => r.columns.includes(k));
-  const cols = [...lead.map((k) => ({ k, t: k, r: typeof r.rows[0]?.[k] === "number", f: (v) => typeof v === "number" ? fmt.num(v, v % 1 ? 2 : 0) : esc(v ?? "–") })),
+  const TITLES = { scenariu: "Scenariu", application_id: "Cerere", reference: "Referinta", product: "Produs",
+    loan_amnt: "Suma", term_months: "Termen", person_income: "Venit declarat" };
+  const cols = [...lead.map((k) => ({ k, t: TITLES[k] || k, r: typeof r.rows[0]?.[k] === "number", f: (v) => typeof v === "number" ? fmt.num(v, v % 1 ? 2 : 0) : esc(v ?? "–") })),
     { k: "decision", t: "Decizie", f: decisionPill }, { k: "pd", t: "PD", r: 1, f: (v) => fmt.pct(v, 2) }, { k: "score", t: "Scor", r: 1, f: (v) => v ?? "–" },
     { k: "grade", t: "Clasa", f: gradeChip }, { k: "knockout", t: "Reguli incalcate", f: (v) => v ? `<span class="pill no">${esc(v)}</span>` : "" },
     { k: "error", t: "Eroare", f: (v) => v ? `<span style="color:var(--decline);white-space:normal">${esc(v)}</span>` : "" }]
@@ -153,6 +159,7 @@ export async function audit(main) {
     const list = main.querySelector("#list");
     list.innerHTML = `<div class="sheet-head"><h2>Decizii</h2><span class="hint">${Object.entries(d.stats.by_decision).map(([k, v]) => `${esc(k)}: ${v}`).join(" · ") || "nicio decizie inca"}</span></div>` +
       table(d.rows, [{ k: "id", t: "#" }, { k: "ts", t: "Ora", f: (v) => esc(String(v).replace("T", " ")) }, { k: "username", t: "Utilizator" }, { k: "source", t: "Sursa" },
+        { k: "application_ref", t: "Client", f: (v) => v ? `<a href="#" class="mono" data-client="${esc(v)}" title="Deschide dosarul clientului">${esc(v)}</a>` : '<span class="muted">–</span>' },
         { k: "model_version", t: "Model" }, { k: "grade", t: "Clasa", f: gradeChip }, { k: "pd", t: "PD", r: 1, f: (v) => fmt.pct(v, 2) }, { k: "decision", t: "Decizia sistemului", f: decisionPill },
         { k: "final_decision", t: "Decizia ofiterului", f: (v, x) => v ? `${decisionPill(v)} <span class="muted">${esc(x.reviewer)}</span>` : (x.review_status === "in_asteptare" ? '<span class="muted">in asteptare</span>' : "") }],
         { onRow: true, empty: "Nicio decizie inregistrata inca." }) +
@@ -160,6 +167,8 @@ export async function audit(main) {
         table(d.batches, [{ k: "ts", t: "Ora", f: (v) => esc(String(v).replace("T", " ")) }, { k: "username", t: "Utilizator" }, { k: "file_name", t: "Fisier" },
           { k: "rows", t: "Randuri", r: 1, f: fmt.int }, { k: "model_version", t: "Model" },
           { k: "summary", t: "Decizii", f: (v) => esc(Object.entries(v).map(([a, b]) => `${a}: ${b}`).join(" · ")) }]) : "");
+    list.querySelectorAll("[data-client]").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault(); e.stopPropagation(); openClient(a.dataset.client); }));   // legatura deschide dosarul, nu detaliul deciziei
     bindRows(list.querySelector(".table-wrap") || list, d.rows, async (row) => {   // doar tabelul deciziilor
       const x = await api(`/audit/${row.id}`);
       main.querySelector("#detail").innerHTML = `<div class="sheet-head"><h2>Decizia #${x.id}</h2><span class="hint">${esc(x.ts)}</span></div>

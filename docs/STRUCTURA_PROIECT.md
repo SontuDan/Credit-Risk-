@@ -6,11 +6,11 @@ Folderele `.venv` (mediul Python), `data` (setul sintetic, aproximativ 180 MB, r
 
 ## Unde este modelul si cum lucreaza
 
-Pe scurt: **cinci modele voteaza, un meta-model le combina**. Modelul activ este versiunea **crs-v2**.
+Pe scurt: **cinci modele voteaza, un meta-model le combina**. Modelul activ este versiunea **crs-v3**, antrenata pe setul de date v2 (dosarul de la depunere, cu informatii care pot lipsi).
 
 ### Fisierele modelului
 
-Modelul antrenat se afla in folderul `artifacts\models\crs-v2`:
+Modelul antrenat se afla in folderul `artifacts\models\crs-v3` (versiunea retrasa crs-v2 are aceeasi structura in `artifacts\models\crs-v2`):
 
 | Fisier | Ce contine |
 |---|---|
@@ -21,12 +21,13 @@ Modelul antrenat se afla in folderul `artifacts\models\crs-v2`:
 | `catboost.joblib` | Model CatBoost (gradient boosting cu tratare nativa a variabilelor categoriale). |
 | `mlp.pt` | Reteaua neuronala (MLP cu embedding pentru variabilele categoriale), salvata cu PyTorch. |
 | `mlp_prep.json` | Pregatirea datelor pentru retea: medii, abateri standard si codificarea categoriilor. |
-| `ensemble.json` | Ponderile stacking-ului: interceptul si ponderea fiecarui model in ansamblu. |
+| `ensemble.json` | Ponderile stacking-ului: interceptul si ponderea fiecarui model in ansamblu, plus setul de variabile al modelului (`feature_set`: v1 sau v2). |
+| `multimodel\` | Experimentul multi-model (experti pe blocuri de variabile si meta-model LightGBM); nu este folosit de platforma, pentru ca nu a adus castig. |
 | `metrics.json` | Toate rezultatele: AUC, Gini, KS, Brier pe test, pragurile de decizie, impactul economic, echitatea, clasele de risc, importanta variabilelor, hiperparametrii. |
 | `curves.json` | Datele pentru graficele din pagina "Laborator modele": curbe ROC, calibrare, curba de profit. |
 | `MODEL_CARD.md` | Fisa modelului: scop, date, arhitectura, performanta, prag, echitate, limite. Se citeste doar (apare si in pagina "Laborator modele"). |
 
-In acelasi folder `artifacts\models` se mai afla `registry.json` (lista versiunilor si versiunea activa), `tuned_params.json` (hiperparametrii gasiti la fine-tuning) si, local, `scores_crs-v2.parquet` (scorurile celor 1 milion de cereri; nu este in depozit si se reface cu `score_all.py`). Versiunea anterioara, crs-v1, este marcata in `registry.json` ca "retras" cu `artifacts_removed: true`; fisierele ei au fost sterse, iar metricile ei raman in `reports\diagnostic_modele.md`.
+In acelasi folder `artifacts\models` se mai afla `registry.json` (lista versiunilor si versiunea activa), `tuned_params.json` (hiperparametrii gasiti la fine-tuning), `forecast_portfolio.json` (prognoza portofoliului, afisata in pagina "Prognoza portofoliului") si, local, `scores_crs-v3.parquet` (scorurile celor 1 milion de cereri; nu este in depozit si se reface cu `score_all.py`). Versiunile anterioare sunt marcate in `registry.json` ca "retras": crs-v1 cu `artifacts_removed: true` (fisierele au fost sterse), crs-v2 cu artefactele pastrate pentru comparatie.
 
 ### Codul care a creat modelul
 
@@ -42,43 +43,48 @@ Codul de antrenare se afla in `src\crs\ml\`:
 | `scoring.py` | Transformarea PD in scor 300-850, clasa A-G, dobanda recomandata, pierdere si profit asteptat. |
 | `metrics.py` | Metricile de performanta (AUC, Gini, KS, PR-AUC, Brier, calibrare). |
 | `score_all.py` | Scorarea tuturor cererilor cu modelul activ si scorul de anomalie pentru antifrauda. |
-| `diagnose.py` | Diagnosticul de supra-invatare, sub-invatare si lucru pe date noi; scrie `reports\diagnostic_modele.md`. |
+| `diagnose.py` | Diagnosticul de supra-invatare, sub-invatare si lucru pe date noi; scrie `reports\diagnostic_modele.md` (setul v1) sau `reports\diagnostic_modele_v2.md` (setul v2, cu `CRS_DATA`). |
+| `compare_versions.py` | Compararea a doua versiuni pe acelasi test, pe tot setul si pe segmente (relatia cu clientul, venit confirmat, gaj evaluat, raport de birou); scrie `reports\comparatie_crs-v2_crs-v3.md`. |
+| `multimodel.py` | Pipeline-ul multi-model: cinci modele generale si sase experti pe blocuri de variabile, combinati prin stacking extins si un meta-model LightGBM; scrie `reports\multimodel_crs-v3.md`. |
 | `profile_data.py` | Profilarea setului de date (calitate, putere predictiva, stabilitate, scurgere de informatie). |
 
-Datele pe care s-a antrenat modelul sunt generate de `src\synth\` (generatorul setului sintetic de 1 milion de cereri, calibrat pe setul public Kaggle credit_risk_dataset). Versiunea crs-v2 a folosit la antrenare setul v1 plus patru seturi suplimentare generate cu acelasi proces si alte seminte (43-46); testul este anul 2025 din setul v1.
+Datele pe care s-a antrenat modelul sunt generate de `src\synth\` (generatorul setului sintetic de 1 milion de cereri, calibrat pe setul public Kaggle credit_risk_dataset). Versiunea crs-v3 a folosit la antrenare setul v2 (generat de `src\synth\generate_v2.py`) plus patru seturi v2 suplimentare generate cu acelasi proces si alte seminte (43-46); testul este anul 2025 din setul v2. Versiunea retrasa crs-v2 a fost antrenata la fel, pe setul v1.
 
 ### Fluxul unei decizii
 
 Fiecare cerere trece prin aceiasi pasi, implementati in `src\crs\engine.py`:
 
 1. **Cerere**: datele vin din formularul "Evaluare cerere", dintr-un rand al unui lot CSV sau din API (`POST /api/v1/score`). In formular, campul "Cod fiscal" (codul clientului din datele sintetice) stabileste statutul clientului (nou, cunoscut, fost, activ) si completeaza automat datele personale si istoricul intern; utilizatorul le verifica inainte de evaluare.
-2. **Validare**: fiecare camp este verificat (tip, interval, valori permise); campurile lipsa primesc valori implicite; se calculeaza variabilele derivate (rata lunara, DSTI).
-3. **Reguli de eliminare (KO1-KO8)**: lista neagra, varsta minima, varsta la scadenta, suspiciune de frauda, intarziere de 30+ zile in 12 luni, restructurare sau istoric Stage 2/3, venit confirmat sub prag, DSTI peste plafon. O regula incalcata duce la refuz.
+2. **Validare si completare**: fiecare camp este verificat (tip, interval, valori permise, coerenta dosarului). Obligatorii sunt doar produsul, suma, termenul, varsta si venitul declarat. Informatiile care pot lipsi si in datele reale (raportul de birou, venitul confirmat, evaluarea gajului, vechimea, dobanda, istoricul intern) raman necunoscute, pentru ca modelul a invatat ce inseamna lipsa lor. Datele despre client care nu lipsesc niciodata in setul de antrenare primesc valoarea tipica a setului; la situatia locativa, unde nu exista o valoare neutra, PD-ul este media pe toate situatiile, ponderata cu frecventa lor. Fiecare presupunere apare in rezultat. Apoi se calculeaza variabilele derivate (rata lunara, DSTI pe venitul confirmat sau declarat, LTV, acoperirea cu gaj, completitudinea dosarului).
+3. **Reguli de eliminare (KO1-KO9)**: lista neagra, varsta minima, varsta la scadenta, suspiciune de frauda, intarziere de 30+ zile in 12 luni, restructurare sau istoric Stage 2/3, venit confirmat sub prag, DSTI peste plafon, LTV peste plafonul produsului (KO9). O regula incalcata duce la refuz.
 4. **Cinci modele**: scorecard, LightGBM, XGBoost, CatBoost si reteaua neuronala calculeaza fiecare o probabilitate de neplata.
-5. **Stacking**: meta-modelul combina log-sansele celor cinci modele cu ponderile din `ensemble.json` (crs-v2: LightGBM 0,393, CatBoost 0,326, XGBoost 0,293, retea neuronala 0,047, scorecard 0).
+5. **Stacking**: meta-modelul combina log-sansele celor cinci modele cu ponderile din `ensemble.json` (crs-v3: LightGBM 0,386, CatBoost 0,370, XGBoost 0,319, retea neuronala 0, scorecard 0).
 6. **PD**: rezultatul este probabilitatea de neplata (90+ zile de intarziere in primele 12 luni).
 7. **Scor si clasa**: PD-ul se transforma in scor 300-850 (600 de puncte la sansa 50:1, 20 de puncte pentru dublarea sansei) si in clasa de risc A-G (A: PD sub 1%, B: sub 2%, C: sub 4%, D: sub 7%, E: sub 12%, F: sub 20%, G: restul).
-8. **Decizie**: **Aprobat** daca PD este sub pragul de aprobare (crs-v2: PD <= 6,04%), **Examinare manuala** in zona gri (PD intre 6,04% si 9,06%), **Refuzat** peste 9,06% sau la orice regula de eliminare incalcata. Cererile din zona gri trimise din pagina de evaluare intra in coada manuala, unde decide un ofiter (principiul celor patru ochi).
+8. **Decizie**: **Aprobat** daca PD este sub pragul de aprobare (crs-v3: PD <= 6,10%), **Examinare manuala** in zona gri (PD intre 6,10% si 9,15%), **Refuzat** peste 9,15% sau la orice regula de eliminare incalcata. O aprobare cu dosar incomplet devine **Aprobat conditionat**: rezultatul listeaza documentele necesare si conditia fiecaruia (venitul minim de confirmat, valoarea minima a evaluarii gajului, datele clientului de completat). Cererile din zona gri trimise din pagina de evaluare intra in coada manuala, unde decide un ofiter (principiul celor patru ochi).
 9. **Explicatie SHAP**: contributia fiecarei variabile la decizie (ce creste si ce scade riscul), alternativele care ar schimba decizia si, optional, un text pentru client redactat de modelul de limbaj local.
 
-### Rezultatele modelului crs-v2
+### Rezultatele modelului crs-v3
 
-Rezultatele sunt masurate pe setul de test out-of-time 2025 (145.340 de credite acordate, nevazute la antrenare). Sursele sunt `artifacts\models\crs-v2\metrics.json` si `reports\diagnostic_modele.md`.
+Rezultatele sunt masurate pe setul de test out-of-time 2025 din setul v2 (134.817 credite acordate, nevazute la antrenare). Sursele sunt `artifacts\models\crs-v3\metrics.json` si `reports\comparatie_crs-v2_crs-v3.md`.
 
 | Model | AUC | Gini | KS | Brier |
 |---|---|---|---|---|
-| Scorecard (WoE + regresie logistica) | 0,7682 | 0,536 | 0,396 | 0,0457 |
-| LightGBM | 0,8330 | 0,666 | 0,494 | 0,0397 |
-| XGBoost | 0,8325 | 0,665 | 0,492 | 0,0398 |
-| CatBoost | 0,8310 | 0,662 | 0,490 | 0,0396 |
-| Retea neuronala | 0,8156 | 0,631 | 0,460 | 0,0407 |
-| **Ansamblu crs-v2** | **0,8333** | **0,667** | **0,494** | **0,0395** |
-| Scorul actual al institutiei (referinta) | 0,7067 | 0,413 | 0,298 | 0,0480 |
-| Plafonul de credit (PD real cunoscut) | 0,8275 | 0,655 | 0,492 | 0,0394 |
+| Scorecard (WoE + regresie logistica) | 0,7634 | 0,527 | 0,387 | 0,0439 |
+| LightGBM | 0,8281 | 0,656 | 0,485 | 0,0384 |
+| XGBoost | 0,8287 | 0,657 | 0,486 | 0,0384 |
+| CatBoost | 0,8258 | 0,652 | 0,479 | 0,0384 |
+| Retea neuronala | 0,8060 | 0,612 | 0,445 | 0,0397 |
+| **Ansamblu crs-v3** | **0,8294** | **0,659** | **0,488** | **0,0382** |
+| crs-v2 pe acelasi test v2 (versiunea retrasa) | 0,8264 | 0,653 | 0,481 | 0,0384 |
+| Scorul actual al institutiei (referinta) | 0,7068 | 0,414 | 0,299 | 0,0460 |
+| Plafonul teoretic (risc real si frauda cunoscute) | 0,8665 | 0,733 | 0,554 | 0,0340 |
 
-La pragul de aprobare (PD <= 6,04%, ales prin maximizarea profitului pe validarea 2024), ansamblul aproba 77,2% din cereri, iar neplata la cererile aprobate este 2,10%, fata de 5,13% pe tot portofoliul acordat.
+La pragul de aprobare (PD <= 6,10%, ales prin maximizarea profitului pe validarea 2024), ansamblul aproba 79,1% din cereri, iar neplata la cererile aprobate este 2,10%, fata de 4,88% pe tot portofoliul acordat.
 
-Acuratetea (proportia de clasificari corecte la pragul 0,5) este 95,48% pe test. Ea trebuie citita fata de plafonul teoretic: un model trivial care spune "toti platesc" are 94,87%, iar un oracol care ar cunoaste probabilitatea reala de neplata si frauda are 95,92%; nicio metoda nu poate trece de acest plafon cu datele disponibile la depunerea cererii. Diferenta dintre AUC pe antrenare si pe test este 0,004, deci modelul nu supra-invata; pe un set nou generat cu alta saminta, AUC este 0,828. Detaliile se afla in `reports\diagnostic_modele.md`.
+Acuratetea (proportia de clasificari corecte la pragul 0,5) este 95,65% pe test. Ea trebuie citita fata de plafonul teoretic: un model trivial care spune "toti platesc" are 95,12%, iar plafonul teoretic este 96,10%. Pe setul v1, cu dosare complete, versiunea anterioara crs-v2 avea AUC 0,8333; cifrele nu se compara direct, pentru ca setul v2 contine dosare incomplete. Pe acelasi test v2, crs-v3 este mai bun decat crs-v2 pe aproape toate segmentele. Pipeline-ul multi-model si combinarea crs-v2 cu crs-v3 nu au adus un castig semnificativ (sub 0,002 AUC). Diferenta dintre AUC pe antrenare si pe test este 0,0135 (0,843 fata de 0,829), deci o supra-invatare usoara, mai mare decat la crs-v2 (0,004); pe validarea din 2024 AUC este 0,834. Detaliile se afla in `reports\diagnostic_modele_v2.md`.
+
+Cand lipsesc datele despre client care nu lipsesc niciodata la antrenare, completarea descrisa la pasul 2 pastreaza deciziile apropiate de cele pe dosar complet. Pe 5.000 de cereri din testul 2025, fara aceste date, AUC este 0,784 si rata de aprobare 79%, fata de 0,755 si 35% daca ele ar fi trimise modelului ca necunoscute; pe dosarul complet, AUC este 0,842 pe acelasi esantion.
 
 ## Fisierele din radacina
 
@@ -90,6 +96,7 @@ Acuratetea (proportia de clasificari corecte la pragul 0,5) este 95,48% pe test.
 | `PLAN_IMPLEMENTARE_PLATFORMA.md` | Planul de implementare a platformei: analiza pietei, functiile, arhitectura. | Se citeste doar. |
 | `requirements.txt` | Bibliotecile Python necesare platformei, cu versiuni fixe. | `python -m pip install -r requirements.txt` (vezi `docs\INSTALARE.md`). |
 | `requirements-dev.txt` | Bibliotecile suplimentare pentru teste (pytest, httpx, Playwright). | `python -m pip install -r requirements-dev.txt`, apoi `python -m playwright install chromium`. |
+| `requirements-analiza.txt` | Bibliotecile pentru prognoza portofoliului (statsmodels, prophet); nu sunt necesare platformei, care citeste doar rezultatul salvat. | `python -m pip install -r requirements-analiza.txt`, inainte de `src\crs\forecast.py`. |
 | `Dockerfile` | Reteta imaginii Docker: Python, dependente, codul din `src` si `web`, utilizator fara drepturi de administrator, verificarea starii. | Folosit automat de `docker compose up -d --build`. |
 | `docker-compose.yml` | Configuratia containerului: portul 8000 legat doar la 127.0.0.1, montarea datelor si a modelelor (doar citire), volumul `crs-state` pentru baza aplicatiei, Ollama optional. | `docker compose up -d --build` porneste platforma; `docker compose down` o opreste. |
 | `.dockerignore` | Fisierele care nu se copiaza in imaginea Docker (date, mediul Python, rapoarte). | Folosit automat la construirea imaginii. |
@@ -114,7 +121,8 @@ Acuratetea (proportia de clasificari corecte la pragul 0,5) este 95,48% pe test.
 | `monitor.py` | Stabilitatea populatiei (PSI) si testul de stres al portofoliului. | Folosit de pagina "Monitorizare si stres". |
 | `analysts.py` | Indicatorii de performanta ai analistilor (jurnal sintetic istoric si activitatea reala din platforma). | Folosit de pagina "Performanta analistilor". |
 | `assistant.py` | Asistentul AI: traduce intrebarile in SQL doar de citire cu modelul local Ollama, filtreaza interogarile nesigure si redacteaza explicatia pentru client. | Folosit de pagina "Asistent AI" si de rezultatul evaluarii. |
-| `scenarios.py` | Cele 12 scenarii de demonstratie, fiecare cu decizia asteptata. | Folosit de lista "Scenariu" din pagina "Evaluare cerere" si de `scripts\make_examples.py`. |
+| `scenarios.py` | Cele 16 scenarii de demonstratie, fiecare cu decizia asteptata (inclusiv venit neconfirmat, gaj neevaluat, client revenit si LTV peste plafon). | Folosit de lista "Scenariu" din pagina "Evaluare cerere" si de `scripts\make_examples.py`. |
+| `forecast.py` | Prognoza portofoliului pe serii lunare (cereri, rata de neplata, PAR30): metoda naiva sezoniera, ETS, SARIMA si Prophet, comparate prin MAPE pe ultimele 12 luni. Scrie `artifacts\models\forecast_portfolio.json` si `reports\prognoza_portofoliu.md`. | `.venv\Scripts\python.exe src\crs\forecast.py` (cere `requirements-analiza.txt`); rezultatul apare in pagina "Prognoza portofoliului". |
 
 ### `src\crs\ml` - invatarea automata
 
@@ -123,10 +131,12 @@ Fisierele sunt descrise in sectiunea "Codul care a creat modelul". Comenzile pri
 | Fisier | Comanda |
 |---|---|
 | `__init__.py` | Marcheaza folderul ca pachet; nu necesita interactiune. |
-| `train.py` | Reantrenarea crs-v2: vezi `docs\INSTALARE.md`, sectiunea 4 (circa o ora). |
+| `train.py` | Reantrenarea crs-v3: vezi `docs\INSTALARE.md`, sectiunea 4 (circa o ora). |
 | `tune.py` | `.venv\Scripts\python.exe src\crs\ml\tune.py` |
 | `score_all.py` | `.venv\Scripts\python.exe src\crs\ml\score_all.py` (circa 1 minut; obligatoriu dupa o antrenare). |
-| `diagnose.py` | `.venv\Scripts\python.exe src\crs\ml\diagnose.py crs-v2` |
+| `diagnose.py` | `.venv\Scripts\python.exe src\crs\ml\diagnose.py crs-v2` (setul v1); pentru crs-v3 se seteaza intai `$env:CRS_DATA = "data\synthetic\v2\model_dataset.parquet"`. |
+| `compare_versions.py` | `.venv\Scripts\python.exe src\crs\ml\compare_versions.py` |
+| `multimodel.py` | `.venv\Scripts\python.exe src\crs\ml\multimodel.py` (variabila `CRS_MM_BASE` alege versiunea de baza; implicit crs-v3). |
 | `profile_data.py` | `.venv\Scripts\python.exe src\crs\ml\profile_data.py` (scrie `reports\profil_date_v1.md`). |
 | `features.py`, `models.py`, `ensemble.py`, `scoring.py`, `metrics.py` | Module folosite de celelalte; nu se ruleaza separat. |
 
@@ -140,6 +150,10 @@ Fisierele sunt descrise in sectiunea "Codul care a creat modelul". Comenzile pri
 | `generate.py` | Generatorul celor 1.000.000 de cereri (solicitanti, credite, plati, birou de credit), calibrat pe Kaggle; determinist. | `.venv\Scripts\python.exe src\synth\generate.py` (scrie `data\synthetic\v1`). |
 | `validate.py` | Verificarea setului dupa criteriile G1-G9. | `.venv\Scripts\python.exe src\synth\validate.py --version v1` (trebuie sa afiseze ALL GATES PASS). |
 | `profile_synth.py` | Profilul descriptiv al setului (doar agregate). | `.venv\Scripts\python.exe src\synth\profile_synth.py --version v1` |
+| `config_v2.py`, `schema_v2.py` | Parametrii si schema setului v2 (dosar partial, garantii, fidejusori, istoric intern, baza de date extinsa). | Folosite de `generate_v2.py` si de `docs\DICTIONAR_DATE_v2.md`. |
+| `generate_v2.py` | Generatorul setului v2, pe aceleasi reguli ca v1 plus dosarul de la depunere; determinist. | `.venv\Scripts\python.exe src\synth\generate_v2.py` (scrie `data\synthetic\v2`). |
+| `validate_v2.py` | Verificarea setului v2 dupa portile G1-G14. | `.venv\Scripts\python.exe src\synth\validate_v2.py --version v2` (raport in `reports\validare_v2.md`). |
+| `export_csv.py` | Copii CSV ale tabelelor v2, ca sa se poata deschide in VS Code sau Excel. | `.venv\Scripts\python.exe src\synth\export_csv.py` (scrie `data\synthetic\v2\csv`). |
 | `analysts.py` | Jurnalul sintetic al celor 12 analisti (cine a examinat fiecare cerere din zona manuala si cum). | `.venv\Scripts\python.exe src\synth\analysts.py` (dupa `score_all.py`). |
 
 ## `web` - interfata
@@ -159,6 +173,7 @@ Interfata este HTML si JavaScript fara compilare; se deschide la http://127.0.0.
 | `web\js\pages\models.js` | Pagina "Laborator modele" (comparatie, versiuni, curbe, fisa modelului). | Meniul "Laborator modele". |
 | `web\js\pages\risk.js` | Paginile "Monitorizare si stres", "Antifrauda", "Reject inference". | Meniurile cu aceleasi nume. |
 | `web\js\pages\team.js` | Pagina "Performanta analistilor". | Meniul "Performanta analistilor" (admin si analist). |
+| `web\js\pages\forecast.js` | Pagina "Prognoza portofoliului" (seriile lunare, prognoza pe 12 luni, compararea metodelor). | Meniul "Prognoza portofoliului". |
 | `web\fonts\golos-*.woff2` | Fontul Golos (8 fisiere: alfabet latin si latin extins, grosimi 400-700), inclus local ca interfata sa nu depinda de internet. | Folosit automat. |
 | `web\vendor\echarts.min.js` | Biblioteca de grafice Apache ECharts, inclusa local. | Folosita automat. |
 
@@ -169,6 +184,7 @@ Interfata este HTML si JavaScript fara compilare; se deschide la http://127.0.0.
 | `tests\test_api.py` | Teste end-to-end ale API-ului pe modelul si datele reale: autentificare, roluri, scorare, lot, coada manuala, patru ochi, audit, chei API, profilul clientului dupa codul fiscal. | `.venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider` (79 de teste, toate trebuie sa treaca). |
 | `tests\test_assistant.py` | Teste ale asistentului fara model de limbaj real: extragerea SQL, filtrul de siguranta, modul de rezerva. | Rulat de aceeasi comanda pytest. |
 | `tests\test_features_v2.py` | Teste pentru scenarii, loturile de exemplu, jurnalul analistilor si hiperparametri. | Rulat de aceeasi comanda pytest. |
+| `tests\test_engine_v3.py` | Teste pentru motorul cu crs-v3: campuri obligatorii, necunoscute, aprobare conditionata si documente, LTV (KO9), contradictii, completarea datelor tipice, media pe situatia locativa, consistenta antrenare-servire, API. | Rulat de aceeasi comanda pytest. |
 | `tests\ui_smoke.py` | Verificarea interfetei in browser (Chromium fara fereastra): fiecare pagina se incarca fara erori; capturile merg in `reports\ui\` (neincluse in depozit). | Cu platforma pornita: `$env:CRS_BASE="http://127.0.0.1:8000"; .venv\Scripts\python.exe tests\ui_smoke.py` (trebuie sa afiseze UI OK). |
 
 ## `scripts` - scripturi utilitare
@@ -177,7 +193,7 @@ Interfata este HTML si JavaScript fara compilare; se deschide la http://127.0.0.
 |---|---|---|
 | `scripts\start.ps1` | Pornirea platformei pe Windows fara Docker. | `.\scripts\start.ps1` (doar acest calculator) sau `.\scripts\start.ps1 -Lan`; se opreste cu Ctrl+C. |
 | `scripts\start.sh` | Acelasi lucru pe Linux sau macOS. | `./scripts/start.sh` |
-| `scripts\rebuild.ps1` | Reconstruirea completa: date, validare, seturi suplimentare, antrenarea crs-v2, scorare, jurnalul analistilor, exemple, teste. Cere confirmare. | `.\scripts\rebuild.ps1` (mai mult de o ora). |
+| `scripts\rebuild.ps1` | Reconstruirea completa: setul v2, validare, seturi suplimentare, antrenarea crs-v3, scorare, jurnalul analistilor, exemple, prognoza, teste. Cere confirmare. | `.\scripts\rebuild.ps1` (mai mult de o ora). |
 | `scripts\make_examples.py` | Genereaza cele cinci fisiere CSV din `exemple\loturi`. | `.venv\Scripts\python.exe scripts\make_examples.py` |
 | `scripts\guide_screens.py` | Capturile de ecran ale ghidului (`docs\ghid\*.png`), facute automat in browser. | Cu platforma pornita: `$env:CRS_BASE="http://127.0.0.1:8000"; .venv\Scripts\python.exe scripts\guide_screens.py` |
 | `scripts\build_guide_html.py` | Construieste `docs\GHID_UTILIZARE.html` (ghidul cu imaginile incorporate, se deschide cu dublu clic). | `.venv\Scripts\python.exe scripts\build_guide_html.py` |
@@ -189,11 +205,13 @@ Interfata este HTML si JavaScript fara compilare; se deschide la http://127.0.0.
 |---|---|---|
 | `docs\GHID_UTILIZARE.md` | Ghidul de utilizare pas cu pas, cu capturi de ecran: Docker, autentificare, fiecare pagina, oprire, probleme frecvente. | Se citeste; dupa modificari se reface HTML-ul cu `scripts\build_guide_html.py`. |
 | `docs\GHID_UTILIZARE.html` | Acelasi ghid, ca pagina autonoma cu imaginile incorporate. | Dublu clic pentru deschidere in browser. |
-| `docs\ghid\01..12_*.png` | Cele 12 capturi de ecran folosite in ghid. | Se refac cu `scripts\guide_screens.py`. |
+| `docs\ghid\01..14_*.png` | Capturile de ecran folosite in ghid (inclusiv aprobarea conditionata si prognoza). | Se refac cu `scripts\guide_screens.py`. |
 | `docs\INSTALARE.md` | Instalarea pe Windows, Linux sau Docker, datele, antrenarea, asistentul AI, securitatea, exemplele de API. | Se citeste doar. |
 | `docs\STRUCTURA_PROIECT.md` | Acest document. | Se citeste doar. |
 | `docs\METODOLOGIE_DATE_v1.md` | Metodologia setului sintetic: calibrarea pe Kaggle, regulile de business, limitele. | Se citeste doar (material pentru capitolul de date al tezei). |
 | `docs\DICTIONAR_DATE_v1.md` | Dictionarul de date: fiecare tabel si fiecare coloana, cu tip si descriere. | Se citeste doar. |
+| `docs\DICTIONAR_DATE_v2.md` | Dictionarul setului v2: tabelele noi (surse de venit, raport de birou, garantii propuse, fidejusori, expunere interna) si coloanele noi. | Se citeste doar. |
+| `docs\PLAN_DATE_V2.md` | Proiectul setului v2 si al modelului crs-v3: ce lipseste la decizie, garantiile, istoricul intern, implementarea in motor (sectiunea 6a). | Se citeste doar (material pentru capitolul de date si de model al tezei). |
 
 ## `exemple\loturi` - fisiere pentru evaluarea in lot
 
@@ -209,15 +227,22 @@ Interfata este HTML si JavaScript fara compilare; se deschide la http://127.0.0.
 
 | Fisier | Ce contine si ce reprezinta | Cum se foloseste |
 |---|---|---|
-| `artifacts\models\crs-v2\*` | Modelul activ (vezi sectiunea "Unde este modelul si cum lucreaza"). | Incarcat automat de platforma la pornire. |
-| `artifacts\models\registry.json` | Lista versiunilor (crs-v1 retras, crs-v2 champion) si versiunea activa. | Citit de platforma; actualizat de `train.py`. Pagina "Laborator modele" il afiseaza. |
-| `artifacts\models\tuned_params.json` | Hiperparametrii alesi la fine-tuning, folositi la antrenarea crs-v2. | Citit de `train.py` prin `CRS_PARAMS`. |
+| `artifacts\models\crs-v3\*` | Modelul activ (vezi sectiunea "Unde este modelul si cum lucreaza"). | Incarcat automat de platforma la pornire. |
+| `artifacts\models\crs-v2\*` | Versiunea retrasa, pastrata pentru comparatia pe acelasi test. | Folosita de `compare_versions.py`; se poate reactiva din `registry.json`. |
+| `artifacts\models\forecast_portfolio.json` | Prognoza portofoliului (serii, metode, erori, prognoza pe 12 luni). | Citit de pagina "Prognoza portofoliului"; se reface cu `src\crs\forecast.py`. |
+| `artifacts\models\registry.json` | Lista versiunilor (crs-v1 si crs-v2 retrase, crs-v3 champion), versiunea activa si setul de test al fiecareia. | Citit de platforma; actualizat de `train.py`. Pagina "Laborator modele" il afiseaza. |
+| `artifacts\models\tuned_params.json` | Hiperparametrii alesi la fine-tuning, folositi la antrenarea crs-v2 si crs-v3. | Citit de `train.py` prin `CRS_PARAMS`. |
 
 ## `reports` - rapoarte
 
 | Fisier | Ce contine si ce reprezinta | Cum se foloseste |
 |---|---|---|
 | `reports\diagnostic_modele.md` si `.json` | Diagnosticul modelelor crs-v1 si crs-v2: supra-invatare, sub-invatare, acuratete fata de plafon, calibrare, date noi. | Se citeste doar; se reface cu `diagnose.py`. |
+| `reports\diagnostic_modele_v2.md` si `.json` | Diagnosticul crs-v3 pe setul v2: supra-invatare, sub-invatare, acuratete fata de plafon, calibrare. | Se citeste doar; se reface cu `diagnose.py` si `CRS_DATA` pe setul v2. |
+| `reports\comparatie_crs-v2_crs-v3.md` si `.json` | Comparatia crs-v2 cu crs-v3 pe testul v2, pe tot setul si pe segmente. Varianta `_antrenare_289k` este prima comparatie, cu o antrenare redusa. | Se citeste doar; se reface cu `compare_versions.py`. |
+| `reports\multimodel_crs-v3.md` si `.json` | Rezultatul pipeline-ului multi-model si concluzia lui. | Se citeste doar; se reface cu `multimodel.py`. |
+| `reports\prognoza_portofoliu.md` | Prognoza portofoliului si compararea metodelor. | Se citeste doar; se reface cu `forecast.py`. |
+| `reports\validare_v2.md` | Rezultatul portilor G1-G14 pentru setul v2. | Se citeste doar; se reface cu `validate_v2.py`. |
 | `reports\validare_v1.md` | Rezultatul criteriilor G1-G9 pentru setul sintetic v1. | Se citeste doar; se reface cu `validate.py`. |
 | `reports\profil_date_v1.md` si `.json` | Profilul setului de date: calitate, putere predictiva (IV), stabilitate. | Se citeste doar; se reface cu `profile_data.py`. |
 | `reports\llm_benchmark.md` si `.json` | Compararea modelelor locale pentru asistent. | Se citeste doar; se reface cu `scripts\llm_benchmark.py`. |

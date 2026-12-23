@@ -75,13 +75,13 @@ Protecția la ghicirea parolei: după **5 încercări greșite** pentru același
 
 Parolele inițiale trebuie schimbate (secțiunea 12) înainte ca platforma să fie folosită de altcineva decât dumneavoastră.
 
-Numele utilizatorului conectat și rolul lui apar în stânga jos, deasupra legăturii **Ieșire**. Sub numele platformei, în stânga sus, apare versiunea modelului care decide (`model crs-v2`).
+Numele utilizatorului conectat și rolul lui apar în stânga jos, deasupra legăturii **Ieșire**. Sub numele platformei, în stânga sus, apare versiunea modelului care decide (`model crs-v3`).
 
 ## 4. Evaluarea unei cereri
 
 ![Formularul de evaluare, cu un client activ verificat după codul fiscal](ghid/02_evaluare_formular.png)
 
-Pagina **Evaluare cerere** este dosarul de credit. Formularul începe cu secțiunea **Clientul**, urmată de solicitant, creditul solicitat, istoricul și biroul de credit, apoi garanțiile, istoricul intern și verificările antifraudă (casete de bifat). Câmpurile lăsate goale primesc valori implicite rezonabile. Butonul **Golește** readuce formularul la valorile implicite.
+Pagina **Evaluare cerere** este dosarul de credit. Formularul începe cu secțiunea **Clientul**, urmată de solicitant, creditul solicitat, istoricul și biroul de credit, apoi garanțiile, istoricul intern și verificările antifraudă (casete de bifat). Câmpurile marcate cu * sunt obligatorii: produsul, suma, termenul, vârsta și venitul declarat. Celelalte pot rămâne „necunoscut”, ca într-un dosar real la depunere. Dacă lipsesc informații importante, decizia este preliminară, iar platforma arată documentele care trebuie aduse și presupunerile făcute. Butonul **Golește** golește formularul; dacă apăsați **Evaluează cererea** fără câmpurile obligatorii, ele se marchează cu roșu și cererea nu se trimite.
 
 ### Clientul: codul fiscal, statutul și istoria
 
@@ -106,29 +106,40 @@ Apăsați **Evaluează cererea**. În partea dreaptă apare rezultatul:
 
 ![Rezultatul evaluării](ghid/03_evaluare_rezultat.png)
 
-- **Ștampila** arată decizia (Aprobat – verde, Examinare manuală – chihlimbar, Refuzat – roșu) și scorul pe scala 300–850.
-- **Probabilitatea de neplată (PD)** este cifra mare. Lângă ea apar clasa de risc A–G și cele două praguri ale modelului crs-v2: **aprobare dacă PD ≤ 6,04%**, **examinare manuală dacă PD este între 6,04% și 9,06%**, refuz peste 9,06%. Rigla colorată A–G arată unde se află cererea.
-- Sub ștampilă: dobânda recomandată în funcție de risc, pierderea așteptată, profitul așteptat în 12 luni, rata lunară și gradul de îndatorare (DSTI), suma maximă aprobabilă.
+- **Ștampila** arată decizia (Aprobat – verde, Aprobat condiționat și Examinare manuală – chihlimbar, Refuzat – roșu) și scorul pe scala 300–850.
+- **Probabilitatea de neplată (PD)** este cifra mare. Lângă ea apar clasa de risc A–G și cele două praguri ale modelului crs-v3: **aprobare dacă PD ≤ 6,10%**, **examinare manuală dacă PD este între 6,10% și 9,15%**, refuz peste 9,15%. Rigla colorată A–G arată unde se află cererea.
+- Sub ștampilă: dobânda recomandată în funcție de risc, pierderea așteptată, profitul așteptat în 12 luni, rata lunară și gradul de îndatorare (DSTI, calculat pe venitul confirmat sau, dacă acesta lipsește, pe cel declarat), LTV-ul și acoperirea cu gaj, completitudinea dosarului, suma maximă aprobabilă.
+- **Aprobat condiționat: necesită documente** apare când modelul aprobă, dar dosarul este incomplet. Tabelul arată fiecare document și condiția lui: venitul minim care trebuie confirmat, valoarea minimă a evaluării gajului sau datele clientului de completat. Un refuz clar rămâne refuz.
+- **Presupunerile evaluării** arată valorile folosite pentru câmpurile necunoscute (de exemplu clasa de risc tipică sau un client fără istoric la noi).
 - **Explicația pentru client** este redactată de modelul AI local pe baza factorilor calculați și trebuie verificată înainte de trimitere. „Factorii exacți calculați de model” arată lista neprelucrată.
-- **Regulile de eliminare** (KO1–KO8) arată dacă cererea încalcă o regulă de politică: listă neagră, vârstă minimă, vârstă la scadență, fraudă, întârziere de peste 30 de zile, restructurări, venit confirmat sub prag, grad de îndatorare peste plafon. O regulă încălcată duce la refuz indiferent de PD.
+- **Regulile de eliminare** (KO1–KO9) arată dacă cererea încalcă o regulă de politică: listă neagră, vârstă minimă, vârstă la scadență, fraudă, întârziere de peste 30 de zile, restructurări, venit confirmat sub prag, grad de îndatorare peste plafon, LTV peste plafonul produsului. O regulă încălcată duce la refuz indiferent de PD.
 - **Motivele deciziei** sunt contribuțiile SHAP: barele roșii cresc riscul, cele verzi îl scad.
 - **Opinia fiecărui model** compară cele cinci modele (scorecard, LightGBM, XGBoost, CatBoost, rețea neuronală) cu ansamblul; `w` este ponderea fiecărui model în ansamblu.
 - **Ce ar schimba decizia** arată PD-ul și decizia pentru alternative: sumă redusă, termen extins, garant, gaj.
 - **Simulatorul „ce-ar fi dacă”** recalculează PD-ul în timp real când mișcați glisoarele (sumă, termen, venit) sau bifați gajul și garantul. Simulările nu se înregistrează în jurnal.
 
+Exemplu de dosar incomplet (scenariul „Venit încă neconfirmat”): modelul aprobă, dar venitul este doar declarat, deci decizia este „Aprobat condiționat”, iar gradul de îndatorare se calculează pe venitul declarat.
+
+![Aprobare condiționată](ghid/13_aprobat_conditionat.png)
+
+Tabelul documentelor arată ce trebuie adus și condiția pe care trebuie să o îndeplinească, de exemplu venitul minim care trebuie confirmat:
+
+![Documentele necesare](ghid/13b_documente_necesare.png)
+
 Fiecare evaluare trimisă cu butonul **Evaluează cererea** se înregistrează în jurnalul de audit. O cerere cu decizia „Examinare manuală” intră automat în coada manuală (secțiunea 7).
 
 ## 5. Scenariile de demonstrație și cererile reale
 
-Lista **Scenariu** conține 12 cereri tipice, grupate după decizia așteptată. Alegerea unui scenariu completează formularul și afișează povestea lui; apoi apăsați **Evaluează cererea**.
+Lista **Scenariu** conține 16 cereri tipice, grupate după decizia așteptată. Alegerea unui scenariu completează formularul și afișează povestea lui; apoi apăsați **Evaluează cererea**.
 
 | Decizie așteptată | Scenarii |
 |---|---|
-| Aprobat | salariat cu venit stabil; familie cu credit pentru locuință cu gaj; credit auto cu aport propriu; pensionar cu împrumut mic pe termen scurt; client fidel cu refinanțare |
+| Aprobat | salariat cu venit stabil; familie cu credit pentru locuință cu gaj; credit auto cu aport propriu; pensionar cu împrumut mic pe termen scurt; client fidel cu refinanțare; client revenit cu plăți la timp |
+| Aprobat condiționat | venit încă neconfirmat; gaj propus, încă neevaluat |
 | Examinare manuală | tânăr la primul credit, online; antreprenor cu credit pentru afacere |
-| Refuzat | profil riscant, cerere online; grad de îndatorare peste plafon (KO8); semnale de fraudă (KO4); întârziere de peste 60 de zile (KO5); vârstă la scadență peste limită (KO3) |
+| Refuzat | profil riscant, cerere online; gaj evaluat sub valoarea necesară (KO9); grad de îndatorare peste plafon (KO8); semnale de fraudă (KO4); întârziere de peste 60 de zile (KO5); vârstă la scadență peste limită (KO3) |
 
-Exemplu de cerere trimisă la examinare manuală (scenariul „Tânăr la primul credit, online”): PD-ul de 7,20% este peste pragul de aprobare și sub cel de refuz.
+Exemplu de cerere trimisă la examinare manuală (scenariul „Tânăr la primul credit, online”): PD-ul de 7,75% este peste pragul de aprobare și sub cel de refuz.
 
 ![Cerere trimisă la examinare manuală](ghid/04_examinare_manuala.png)
 
@@ -142,7 +153,7 @@ Pagina **Evaluare în lot** scorează simultan până la 50.000 de cereri (fiși
 
 | Fișier | Rânduri | Ce arată |
 |---|---|---|
-| `01_scenarii_demonstrative.csv` | 12 | cele 12 scenarii, cu coloana `decizie_asteptata` pentru comparație |
+| `01_scenarii_demonstrative.csv` | 16 | cele 16 scenarii, cu coloana `decizie_asteptata` pentru comparație |
 | `02_cereri_reale_2025.csv` | 300 | cereri din perioada de test 2025, pe care modelul nu le-a văzut la antrenare |
 | `03_portofoliu_mixt_150.csv` | 150 | cereri noi, variații ale scenariilor |
 | `04_stres_venit_minus_30.csv` | 300 | aceleași cereri ca în fișierul 02, cu venitul confirmat redus cu 30% |
@@ -162,7 +173,7 @@ Pași:
 
 Reguli pentru fișierul propriu:
 
-- Coloanele obligatorii sunt `product`, `loan_amnt`, `term_months`, `person_age`, `person_income`. Dacă lipsește una dintre ele, lotul este respins cu un mesaj care spune ce coloană lipsește. Celelalte coloane sunt opționale și primesc valori implicite.
+- Coloanele obligatorii sunt `product`, `loan_amnt`, `term_months`, `person_age`, `person_income`. Dacă lipsește una dintre ele, lotul este respins cu un mesaj care spune ce coloană lipsește. Celelalte coloane sunt opționale; lipsa lor se tratează ca în formular (necunoscut, cu decizie preliminară și documente necesare în coloana `missing_documents`).
 - Un fișier corect se construiește pornind de la **Descarcă șablonul CSV** (dreapta sus), care conține toate coloanele cunoscute.
 - Separatorul poate fi virgula, punctul și virgula sau tab-ul; se deduce automat din antet. Fișierele salvate din **Excel cu setări românești** (separator `;` și virgulă zecimală, de exemplu `12,5`) sunt acceptate. Un fișier `.xlsx` trebuie mai întâi salvat ca CSV din Excel.
 - Coloanele necunoscute (de exemplu `scenariu` sau `decizie_asteptata` din fișierul 01) sunt ignorate la scorare și enumerate într-o notă deasupra indicatorilor; ele rămân în tabelul rezultatelor.
@@ -199,6 +210,10 @@ Dashboardul rezumă cele 1.000.000 de cereri din 2021–2025: neplata la 12 luni
 
 Data portofoliului este implicit **31.12.2026**, ultima lună observată: creditele acordate în 2025 au astfel 12 luni de istoric. Soldul, PAR și etapele IFRS 9 se calculează la această dată.
 
+Pagina **Prognoza portofoliu** arată seriile lunare (numărul cererilor, rata de neplată, PAR30) și prognoza lor pe 12 luni. Patru metode sunt comparate pe un an de test ținut deoparte: metoda naivă sezonieră, netezirea exponențială (ETS), SARIMA și Prophet. Tabelul arată erorile fiecăreia (MAE, RMSE, MAPE). Metoda cu eroarea cea mai mică este marcată „recomandat” și apare implicit în grafic; butoanele de deasupra graficului afișează prognoza oricărei alte metode. Prognoza se recalculează din linia de comandă, cu `src\crs\forecast.py`; pagina doar o afișează.
+
+![Prognoza portofoliului](ghid/14_prognoza.png)
+
 ## 9. Asistentul AI
 
 ![Asistentul AI](ghid/09_asistent.png)
@@ -209,15 +224,15 @@ Scrieți o întrebare în limba română, de exemplu „Care este rata de neplat
 
 ![Laboratorul de modele](ghid/10_modele.png)
 
-Pagina arată versiunea activă (**crs-v2**) și compară cele cinci modele și ansamblul pe setul de test 2025 (145.340 de credite, nevăzute la antrenare): AUC, Gini, KS, PR-AUC, Brier, PD mediu, ponderea în ansamblu și timpul de antrenare. Banda de sus arată AUC-ul ansamblului (0,8333), câștigul față de scorul actual al instituției, distanța față de plafonul teoretic (un model care ar cunoaște probabilitatea reală de neplată), rata de aprobare la prag și neplata la cererile aprobate.
+Pagina arată versiunea activă (**crs-v3**) și compară cele cinci modele și ansamblul pe setul de test 2025 din setul de date v2 (134.817 credite, nevăzute la antrenare): AUC, Gini, KS, PR-AUC, Brier, PD mediu, ponderea în ansamblu și timpul de antrenare. Banda de sus arată AUC-ul ansamblului (0,8294), câștigul față de scorul actual al instituției, distanța față de plafonul teoretic (un model care ar cunoaște probabilitatea reală de neplată), rata de aprobare la prag și neplata la cererile aprobate.
 
-Tabelul **Versiunile modelului** arată istoricul: crs-v2 este „champion” (versiunea care decide), iar crs-v1 este „retras”, cu mențiunea „artefacte șterse” (metricile ei rămân în `reports/diagnostic_modele.md`). Mai jos se află curbele ROC, calibrarea, curba profitului care a stabilit pragul de aprobare, importanța variabilelor, clasele de risc, echitatea pe gen și vârstă și fișa modelului (model card).
+Tabelul **Versiunile modelului** arată istoricul: crs-v3 este „champion” (versiunea care decide), iar crs-v2 și crs-v1 sunt „retras”. Fiecare versiune are setul ei de test; coloana „AUC pe testul platformei” le compară pe același test v2 (crs-v2: 0,8264), iar coloana „Față de activă” arată diferența doar când comparația este pe același test. Mai jos se află curbele ROC, calibrarea, curba profitului care a stabilit pragul de aprobare, importanța variabilelor, clasele de risc, echitatea pe gen și vârstă și fișa modelului (model card).
 
 ## 11. Performanța analiștilor
 
 ![Performanța analiștilor](ghid/11_analisti.png)
 
-Pagina (vizibilă pentru `admin` și `analist`) arată cum au lucrat cei 12 analiști (cu nume fictive) la cele 72.920 de cereri examinate manual:
+Pagina (vizibilă pentru `admin` și `analist`) arată cum au lucrat cei 12 analiști (cu nume fictive) la cele 76.468 de cereri examinate manual:
 
 - **Severitate și calitate**: fiecare bulă este un analist; axa orizontală este rata de aprobare, cea verticală neplata la creditele aprobate de el. Bulele de jos sunt cele bune.
 - **Puterea de separare** = neplata reală la clienții refuzați împărțită la neplata la cei aprobați. Peste 1 (verde), analistul refuză mai ales clienții care chiar nu ar fi plătit; sub 1 (roșu), refuză clienți buni și aprobă clienți răi.

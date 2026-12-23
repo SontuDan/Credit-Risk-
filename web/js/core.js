@@ -70,7 +70,7 @@ export function bindRows(container, rows, onRow) {
 }
 
 // ---------- grafice (ECharts), paleta din tokenii CSS
-export const C = { ink: "#1c2622", ink3: "#7a867f", rule: "rgba(28,38,34,0.10)", approve: "#008137", review: "#b26b00",
+export const C = { ink: "#1c2622", ink3: "#5f6b64", rule: "rgba(28,38,34,0.10)", approve: "#008137", review: "#b26b00",
   decline: "#b42318", series: ["#008137", "#1c2622", "#b26b00", "#3d6fb6", "#8a5cb8", "#b42318", "#5e8f7a", "#c48b9f"] };
 const charts = new Set();
 export function chart(el, option) {
@@ -110,6 +110,7 @@ export const VALUE_LABELS = {
 };
 export function factValue(i) {
   const v = i.value;
+  if (v == null || (typeof v === "number" && Number.isNaN(v))) return "necunoscut";
   if (typeof v === "boolean") return v ? "Da" : "Nu";
   if (typeof v === "number") return i.feature === "dsti" ? fmt.pct(v, 1) : fmt.num(v, v % 1 ? 2 : 0);
   return VALUE_LABELS[i.feature]?.[v] ?? v;

@@ -21,7 +21,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"   # necesar pe Linux; Docker Desktop il ofera oricum
     volumes:
-      - ./data/synthetic/v1:/app/data/synthetic/v1:ro
+      - ./data/synthetic/v2:/app/data/synthetic/v2:ro
       - ./artifacts/models:/app/artifacts/models:ro
       - crs-state:/app/state
     restart: unless-stopped

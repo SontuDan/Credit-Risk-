@@ -1,12 +1,12 @@
 # Credit Risk Studio - imagine pentru server local sau masina virtuala.
-# Datele (data/synthetic/v1) si modelele (artifacts/models) NU se copiaza in imagine:
+# Datele (data/synthetic/v2) si modelele (artifacts/models) NU se copiaza in imagine:
 # se monteaza ca volume (vezi docker-compose.yml), ca imaginea sa ramana mica si datele sa nu fie duplicate.
 FROM python:3.14-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
-    CRS_DATA_DIR=/app/data/synthetic/v1 \
+    CRS_DATA_DIR=/app/data/synthetic/v2 \
     CRS_MODELS_DIR=/app/artifacts/models \
     CRS_APP_DB=/app/state/app.db
 

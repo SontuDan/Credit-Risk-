@@ -34,10 +34,15 @@ from crs.ml.models import BASE_MODELS, save_model  # noqa: E402
 from crs.ml.scoring import ECON, expected_profit, pd_to_grade, realized_profit  # noqa: E402
 
 ROOT = SRC.parent
-DATA = ROOT / "data" / "synthetic" / "v1" / "model_dataset.parquet"
+import os  # noqa: E402
+# CRS_DATA: setul model_dataset folosit (implicit v1); CRS_FEATURE_SET: setul de variabile, "v1" (implicit) sau
+# "v2" (dosar partial, gaj, istoric intern). Setul se activeaza inainte de citire si se salveaza in meta.json.
+DATA = Path(os.environ["CRS_DATA"]).resolve() if os.environ.get("CRS_DATA") else ROOT / "data" / "synthetic" / "v1" / "model_dataset.parquet"
+if os.environ.get("CRS_FEATURE_SET"):
+    from crs.ml import features as _F  # noqa: E402
+    _F.use(os.environ["CRS_FEATURE_SET"])
 ART = ROOT / "artifacts" / "models"
 # Test rapid: CRS_SAMPLE=20000 antreneaza pe un esantion si scrie versiunea "crs-smoke".
-import os  # noqa: E402
 SAMPLE = int(os.environ.get("CRS_SAMPLE", "0"))
 # CRS_VERSION: numele versiunii noi (ex. crs-v2); CRS_PARAMS: fisier JSON cu hiperparametri pe model
 # (rezultatul lui crs.ml.tune); CRS_ACTIVATE=0: versiunea se inregistreaza ca "challenger", fara activare.
@@ -45,8 +50,8 @@ VERSION = os.environ.get("CRS_VERSION") or ("crs-smoke" if SAMPLE else "crs-v1")
 PARAMS_FILE = os.environ.get("CRS_PARAMS")
 ACTIVATE = os.environ.get("CRS_ACTIVATE", "1") != "0"
 # CRS_EXTRA_DATA: fisiere model_dataset suplimentare (separate prin ';'), generate cu acelasi proces si alte
-# seminte. Ele se folosesc doar pentru antrenare si validare (2021-2024); testul ramane 2025 din setul v1,
-# ca rezultatele sa fie comparabile cu crs-v1.
+# seminte. Ele se folosesc doar pentru antrenare si validare (2021-2024); testul ramane 2025 din setul principal (CRS_DATA),
+# ca rezultatele sa fie comparabile intre versiuni.
 EXTRA = [Path(p) for p in os.environ.get("CRS_EXTRA_DATA", "").split(";") if p.strip()]
 
 
@@ -251,8 +256,30 @@ def main() -> None:
     log(f"Total {report['total_seconds']} s. Artefacte: {out_dir}")
 
 
+CARD_NAMES = {"scorecard": "Scorecard (WoE + LR)", "lightgbm": "LightGBM", "xgboost": "XGBoost", "catboost": "CatBoost",
+              "mlp": "Retea neuronala (MLP)", "ensemble": "Ansamblu (stacking)", "incumbent": "Scorul actual al institutiei",
+              "oracle_true_pd": "Plafon teoretic (PD real)"}
+CARD_SPLITS = {"train": "antrenare", "valid_a": "validare A", "valid_b": "validare B", "test": "test"}
+CARD_FAIR = {"gender": "gen", "age_band": "grupa de varsta"}
+
+
+def _ro(x, d: int = 4) -> str:
+    """Numar in format romanesc: separator de mii punct, zecimale cu virgula."""
+    if isinstance(x, int):
+        return f"{x:,}".replace(",", ".")
+    return f"{x:.{d}f}".replace(".", ",")
+
+
+def _pct(x, d: int = 2) -> str:
+    return f"{x * 100:.{d}f}%".replace(".", ",")
+
+
 def write_model_card(d: Path, r: dict) -> None:
     res = r["results_test"]
+    rows = r["data"]["rows"]
+    rows_txt = "; ".join(f"{CARD_SPLITS.get(k, k)} {_ro(int(v))}" for k, v in rows.items()) if isinstance(rows, dict) else _ro(int(rows))
+    set_v = "v2" if "v2" in Path(str(r["data"]["file"]).replace("\\", "/")).parts else "v1"
+    weights_txt = ", ".join(f"{CARD_NAMES.get(k, k)} {_ro(float(v), 3)}" for k, v in r["ensemble"]["weights"].items())
     lines = [
         f"# Fisa modelului – {r['version']}", "",
         f"Data antrenarii: {r['trained_at']}", "",
@@ -261,29 +288,36 @@ def write_model_card(d: Path, r: dict) -> None:
         "ale persoanelor fizice, ca sprijin pentru decizia ofiterului de credit. Conform EU AI Act (Anexa III 5(b)),",
         "un astfel de sistem este cu risc ridicat; decizia finala in zona gri apartine unui om (coada manuala).", "",
         "## Date", "",
-        f"Set sintetic v1 calibrat pe Kaggle credit_risk_dataset; fisier `{r['data']['file']}`, SHA-256 `{r['data']['sha256'][:16]}...`.",
-        f"Randuri: {r['data']['rows']}. Impartire pe perioade: antrenare 2021-2023, validare 2024, test 2025.",
+        f"Set sintetic {set_v} calibrat pe Kaggle credit_risk_dataset; fisier `{r['data']['file']}`, SHA-256 `{r['data']['sha256'][:16]}...`.",
+        f"Randuri: {rows_txt}. Impartire pe perioade: antrenare 2021-2023, validare 2024, test 2025.",
+        f"Variabile folosite de modele: {len(r['data'].get('features', []))}.",
+        *(["Setul v2 adauga dosarul incomplet (venit confirmat sau doar declarat, raport de birou lipsa), garantiile",
+           "(tip, valoare declarata si evaluata, LTV, acoperire), istoricul intern detaliat si fidejusorul; valorile",
+           "necunoscute raman lipsa in date, iar modelele le trateaza ca informatie (vezi docs/DICTIONAR_DATE_v2.md)."]
+          if set_v == "v2" else []),
         *([f"Antrenarea si validarea folosesc in plus {len(r['data']['extra_files'])} seturi generate cu acelasi proces si alte "
-           "seminte (cate 1 milion de cereri fiecare); testul ramane anul 2025 din setul v1, ca la versiunile anterioare."]
+           f"seminte (cate 1 milion de cereri fiecare); testul ramane anul 2025 din setul {set_v} principal."]
           if r["data"].get("extra_files") else []),
         "Genul nu este folosit ca predictor; este folosit doar la analiza echitatii.", "",
         "## Arhitectura", "",
         "Cinci modele de baza (scorecard WoE + regresie logistica, LightGBM, XGBoost, CatBoost, retea neuronala MLP",
         "cu embedding), combinate prin stacking cu un meta-model logistic antrenat pe validarea B.",
-        f"Ponderi: {r['ensemble']['weights']}.", "",
+        f"Ponderi in ansamblu: {weights_txt}.", "",
         "## Performanta pe test (2025)", "",
         "| Model | AUC | Gini | KS | PR-AUC | Brier |", "|---|---|---|---|---|---|",
     ]
-    lines += [f"| {n} | {v['auc']} | {v['gini']} | {v['ks']} | {v['pr_auc']} | {v['brier']} |" for n, v in res.items()]
+    lines += [f"| {CARD_NAMES.get(n, n)} | {_ro(v['auc'])} | {_ro(v['gini'])} | {_ro(v['ks'])} | {_ro(v['pr_auc'])} | {_ro(v['brier'])} |"
+              for n, v in res.items()]
     b = r["business_test"]
     lines += ["", "## Decizie si impact economic", "",
-              f"Prag de aprobare (maximizeaza profitul pe validarea B): PD <= {r['cutoff']['approve_below']};",
-              f"zona de examinare manuala pana la PD <= {r['cutoff']['refer_below']}.",
-              f"Pe test: rata de aprobare {b['approval_rate_test']}, neplata la aprobati {b['bad_rate_approved_test']}",
-              f"(fata de {b['bad_rate_all_test']} pe tot portofoliul acordat).", "",
+              f"Prag de aprobare (maximizeaza profitul pe validarea B): PD sub {_pct(r['cutoff']['approve_below'])};",
+              f"zona de examinare manuala pana la PD {_pct(r['cutoff']['refer_below'])}.",
+              f"Pe test: rata de aprobare {_pct(b['approval_rate_test'], 1)}, neplata la aprobati {_pct(b['bad_rate_approved_test'])}",
+              f"(fata de {_pct(b['bad_rate_all_test'])} pe tot portofoliul acordat).", "",
               "## Echitate (test)", ""]
     for k, v in r["fairness_test"].items():
-        lines.append(f"- {k}: raportul ratelor de aprobare (disparate impact) = {v['disparate_impact']}")
+        lines.append(f"- {CARD_FAIR.get(k, k)}: raportul ratelor de aprobare (disparate impact) = {_ro(v['disparate_impact'], 3)}"
+                     " (pragul regulii 4/5 este 0,8)")
     lines += ["", "## Limite", "",
               "- Datele sunt sintetice; efectele variabilelor noi sunt stabilite prin reguli de business, nu estimate din date reale.",
               "- Modelul este antrenat doar pe cererile acordate (bias de selectie); vezi analiza reject inference.",

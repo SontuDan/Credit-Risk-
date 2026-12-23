@@ -47,7 +47,7 @@ def admin(c):
 def test_scenarios_endpoint(c, admin):
     s = c.get("/api/v1/scenarios", headers=admin).json()
     assert len(s) == len(SCENARIOS) >= 10
-    assert {x["expected"] for x in s} == {"Aprobat", "Examinare manuala", "Refuzat"}
+    assert {x["expected"] for x in s} == {"Aprobat", "Aprobat conditionat", "Examinare manuala", "Refuzat"}
     assert len({x["id"] for x in s}) == len(s)
 
 

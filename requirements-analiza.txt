@@ -1,0 +1,7 @@
+# Dependente pentru analizele offline (pe langa requirements.txt): prognoza portofoliului (src/crs/forecast.py).
+# Serverul platformei nu are nevoie de ele: API-ul citeste doar rezultatul salvat (artifacts/models/forecast_portfolio.json),
+# deci imaginea Docker ramane fara aceste pachete.
+# Instalare: python -m pip install -r requirements-analiza.txt
+-r requirements.txt
+statsmodels==0.15.0
+prophet==1.6.0

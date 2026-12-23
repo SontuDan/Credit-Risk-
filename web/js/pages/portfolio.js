@@ -73,8 +73,12 @@ export async function render(main) {
         data: [{ name: "Stage 1", value: pf.stage1, itemStyle: { color: C.approve } }, { name: "Stage 2", value: pf.stage2, itemStyle: { color: C.review } },
           { name: "Stage 3", value: pf.stage3, itemStyle: { color: C.decline } }] }] });
     const rs = main.querySelector("#reasons"); echarts.getInstanceByDom(rs)?.dispose();
-    chart(rs, { grid: { left: 200, right: 50, top: 10, bottom: 20 }, legend: { show: false }, xAxis: axis("value"),
-      yAxis: axis("category", { data: k.refusal_reasons.map((r) => r.reason), inverse: true }),
+    // fiecare bara are valoarea scrisa la capat, deci axa numerica ar dubla informatia si se suprapune pe ecrane inguste
+    const narrow = rs.clientWidth < 520;
+    chart(rs, { grid: { left: narrow ? 140 : 200, right: 50, top: 10, bottom: 10 }, legend: { show: false },
+      xAxis: { ...axis("value"), axisLabel: { show: false } },
+      yAxis: axis("category", { data: k.refusal_reasons.map((r) => r.reason), inverse: true,
+        axisLabel: { color: C.ink3, fontSize: 11, width: narrow ? 130 : 190, overflow: narrow ? "break" : "truncate", lineHeight: 13 } }),
       series: [{ type: "bar", data: k.refusal_reasons.map((r) => r.n), barWidth: 12, itemStyle: { color: C.decline, borderRadius: 2 },
         label: { show: true, position: "right", formatter: (p) => fmt.compact(p.value), fontSize: 11, color: C.ink3 } }] });
     const vi = main.querySelector("#vin"); echarts.getInstanceByDom(vi)?.dispose();

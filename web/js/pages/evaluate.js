@@ -22,36 +22,72 @@ const SECTIONS = [
     ["refusals_12m", "Refuzuri 12 luni", "number"],
   ]],
 ];
+// Model pe setul v2 (crs-v3): dosar partial. Campurile neobligatorii pot ramane „necunoscut”; datoriile externe sunt
+// separate de ratele interne; gajul se descrie prin tip si valori, iar istoricul intern vine din codul fiscal.
+const V2_SECTIONS = [
+  ["Venitul si fidejusorul", [
+    ["income_confirmation_method", "Metoda de confirmare a venitului", "select"], ["income_source_main", "Sursa principala de venit", "select"],
+    ["income_sources_count", "Numarul surselor de venit", "number"], ["guarantor_income", "Venitul anual al fidejusorului", "number"],
+  ]],
+  ["Gajul propus", [
+    ["collateral_type", "Tipul gajului", "select"], ["collateral_value_declared", "Valoarea declarata de client", "number"],
+    ["collateral_value_appraised", "Valoarea din raportul de evaluare", "number"],
+  ]],
+  ["Istoricul intern la noi", [
+    ["client_relationship", "Relatia cu institutia", "select"], ["internal_loans_count", "Credite anterioare la noi", "number"],
+    ["internal_active_loans", "Credite active la noi", "number"], ["internal_balance", "Soldul curent la noi", "number"],
+    ["internal_monthly_payment", "Rate lunare la noi", "number"], ["internal_ontime_share", "Luni platite la timp (0-1)", "number"],
+    ["months_since_last_loan", "Luni de la ultimul credit", "number"],
+  ]],
+];
+// listele care pastreaza valoarea institutiei (nu au optiunea „necunoscut”)
+const NO_BLANK = new Set(["product", "term_months", "currency", "interest_type", "channel"]);
+const isV2 = () => state.meta.feature_set === "v2";
+function sections() {
+  if (!isV2()) return SECTIONS;
+  const base = SECTIONS.map(([t, fs]) => [t, fs.map((f) => f[0] === "existing_debt_payment" ? ["external_debt_payment", "Plati lunare la alti creditori", "number"] : f)]);
+  return [...base, ...V2_SECTIONS];
+}
+const checks = () => isV2() ? [...CHECKS.filter(([k]) => k !== "has_collateral"), ["internal_ever_default", "Neplata anterioara la noi"]] : CHECKS;
 const CHECKS = [
   ["has_collateral", "Gaj real"], ["has_guarantor", "Garant (fidejusiune)"], ["is_resident", "Rezident RM"],
   ["restructured_24m", "Restructurare in 24 luni"], ["ever_stage23", "Istoric Stage 2/3"], ["is_blacklisted", "Lista neagra"],
   ["flag_shared_phone", "Telefon comun cu alti clienti"], ["flag_shared_guarantor", "Garant comun"], ["flag_multi_approvals_3d", "Aprobari multiple in 3 zile"],
   ["flag_partner_complaints", "Partener cu reclamatii"], ["flag_holiday_application", "Depusa duminica"],
 ];
-const EXPECT_CLS = { "Aprobat": "ok", "Examinare manuala": "rev", "Refuzat": "no" };
+const EXPECT_CLS = { "Aprobat": "ok", "Aprobat conditionat": "rev", "Examinare manuala": "rev", "Refuzat": "no" };
 
 function control([k, label, type], val) {
   const m = state.meta;
+  const req = (m.required || []).includes(k);
+  const lab = `<label for="f-${k}">${label}${req ? ' <span class="req" title="camp obligatoriu">*</span>' : ""}</label>`;
   if (type === "select") {
     const opts = (k === "term_months" ? m.product_terms[val.product || "Consum"] : m.categories[k]) || [];
-    return `<div class="field"><label for="f-${k}">${label}</label><select id="f-${k}" name="${k}">${opts.map((o) =>
+    const blank = isV2() && !req && !NO_BLANK.has(k) ? '<option value="">— necunoscut —</option>' : "";
+    return `<div class="field">${lab}<select id="f-${k}" name="${k}">${blank}${opts.map((o) =>
       `<option value="${esc(o)}">${esc((L[k] && L[k][o]) || o)}</option>`).join("")}</select></div>`;
   }
-  return `<div class="field"><label for="f-${k}">${label}</label><input id="f-${k}" name="${k}" type="number" step="any"></div>`;
+  return `<div class="field">${lab}<input id="f-${k}" name="${k}" type="number" step="any"${isV2() && !req ? ' placeholder="necunoscut"' : ""}></div>`;
 }
 
 function readForm(form) {
   const o = {};
   form.querySelectorAll("input[name], select[name]").forEach((el) => {
-    if (el.type === "checkbox") o[el.name] = el.checked;
+    // v2: o casuta nebifata inseamna „nesemnalat”; motorul o considera falsa, fara sa o trateze ca informatie data
+    // rezidenta este o stare, nu un semnal: se trimite si nebifata (nerezident)
+    if (el.type === "checkbox") { if (el.checked || !isV2() || el.name === "is_resident") o[el.name] = el.checked; }
     else if (el.value === "") o[el.name] = null;
     else o[el.name] = el.type === "number" || el.name === "term_months" ? Number(el.value) : el.value;
   });
+  if (isV2() && o.guarantor_income != null) o.has_guarantor = true;
   return o;
 }
 
 function fillForm(form, values) {
   const v = { ...state.meta.defaults, ...values };
+  // v2: datoriile la alti creditori = datoriile totale minus ratele interne (cererile istorice au doar totalul)
+  if (isV2() && v.external_debt_payment == null && v.existing_debt_payment != null)
+    v.external_debt_payment = Math.max(0, Number(v.existing_debt_payment) - Number(v.internal_monthly_payment || 0));
   const termSel = form.querySelector("[name=term_months]");
   termSel.innerHTML = state.meta.product_terms[v.product].map((t) => `<option value="${t}">${t}</option>`).join("");
   if (!state.meta.product_terms[v.product].includes(Number(v.term_months))) v.term_months = state.meta.product_terms[v.product][0];
@@ -60,7 +96,7 @@ function fillForm(form, values) {
     if (el.type === "checkbox") { el.checked = !!x; return; }
     el.value = x == null ? "" : x;
     // o lista nu ramane goala: lipsa istoricului intern inseamna client nou, altfel prima optiune valida
-    if (el.tagName === "SELECT" && el.selectedIndex < 0) {
+    if (el.tagName === "SELECT" && el.selectedIndex < 0 && !(isV2() && el.querySelector('option[value=""]'))) {
       el.value = el.name === "prev_max_dpd_internal" && [...el.options].some((o) => o.value === "nou") ? "nou" : el.options[0]?.value ?? "";
     }
   });
@@ -82,9 +118,10 @@ export async function render(main) {
         <button class="btn" type="button" id="cl-check">Verifica clientul</button>
         <button class="btn ghost" type="button" id="cl-hist" disabled>Istoria clientului</button></div>
         <div class="client-status" id="cl-status">Introduceti codul fiscal: platforma arata daca este client nou, fost client sau client activ si completeaza istoricul intern.</div></fieldset>
-      ${SECTIONS.map(([t, fs]) => `<fieldset><legend>${t}</legend><div class="fields">${fs.map((f) => control(f, state.meta.defaults)).join("")}</div></fieldset>`).join("")}
+      ${isV2() ? '<p class="muted form-note">Campurile marcate cu * sunt obligatorii. Restul pot ramane „necunoscut”: decizia este atunci preliminara, iar platforma arata documentele care lipsesc.</p>' : ""}
+      ${sections().map(([t, fs]) => `<fieldset><legend>${t}</legend><div class="fields">${fs.map((f) => control(f, state.meta.defaults)).join("")}</div></fieldset>`).join("")}
       <fieldset><legend>Garantii, istoric intern si verificari antifrauda</legend><div class="fields">
-        ${CHECKS.map(([k, l]) => `<label class="check"><input type="checkbox" name="${k}">${l}</label>`).join("")}</div></fieldset>
+        ${checks().map(([k, l]) => `<label class="check"><input type="checkbox" name="${k}">${l}</label>`).join("")}</div></fieldset>
       <fieldset class="row"><button class="btn primary" type="submit">Evalueaza cererea</button>
         <button class="btn ghost" type="reset">Goleste</button><span class="spacer"></span>
         <span class="mono" style="color:var(--ink-3)" id="latency"></span></fieldset>
@@ -114,17 +151,24 @@ export async function render(main) {
         (p.found ? `<div class="muted" style="margin-top:4px">${s.cereri} cereri (${s.refuzate} refuzate) · ${s.credite} credite, ${s.credite_active} active` +
           `${s.rate_lunare_active ? ` · rate active ${fmt.money(s.rate_lunare_active)}/luna` : ""} · intarziere maxima ${fmt.int(s.intarziere_maxima_zile)} zile` +
           `${s.ultima_cerere ? ` · ultima cerere ${esc(s.ultima_cerere)}` : ""}.${prefill ? " Varsta, situatia familiala, regiunea si istoricul intern au fost completate automat; verificati-le." : ""}</div>` : "");
-      clHist.disabled = !p.found;
-    } catch (err) { clStatus.innerHTML = errorBox(err); clHist.disabled = true; lastChecked = ""; }
+      lastFound = p.found; clHist.disabled = !p.found; clStatus.classList.remove("stale");
+    } catch (err) { clStatus.innerHTML = errorBox(err); clHist.disabled = true; lastChecked = ""; lastFound = false; }
   };
+  let lastFound = false;
+  // un singur apel pe cod: clic, Enter sau iesirea din camp nu repeta verificarea aceluiasi cod
   const checkClient = () => lookupClient(true, false);
   const showClientStatus = () => lookupClient(false, true);
-  main.querySelector("#cl-check").addEventListener("click", () => lookupClient(true, true));
+  main.querySelector("#cl-check").addEventListener("click", checkClient);
   cidIn.addEventListener("change", checkClient);
   cidIn.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); checkClient(); } });
-  cidIn.addEventListener("input", () => { if (cidIn.value.trim().toUpperCase() !== lastChecked) clHist.disabled = true; });
+  // codul editat: statutul vechi se estompeaza si istoricul se dezactiveaza; revenirea la codul verificat le reactiveaza
+  cidIn.addEventListener("input", () => {
+    const same = cidIn.value.trim().toUpperCase() === lastChecked;
+    clHist.disabled = !(same && lastFound);
+    clStatus.classList.toggle("stale", !same && !!lastChecked);
+  });
   clHist.addEventListener("click", () => openClient(cidIn.value.trim().toUpperCase()));
-  const resetClient = () => { lastChecked = ""; clHist.disabled = true;
+  const resetClient = () => { lastChecked = ""; lastFound = false; clHist.disabled = true; clStatus.classList.remove("stale");
     clStatus.textContent = "Introduceti codul fiscal: platforma arata daca este client nou, fost client sau client activ si completeaza istoricul intern."; };
   const loadScenario = (id) => {
     const s = scen.find((x) => x.id === id); if (!s) return;
@@ -152,9 +196,21 @@ export async function render(main) {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const res = main.querySelector("#result");
+    const appIn = readForm(form);
+    // v2: campurile obligatorii se verifica inainte de trimitere; cele lipsa se marcheaza in formular
+    form.querySelectorAll(".field.missing").forEach((f) => f.classList.remove("missing"));
+    const lipsa = isV2() ? (state.meta.required || []).filter((k) => appIn[k] == null || Number.isNaN(appIn[k])) : [];
+    if (lipsa.length) {
+      const labels = lipsa.map((k) => {
+        form.querySelector(`[name=${k}]`)?.closest(".field")?.classList.add("missing");
+        return form.querySelector(`label[for=f-${k}]`)?.childNodes[0]?.textContent.trim() || k;
+      });
+      form.querySelector(`[name=${lipsa[0]}]`)?.focus();
+      res.innerHTML = `<div class="sheet"><div class="error">Completati campurile obligatorii: ${esc(labels.join(", "))}.</div></div>`;
+      return;
+    }
     res.innerHTML = `<div class="sheet">${loading("Se evalueaza cererea...")}</div>`;
     try {
-      const appIn = readForm(form);
       // codul fiscal devine referinta deciziei in jurnalul de audit
       const r = await api("/score", { method: "POST", body: { application: appIn, reference: appIn.client_id || null, explain_text: true } });
       main.querySelector("#latency").textContent = `${r.latency_ms} ms · decizia #${r.decision_id}`;
@@ -166,7 +222,8 @@ export async function render(main) {
 function stampClass(d) { return d === "Aprobat" ? "ok" : d === "Refuzat" ? "no" : "rev"; }
 
 function verdictHtml(r) {
-  const stampText = r.decision === "Examinare manuala" ? "Examinare<br>manuala" : r.decision;
+  const stampText = r.decision === "Examinare manuala" ? "Examinare<br>manuala" : r.decision === "Aprobat conditionat" ? "Aprobat<br>conditionat" : r.decision;
+  const d = r.derived;
   return `<div class="verdict"><div class="stamp ${stampClass(r.decision)} enter"><div><b>${stampText}</b><small>Scor ${r.score}</small></div></div>
     <div><div class="pd-hero">${fmt.num(r.pd * 100, 2)}<small>% probabilitate de neplata</small></div>
     <div class="meta-line">Clasa ${gradeChip(r.grade)} · prag aprobare <b>${fmt.pct(r.thresholds.approve_below, 2)}</b> · examinare pana la <b>${fmt.pct(r.thresholds.refer_below, 2)}</b></div>
@@ -175,7 +232,9 @@ function verdictHtml(r) {
       <dt>Dobanda recomandata (risc)</dt><dd>${fmt.num(r.pricing.recommended_rate)}%</dd>
       <dt>Pierdere asteptata</dt><dd>${fmt.money(r.pricing.expected_loss)}</dd>
       <dt>Profit asteptat 12 luni</dt><dd>${fmt.money(r.pricing.expected_profit_12m)}</dd>
-      <dt>Rata lunara / DSTI</dt><dd>${fmt.money(r.derived.monthly_payment)} / ${fmt.pct(r.derived.dsti)}</dd>
+      <dt>Rata lunara / DSTI${d.dsti_basis === "declarat" ? " (pe venitul declarat)" : ""}</dt><dd>${fmt.money(d.monthly_payment)} / ${fmt.pct(d.dsti)}</dd>
+      ${d.ltv_appraised != null ? `<dt>LTV evaluat / acoperire cu gaj</dt><dd>${fmt.pct(d.ltv_appraised)} / ${fmt.pct(d.collateral_coverage)}</dd>` : ""}
+      ${d.dossier_completeness != null ? `<dt>Completitudinea dosarului</dt><dd>${fmt.pct(d.dossier_completeness, 0)}</dd>` : ""}
       <dt>Suma maxima aprobabila</dt><dd>${r.alternatives?.max_approvable_amount ? fmt.money(r.alternatives.max_approvable_amount) : "–"}</dd>
     </dl>`;
 }
@@ -193,6 +252,15 @@ function showResult(box, r, form) {
   const alts = r.alternatives.counterfactuals;
   box.innerHTML = "";
   box.append(h(`<div class="sheet">${verdictHtml(r)}</div>`));
+  if (r.missing_documents?.length) box.append(h(`<div class="sheet docs-needed"><div class="sheet-head"><h2>${r.decision === "Aprobat conditionat" ? "Aprobat conditionat: necesita documente" : "Documente de cerut"}</h2>
+    <span class="hint">${r.decision === "Aprobat conditionat" ? "creditul se acorda dupa primirea lor" : "pentru examinarea manuala"}</span></div>
+    <table class="t"><thead><tr><th>Document</th><th>Conditia de acordare</th></tr></thead><tbody>${r.missing_documents.map((x) =>
+      `<tr><td>${esc(x.document)}</td><td>${esc(x.condition)}</td></tr>`).join("")}</tbody></table>
+    ${r.conditions?.note ? `<div class="sheet-pad muted">${esc(r.conditions.note)}</div>` : ""}</div>`));
+  if (r.assumptions?.length || r.preliminary) box.append(h(`<div class="sheet"><div class="sheet-head"><h2>Presupunerile evaluarii</h2>
+    <span class="hint">${r.preliminary ? "evaluare preliminara: dosar incomplet" : "dosar complet"}</span></div>
+    <ul class="sheet-pad plain">${(r.assumptions || []).map((x) => `<li>${esc(x)}</li>`).join("")}
+    ${r.input && r.input.bureau_report_available === false ? "<li>Raportul de la biroul de credit lipseste: istoricul extern este necunoscut.</li>" : ""}</ul></div>`));
   if (r.explanation) box.append(h(`<div class="sheet"><div class="sheet-head"><h2>Explicatia pentru client</h2>
     <span class="hint">${r.explanation.mode === "llm" ? `redactata local (${esc(r.explanation.model)}) · de verificat inainte de trimitere` : "sablon (modelul AI local nu ruleaza)"}</span></div>
     <div class="sheet-pad prose">${esc(r.explanation.text)}
@@ -202,7 +270,7 @@ function showResult(box, r, form) {
   box.append(h(`<div class="sheet"><div class="sheet-head"><h2>Opinia fiecarui model</h2><span class="hint">ansamblul combina modelele prin stacking</span></div><div class="chart short" id="comp"></div></div>`));
   box.append(h(`<div class="sheet"><div class="sheet-head"><h2>Ce ar schimba decizia</h2><span class="hint">alternative calculate cu acelasi ansamblu</span></div>
     ${alts.length ? `<table class="t"><thead><tr><th>Modificare</th><th class="r">PD</th><th>Decizie</th></tr></thead><tbody>${alts.map((a) =>
-      `<tr><td>${esc(a.change)}</td><td class="r">${fmt.pct(a.pd, 2)}</td><td>${decisionPill(a.decision)}</td></tr>`).join("")}</tbody></table>` : '<div class="empty">Nicio alternativa relevanta.</div>'}</div>`));
+      `<tr><td class="wrap">${esc(a.change)}</td><td class="r">${fmt.pct(a.pd, 2)}</td><td>${decisionPill(a.decision)}</td></tr>`).join("")}</tbody></table>` : '<div class="empty">Nicio alternativa relevanta.</div>'}</div>`));
   box.append(simulator(r, form));
   const names = { scorecard: "Scorecard", lightgbm: "LightGBM", xgboost: "XGBoost", catboost: "CatBoost", mlp: "Retea neuronala" };
   const keys = Object.keys(r.components);
@@ -219,23 +287,32 @@ function showResult(box, r, form) {
 
 function simulator(r, form) {
   const a = r.input;
+  // glisorul de termen merge doar prin termenele oferite pentru produs (pozitia = indicele termenului)
+  const terms = state.meta.product_terms[a.product] || [a.term_months];
+  const tIdx = Math.max(0, terms.indexOf(Number(a.term_months)));
   const el = h(`<div class="sheet"><div class="sheet-head"><h2>Simulator „ce-ar fi daca”</h2><span class="hint" id="sim-out">miscati glisoarele</span></div>
     <div class="sheet-pad sim">
       <label>Suma <input type="range" name="loan_amnt" min="${Math.round(a.loan_amnt * 0.2)}" max="${Math.round(a.loan_amnt * 2)}" step="50" value="${a.loan_amnt}"></label><output></output>
-      <label>Termen (luni) <input type="range" name="term_months" min="3" max="84" step="3" value="${a.term_months}"></label><output></output>
-      <label>Venit confirmat <input type="range" name="income_confirmed" min="${Math.round(a.person_income * 0.3)}" max="${Math.round(a.person_income * 1.5)}" step="500" value="${a.income_confirmed}"></label><output></output>
+      <label>Termen (luni) <input type="range" name="term_months" data-terms="${terms.join(",")}" min="0" max="${terms.length - 1}" step="1" value="${tIdx}"></label><output></output>
+      <label>Venit confirmat <input type="range" name="income_confirmed" min="${Math.round(a.person_income * 0.3)}" max="${Math.round(a.person_income)}" step="500" value="${a.income_confirmed ?? a.person_income}"></label><output></output>
       <label class="check"><input type="checkbox" name="has_collateral" ${a.has_collateral ? "checked" : ""}>Gaj real</label><span></span>
       <label class="check"><input type="checkbox" name="has_guarantor" ${a.has_guarantor ? "checked" : ""}>Garant</label><span></span>
     </div></div>`);
   let timer;
   const out = el.querySelector("#sim-out");
-  const sync = () => el.querySelectorAll("input[type=range]").forEach((i) => { i.closest("label").nextElementSibling.textContent = fmt.int(+i.value); });
+  const val = (i) => i.dataset.terms ? Number(i.dataset.terms.split(",")[+i.value]) : Number(i.value);
+  const sync = () => el.querySelectorAll("input[type=range]").forEach((i) => { i.closest("label").nextElementSibling.textContent = fmt.int(val(i)); });
   sync();
-  el.addEventListener("input", () => {
+  const touched = new Set();
+  el.addEventListener("input", (e) => {
+    touched.add(e.target.name);
     sync(); clearTimeout(timer);
     timer = setTimeout(async () => {
       const ch = {};
-      el.querySelectorAll("input").forEach((i) => { ch[i.name] = i.type === "checkbox" ? i.checked : Number(i.value); });
+      el.querySelectorAll("input").forEach((i) => { if (touched.has(i.name)) ch[i.name] = i.type === "checkbox" ? i.checked : val(i); });
+      if (ch.income_confirmed != null && a.income_verified === false) { ch.income_verified = true; ch.income_confirmation_method = "adeverinta"; }
+      if (ch.has_collateral === false) Object.assign(ch, { collateral_type: "fara", collateral_value_declared: null, collateral_value_appraised: null, collateral_appraised: null });
+      if (ch.has_guarantor === false) ch.guarantor_income = null;
       try {
         const s = await api("/whatif", { method: "POST", body: { application: { ...a, ...ch } } });
         out.innerHTML = `PD <b class="num">${fmt.pct(s.pd, 2)}</b> · ${gradeChip(s.grade)} · ${decisionPill(s.decision)}`;

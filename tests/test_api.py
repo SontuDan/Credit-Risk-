@@ -25,7 +25,8 @@ from crs.assistant import safe_sql  # noqa: E402
 
 GOOD = {"person_age": 41, "person_income": 96000, "income_confirmed": 96000, "employment_type": "salariat",
         "person_emp_length": 12, "product": "Consum", "loan_intent": "EDUCATION", "loan_amnt": 6000,
-        "term_months": 24, "loan_grade": "A", "loan_int_rate": 7.5, "cb_person_cred_hist_length": 12}
+        "term_months": 24, "loan_grade": "A", "loan_int_rate": 7.5, "cb_person_cred_hist_length": 12,
+        "person_home_ownership": "MORTGAGE"}
 BAD = {**GOOD, "person_age": 23, "person_emp_length": 2, "income_confirmed": 17000, "person_income": 28000, "loan_grade": "D",
        "cb_person_default_on_file": "Y", "bureau_inquiries_6m": 5, "ext_max_dpd_12m": "60+"}
 
@@ -120,7 +121,12 @@ def test_client_profile_status_and_prefill(c, auth):
     assert nou["found"] is False and nou["status"] == "nou" and nou["status_label"].startswith("Client nou")
     act = c.get(f"/api/v1/clients/{ids['activ']}/profile", headers=auth).json()
     assert act["found"] and act["status"] == "activ" and act["summary"]["credite_active"] >= 1
-    assert act["prefill"]["existing_debt_payment"] > 0 and act["prefill"]["prev_applications_internal"] >= 1
+    assert act["prefill"]["prev_applications_internal"] >= 1
+    if act["prefill"].get("client_relationship"):     # model pe setul v2: istoricul intern detaliat
+        assert act["prefill"]["client_relationship"] == "activ" and act["prefill"]["internal_monthly_payment"] > 0
+        assert "existing_debt_payment" not in act["prefill"]   # ratele interne nu se dubleaza in datoriile externe
+    else:
+        assert act["prefill"]["existing_debt_payment"] > 0
     cun = c.get(f"/api/v1/clients/{ids['cunoscut']}/profile", headers=auth).json()
     assert cun["status"] == "cunoscut" and cun["summary"]["credite"] == 0
     assert cun["prefill"]["prev_max_dpd_internal"] == "nou"
@@ -129,8 +135,10 @@ def test_client_profile_status_and_prefill(c, auth):
     assert c.get("/api/v1/clients/C1/profile", headers=auth).status_code == 400
     assert c.get(f"/api/v1/clients/{ids['activ']}/profile").status_code == 401
     # un client_id trimis la scorare nu strica evaluarea si devine referinta in audit
-    r = c.post("/api/v1/score", headers=auth, json={"application": {"client_id": ids["activ"]}, "reference": ids["activ"]})
+    r = c.post("/api/v1/score", headers=auth, json={"application": {**GOOD, "client_id": ids["activ"]}, "reference": ids["activ"]})
     assert r.status_code == 200, r.text
+    if r.json().get("feature_set") == "v2":    # istoricul clientului activ se ia automat din baza de date
+        assert r.json()["input"]["client_relationship"] == "activ" and r.json()["input"]["internal_active_loans"] >= 1
 
 
 def test_models_monitoring_fraud(c, auth):
@@ -201,7 +209,7 @@ def test_roles_and_api_key(c, auth):
 def test_sandbox_blocks_files_and_hidden_tables():
     from crs import data
     for sql in ("SELECT * FROM scores, read_text('C:/Windows/win.ini')",
-                "SELECT * FROM read_parquet('data/synthetic/v1/ground_truth.parquet')",
+                "SELECT * FROM read_parquet('data/synthetic/v2/ground_truth.parquet')",
                 "SELECT * FROM ground_truth", "ATTACH 'artifacts/app.db' AS x", "SET enable_external_access = true"):
         with pytest.raises(Exception):
             data.q_sandbox(sql)
@@ -219,10 +227,27 @@ def test_score_rejects_impossible_values(c, auth, change, needle):
     assert r.status_code == 422 and needle.lower() in r.json()["detail"].lower()
 
 
+def test_portfolio_forecast(c, auth):
+    assert c.get("/api/v1/portfolio/forecast").status_code == 401
+    r = c.get("/api/v1/portfolio/forecast", headers=auth)
+    assert r.status_code == 200, r.text
+    d = r.json()
+    assert set(d["series"]) == {"applications", "volume", "default_rate", "par30"}
+    for s in d["series"].values():
+        assert set(s["backtest"]) == set(d["models"]) == {"naiv_sezonier", "ets", "sarima", "prophet"}
+        assert s["best"] in d["models"] and len(s["forecast_months"]) == d["horizon"] == 12
+        assert len(s["months"]) == len(s["values"]) and len(s["test_months"]) == 12
+        for f in s["forecast"].values():   # intervalul contine prognoza, iar ratele raman intre 0 si 1
+            assert all(lo <= m <= hi for lo, m, hi in zip(f["lo"], f["mean"], f["hi"]))
+            if s["kind"] == "rate":
+                assert all(0 <= x <= 1 for x in f["lo"] + f["hi"])
+
+
 def test_bad_params_are_400_not_500(c, auth):
     for path in ("/api/v1/portfolio/kpis?date_from=2024-13-01", "/api/v1/search?date_from=x",
                  "/api/v1/portfolio/timeseries?date_from=2025-01-01&date_to=2024-01-01",
-                 "/api/v1/search?limit=-1", "/api/v1/fraud?limit=0", "/api/v1/audit?limit=-1"):
+                 "/api/v1/search?limit=-1", "/api/v1/fraud?limit=0", "/api/v1/audit?limit=-1",
+                 "/api/v1/search?pd_min=0.5&pd_max=0.1"):
         assert c.get(path, headers=auth).status_code in (400, 422), path
 
 

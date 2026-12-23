@@ -251,7 +251,7 @@ def user_activity() -> list[dict]:
     sql = """
         WITH sub AS (
             SELECT username, COUNT(*) evaluari,
-                   SUM(decision = 'Aprobat') aprobate, SUM(decision = 'Refuzat') refuzate,
+                   SUM(decision LIKE 'Aprobat%') aprobate, SUM(decision = 'Refuzat') refuzate,
                    SUM(decision = 'Examinare manuala') trimise_examinare, AVG(pd) pd_mediu,
                    MAX(ts) ultima_evaluare
             FROM decisions WHERE username IS NOT NULL GROUP BY username),
